@@ -6,7 +6,7 @@ on:
     branches: [main, master]
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   ABI: arm64-v8a
@@ -16,7 +16,7 @@ env:
   PROFILE: fast
   MOD_BUNDLE: mods/rustall_tiles/mixins/rustall_tiles
   # 手机「编译」按钮要打的地址：改成你的网关（https 才行）
-  BUILD_SERVER_URL: https://prizes-lawrence-savannah-level.trycloudflare.com
+  BUILD_SERVER_URL: https://build.114514box.com
 
 jobs:
   bake:
@@ -121,3 +121,16 @@ jobs:
           path: out/
           if-no-files-found: error
           retention-days: 30
+
+      # 构建成功就发 Release，手机可直接下载，网关也能从这里取库。
+      - name: 发布 Release
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="build-$(date -u +%Y%m%d-%H%M%S)"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
+            --title "Starling + RUSTALL微雕 $tag" \
+            --notes "自动构建：模组已编进 APK。"
+          gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          echo "released $tag"
