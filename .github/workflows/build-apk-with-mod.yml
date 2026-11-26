@@ -15,6 +15,8 @@ env:
   PLATFORM: "36"
   PROFILE: fast
   MOD_BUNDLE: mods/rustall_tiles/mixins/rustall_tiles
+  # 手机「编译」按钮要打的地址：改成你的网关（https 才行）
+  BUILD_SERVER_URL: https://prizes-lawrence-savannah-level.trycloudflare.com
 
 jobs:
   bake:
@@ -83,6 +85,19 @@ jobs:
           grep -rl 'curl\.exe' src --include='*.py' --include='*.sh' 2>/dev/null | xargs -r sed -i 's/curl\.exe/curl/g' || true
           sudo ln -sf "$(command -v curl)" /usr/local/bin/curl.exe
           curl.exe --version | head -1
+
+      # 把构建服务器地址写进 APK，手机点「编译」就直接打到网关上。
+      - name: 写入构建服务器地址
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          url = os.environ.get("BUILD_SERVER_URL", "").strip()
+          p = pathlib.Path("src/crates/horizon-client/src/game/native_builds.rs")
+          s = p.read_text(encoding="utf-8")
+          new = re.sub(r'(const BUILD_SERVER: &str = ")[^"]*(";)', r'\g<1>' + url + r'\g<2>' if url else r'\g<1>\g<2>', s, count=1)
+          p.write_text(new, encoding="utf-8")
+          print([l for l in new.splitlines() if "BUILD_SERVER:" in l][:1])
+          PY
 
       # horizon-rust/horizon-mixins 是私有仓库，cargo 拉不到；换成含同一提交的公开 fork。
       - name: 用公开镜像替换私有 mixins 仓库
