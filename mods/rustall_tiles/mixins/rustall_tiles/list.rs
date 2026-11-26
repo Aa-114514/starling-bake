@@ -1,16 +1,10 @@
-//! native_hooks::Game::native_mods：在「选项 > 模组」列出 RUSTALL微雕。
-//!
-//! 这一版的目的是证明链路可用，所以只登记一行；微雕的凿刻与渲染要另加注入点。
-
-const ID: &str = "rustall_tiles";
-const VERSION: &str = "1.0.0";
-
-#[allow(non_snake_case)]
-pub fn rustall_tiles_listed(mods: &mut Vec<crate::game::native_hooks::NativeMod>) {
+// native_hooks::Game::native_mods（钩点）：在「选项 > 模组」里登记 RUSTALL微雕 这一行。
+// 约束：helper 文件里只能有「恰好一个私有函数」，所以不要放 const / use / 多个 fn。
+fn rustall_tiles_listed(mods: &mut Vec<crate::game::native_hooks::NativeMod>) {
     mods.push(crate::game::native_hooks::NativeMod {
-        id: ID.into(),
-        title: format!("RUSTALL微雕 {VERSION}"),
-        description: "把原版方块凿成最多 4096 个小方块的微雕建筑系统，附带 200 种可上色的基础方块。".into(),
+        id: "rustall_tiles".into(),
+        title: "RUSTALL微雕 1.0.0".to_string(),
+        description: "把原版方块凿成最多 4096 个小方块的微雕建筑系统。".into(),
         keys: Vec::new(),
     });
 }
