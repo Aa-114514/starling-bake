@@ -1,0 +1,23 @@
+# RUSTALL微雕 —— Starling 版（.hnmod）
+#
+# 这是链路验证包：装进 Starling 后应当能在「选项 > 模组」里看到一行
+# 「RUSTALL微雕 1.0.0」，说明整条链路（导入 → build server → 换库）是通的。
+# 真正的微雕功能还没接进来，见 README。
+
+[mod]
+id = "rustall_tiles"
+version = "1.0.0"
+priority = 200
+
+[compatibility]
+horizon_revision = "0e5bb58a44efa8e38ee067172a11e3c573829976"
+
+# 钩点：Options > Mods 里的那一行。
+[[injection]]
+id = "list"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_mods"
+helper = "list.rs"
+bindings = [
+  { name = "mods", ty = "&mut Vec<crate::game::native_hooks::NativeMod>", value = "&mut *mods" },
+]
