@@ -1,0 +1,46 @@
+name: publish-apk
+
+# 把某次构建的 artifact 转成 Release 附件，给手机一个普通下载链接。
+# 手动触发，参数是 artifact id（Actions 运行页里那个压缩包的 id）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: "artifact id（构建运行页面里的数字 id）"
+        required: true
+      tag:
+        description: "release tag（留空自动按时间生成）"
+        required: false
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载 artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sSL -H "Authorization: Bearer $GH_TOKEN" \
+               -H "Accept: application/vnd.github+json" \
+               "${{ github.api_url }}/repos/${{ github.repository }}/actions/artifacts/${{ inputs.artifact_id }}/zip" \
+               -o art.zip
+          ls -lh art.zip
+          mkdir -p out && unzip -q -o art.zip -d out
+          ls -lh out
+
+      - name: 建 Release 并上传附件
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          tag="${TAG:-$(date -u +build-%Y%m%d-%H%M)}"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
+            --title "Starling + RUSTALL微雕 $tag" \
+            --notes "由 GitHub Actions 编出的带模组 APK（debug 签名）。安装前先卸载旧版 Starling。"
+          gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          echo "published $tag"
