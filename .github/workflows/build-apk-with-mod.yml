@@ -84,6 +84,12 @@ jobs:
           sudo ln -sf "$(command -v curl)" /usr/local/bin/curl.exe
           curl.exe --version | head -1
 
+      # horizon-rust/horizon-mixins 是私有仓库，cargo 拉不到；换成含同一提交的公开 fork。
+      - name: 用公开镜像替换私有 mixins 仓库
+        run: |
+          sed -i 's#MIXINS_GIT=https://github.com/horizon-rust/horizon-mixins#MIXINS_GIT=https://github.com/YKKULTRA/horizon-mixins#' src/packaging/android/native_build.sh
+          grep -n 'MIXINS_GIT=' src/packaging/android/native_build.sh
+
       - name: 预取导出器输入（26.3 版本 JSON / jar / libraries）
         working-directory: src
         run: python3 tools/prefetch_exporter_inputs.py .
