@@ -1,0 +1,99 @@
+name: build-apk-with-mod
+
+# 产出一个「已经把 RUSTALL微雕 编进去」的 Starling APK：
+# 直接调用 packaging/android/native_build.sh（官方带模组构建的唯一入口），
+# 它会 apply mixins → 编 Rust → 出 .so + APK + build.json。
+# 产物在 Artifacts，debug key 签名，装上即玩，不需要构建服务器、不需要点「编译」。
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+env:
+  ABI: arm64-v8a
+  NDK_VERSION: 28.2.13676358
+  BUILD_TOOLS: "35.0.0"
+  PLATFORM: "36"
+  PROFILE: fast
+  MOD_BUNDLE: mods/rustall_tiles/mixins/rustall_tiles
+
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: 安装 Android SDK / NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "build-tools;$BUILD_TOOLS" "platforms;android-$PLATFORM" "ndk;$NDK_VERSION" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+
+      - name: 安装 Rust 与 Android target
+        run: |
+          rustup toolchain install stable --profile minimal --target aarch64-linux-android
+          rustup default stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: android-arm64
+          save-if: true
+
+      - name: 安装 cargo-ndk
+        run: cargo install cargo-ndk --version 3.5.4 --locked
+
+      - name: 生成调试签名密钥
+        run: |
+          mkdir -p target/android
+          keytool -genkeypair -v \
+            -keystore target/android/debug.keystore \
+            -storepass android -keypass android \
+            -alias horizon-debug -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Starling Local, OU=Build, O=Local, L=Local, ST=Local, C=CN"
+          echo "HORIZON_ANDROID_KEY_ALIAS=horizon-debug" >> "$GITHUB_ENV"
+          echo "HORIZON_ANDROID_STORE_PASSWORD=android" >> "$GITHUB_ENV"
+          echo "HORIZON_ANDROID_KEY_PASSWORD=android" >> "$GITHUB_ENV"
+
+      # native_build.sh 要一个 git 检出（git archive HEAD），所以解包后先 commit 一次
+      - name: 解包源码并初始化 git
+        run: |
+          if [ ! -f starling-src.zip ]; then cat src-part-0* > starling-src.zip; fi
+          unzip -q starling-src.zip
+          mv github-src src
+          cd src
+          git init -q
+          git config user.email build@local
+          git config user.name build
+          git add -A
+          git commit -q -m "starling source snapshot"
+
+      - name: 预取导出器输入（26.3 版本 JSON / jar / libraries）
+        working-directory: src
+        run: python3 tools/prefetch_exporter_inputs.py .
+
+      - name: 编译带模组的 APK
+        run: |
+          bash src/packaging/android/native_build.sh src out "$MOD_BUNDLE"
+          echo "---- out ----"
+          ls -lh out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: starling-rustall-tiles-arm64
+          path: out/
+          if-no-files-found: error
+          retention-days: 30
