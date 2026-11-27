@@ -13,6 +13,16 @@ priority = 200
 horizon_revision = "0e5bb58a44efa8e38ee067172a11e3c573829976"
 
 # 钩点：Options > Mods 里的那一行。
+# 用代码声明方块（API 145）
+[[injection]]
+id = "blocks"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_blocks"
+helper = "blocks.rs"
+bindings = [
+  { name = "blocks", ty = "&mut Vec<horizon_mods::content::Block>", value = "&mut *blocks" },
+]
+
 [[injection]]
 id = "list"
 kind = "HEAD"
