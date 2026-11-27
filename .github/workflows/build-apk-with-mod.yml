@@ -127,3 +127,13 @@ jobs:
           path: out/
           if-no-files-found: error
           retention-days: 30
+      # 构建成功就发 Release，手机可直接下载，网关也能从这里取库。
+      - name: 发布 Release
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="build-$(date -u +%Y%m%d-%H%M%S)"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "Starling + RUSTALL微雕 $tag" --notes "自动构建：模组已编进 APK。"
+          gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          echo "released $tag"
