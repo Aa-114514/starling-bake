@@ -13,6 +13,13 @@ priority = 200
 horizon_revision = "0e5bb58a44efa8e38ee067172a11e3c573829976"
 
 # 钩点：Options > Mods 里的那一行。
+# 微雕网格与盒分解作为真模块注入（模块里可以有多个函数，helper 只能有一个）
+[[module]]
+id = "tiles"
+file = "crates/horizon-client/src/game.rs"
+name = "rustall_tiles"
+source = "tiles.rs"
+
 [[injection]]
 id = "entity"
 kind = "HEAD"

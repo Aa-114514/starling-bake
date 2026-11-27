@@ -1,6 +1,6 @@
-// native_block_entity_submit（API 71）：在方块顶面画一个 1/16 的小立方体。
-// 用 native_draw_cube 精确画盒子（texel 单位，16/方块），不再缩放整块模型，
-// 避免与原方块表面重叠导致的 z-fighting（黑色闪烁面）。
+// native_block_entity_submit（API 71）：按贪心盒分解绘制微雕方块。
+// 每个盒子画一次 native_draw_cube，内部面（整面贴着另一占用格）不画，
+// 所以不会有重叠面、不会 z-fighting。
 fn rustall_tiles_submit(
     game: &crate::game::Game<'_>,
     block: &str,
@@ -9,15 +9,24 @@ fn rustall_tiles_submit(
     if block != "rustall_tiles:tiles" {
         return;
     }
-    let face = Some(crate::game::native_block_entity_draw::CubeFace {
-        sprite: "minecraft:block/stone",
-        uv: None,
-    });
-    let _ = game.native_draw_cube(
-        draw,
-        [7.0, 15.0, 7.0],
-        [8.0, 16.0, 8.0],
-        [None, face, face, face, face, face],
-        0xFFFFFF,
-    );
+    use crate::game::native_block_entity_draw::CubeFace;
+    use crate::game::rustall_tiles as rt;
+
+    const SPRITE: &str = "minecraft:block/stone";
+    let grid = rt::demo_grid();
+    for b in rt::decompose(&grid) {
+        let mut faces: [Option<CubeFace<'_>>; 6] = [None; 6];
+        for (dir, slot) in faces.iter_mut().enumerate() {
+            if rt::exposed(&grid, &b, dir) {
+                *slot = Some(CubeFace { sprite: SPRITE, uv: None });
+            }
+        }
+        let _ = game.native_draw_cube(
+            draw,
+            [b.x0 as f32, b.y0 as f32, b.z0 as f32],
+            [b.x1 as f32, b.y1 as f32, b.z1 as f32],
+            faces,
+            0xFFFFFF,
+        );
+    }
 }
