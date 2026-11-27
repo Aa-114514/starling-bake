@@ -20,7 +20,7 @@ target = "horizon_client::game::native_hooks::Game<'_>::native_block_entity"
 helper = "entity.rs"
 bindings = [
   { name = "block", ty = "&str", value = "block" },
-  { name = "entity", ty = "&mut Option<(String, crate::nbt::Compound)>", value = "&mut *entity" },
+  { name = "entity", ty = "&mut Option<(String, horizon_world::nbt::Compound)>", value = "&mut *entity" },
 ]
 
 [[injection]]
