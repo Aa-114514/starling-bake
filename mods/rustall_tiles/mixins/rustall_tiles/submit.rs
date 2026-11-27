@@ -1,4 +1,6 @@
-// native_block_entity_submit（API 71）：先画一个 1/16 的小立方体，验证逐格几何可行。
+// native_block_entity_submit（API 71）：在方块顶面画一个 1/16 的小立方体。
+// 用 native_draw_cube 精确画盒子（texel 单位，16/方块），不再缩放整块模型，
+// 避免与原方块表面重叠导致的 z-fighting（黑色闪烁面）。
 fn rustall_tiles_submit(
     game: &crate::game::Game<'_>,
     block: &str,
@@ -7,8 +9,15 @@ fn rustall_tiles_submit(
     if block != "rustall_tiles:tiles" {
         return;
     }
-    draw.push();
-    draw.scale([0.0625, 0.0625, 0.0625]);
-    let _ = game.native_draw_block(draw, "minecraft:stone", &[]);
-    draw.pop();
+    let face = Some(crate::game::native_block_entity_draw::CubeFace {
+        sprite: "minecraft:block/stone",
+        uv: None,
+    });
+    let _ = game.native_draw_cube(
+        draw,
+        [7.0, 15.0, 7.0],
+        [8.0, 16.0, 8.0],
+        [None, face, face, face, face, face],
+        0xFFFFFF,
+    );
 }
