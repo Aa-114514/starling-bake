@@ -6,7 +6,7 @@ on:
     branches: [main, master]
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   ABI: arm64-v8a
@@ -99,6 +99,12 @@ jobs:
           print([l for l in new.splitlines() if "BUILD_SERVER:" in l][:1])
           PY
 
+      # 模组目录（Modrinth 搜索接口）改成自建网关：游戏里就能看到本仓库构建的模组。
+      - name: 模组目录指向自建网关
+        run: |
+          sed -i 's#const MODRINTH_API: \&str = "https://api.modrinth.com/v2/search";#const MODRINTH_API: \&str = "https://build.114514box.com/v2/search";#' src/crates/starling-catalog/src/lib.rs
+          grep -n 'MODRINTH_API' src/crates/starling-catalog/src/lib.rs
+
       # horizon-rust/horizon-mixins 是私有仓库，cargo 拉不到；换成含同一提交的公开 fork。
       - name: 用公开镜像替换私有 mixins 仓库
         run: |
@@ -121,16 +127,3 @@ jobs:
           path: out/
           if-no-files-found: error
           retention-days: 30
-
-      # 构建成功就发 Release，手机可直接下载，网关也能从这里取库。
-      - name: 发布 Release
-        if: success()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          tag="build-$(date -u +%Y%m%d-%H%M%S)"
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
-            --title "Starling + RUSTALL微雕 $tag" \
-            --notes "自动构建：模组已编进 APK。"
-          gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
-          echo "released $tag"
