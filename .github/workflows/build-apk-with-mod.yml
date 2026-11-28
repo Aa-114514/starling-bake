@@ -102,6 +102,7 @@ jobs:
       # 界面中文：合并三个中文补丁 + 默认语言改 zh_cn
       - name: 界面中文
         run: |
+          python3 zh/patch_controls.py src
           python3 zh/merge_zh.py src
           sed -i 's#^    language: "en_us".into(),#    language: "zh_cn".into(),#' src/crates/horizon-client-render/src/settings.rs
           sed -i 's#^pub const DEFAULT: &str = "en_us";#pub const DEFAULT: \&str = "zh_cn";#' src/crates/horizon-client-core/src/lang.rs
