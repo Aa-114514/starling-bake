@@ -1,10 +1,11 @@
-// native_block_entity_submit（API 71）：两路对照，一次构建就能分辨卡在哪。
+// native_block_entity_submit（API 71）：把「盒分解」结果画出来。
 //
-// A 路（格 0,0,0）：translate 到格位再 scale 1/16，用 native_draw_block 画
-//    minecraft:stone 的模型。不依赖 sprite 名字符串，验证「钩子被调用 + 姿态栈正确」。
-// B 路（格 8,0,8）：native_draw_cube 精确盒子，验证 sprite 名是否命中图集。
-//
-// 两者都内缩 999/1000，避免与方块自身表面共面导致 z-fighting。
+// 关键两点（上一版的黑块就是这两个原因）：
+//   1. draw.light 默认是 0，引擎据此算出的亮度也是 0 —— 画出来是纯黑。
+//      这里显式给满亮：16×15 天光在低 8 位、16×15 方块光在高 8 位。
+//   2. 不依赖 sprite 名字符串：每个盒子用「平移到盒子原点 + 按盒子尺寸缩放
+//      + native_draw_block 画整块模型」来画。这样任意轴对齐盒子都能画，
+//      不会因为 sprite 名写错而整片消失。
 fn rustall_tiles_submit(
     game: &crate::game::Game<'_>,
     block: &str,
@@ -13,25 +14,28 @@ fn rustall_tiles_submit(
     if block != "rustall_tiles:tiles" {
         return;
     }
-    use crate::game::native_block_entity_draw::CubeFace;
+    use crate::game::rustall_tiles as rt;
 
-    const S: f32 = 1.0 / 16.0;
+    // 满亮：天光 15、方块光 15（各 16 倍）
+    draw.light = (15u32 << 4) | ((15u32 << 4) << 8);
+
+    // 缩放系数：引擎的方块坐标以「块」为单位，模型以 16 texel 为一块，
+    // 所以缩放比 = 盒子边长(格) / 16，并乘 0.999 防止共面闪烁。
     const INSET: f32 = 0.999;
+    let grid = rt::demo_grid();
 
-    // A 路：完整方块模型缩到 1/16，放在 (0,0,0) 格
-    draw.push();
-    draw.translate([0.0, 0.0, 0.0]);
-    draw.scale([S * INSET, S * INSET, S * INSET]);
-    let _ = game.native_draw_block(draw, "minecraft:stone", &[]);
-    draw.pop();
-
-    // B 路：精确盒子，放在 (8,0,8) 格，六面都给
-    let face = Some(CubeFace { sprite: "minecraft:block/stone", uv: None });
-    let _ = game.native_draw_cube(
-        draw,
-        [8.0, 0.0, 8.0],
-        [8.9, 0.9, 8.9],
-        [face, face, face, face, face, face],
-        0xFFFFFF,
-    );
+    for b in rt::decompose(&grid) {
+        let dx = (b.x1 - b.x0) as f32 / 16.0;
+        let dy = (b.y1 - b.y0) as f32 / 16.0;
+        let dz = (b.z1 - b.z0) as f32 / 16.0;
+        draw.push();
+        draw.translate([
+            b.x0 as f32 / 16.0,
+            b.y0 as f32 / 16.0,
+            b.z0 as f32 / 16.0,
+        ]);
+        draw.scale([dx * INSET, dy * INSET, dz * INSET]);
+        let _ = game.native_draw_block(draw, "minecraft:stone", &[]);
+        draw.pop();
+    }
 }
