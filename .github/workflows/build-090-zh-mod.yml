@@ -153,6 +153,13 @@ jobs:
             echo "HORIZON_ANDROID_KEY_PASSWORD=RustallTiles2026"
           } >> "$GITHUB_ENV"
 
+      # horizon-rust/horizon-mixins 是私有仓库，cargo 拉不到；换成含同一提交的公开 fork。
+      # MIXINS_REV 保持 ddd9700b… 不变：同提交即同一份代码。
+      - name: 用公开镜像替换私有 mixins 仓库
+        run: |
+          sed -i 's#MIXINS_GIT=https://github.com/horizon-rust/horizon-mixins#MIXINS_GIT=https://github.com/YKKULTRA/horizon-mixins#' src/packaging/android/native_build.sh
+          grep -n 'MIXINS_GIT=' src/packaging/android/native_build.sh
+
       # 关键：必须走 native_build.sh，它才会 horizon-mixins apply 把模组编进游戏库。
       # build_apk.py 只编游戏本体，模组永远不会进去（这就是日志里 mods {} 为空的原因）。
       - name: 编译带模组的 APK
