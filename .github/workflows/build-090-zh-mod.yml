@@ -91,10 +91,13 @@ jobs:
             "build-tools;$BUILD_TOOLS" "platforms;android-$PLATFORM" "ndk;$NDK_VERSION" > /dev/null
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
 
-      - name: 安装 Rust
+      - name: 安装 Rust（含 rust-src）
         run: |
-          rustup toolchain install stable --profile minimal --target aarch64-linux-android
+          rustup toolchain install stable --profile minimal --target aarch64-linux-android --component rust-src
           rustup default stable
+          rustup component add rust-src
+          rustup component list --installed
+          echo "CARGO_BUILD_JOBS=3" >> "$GITHUB_ENV"
 
       - uses: Swatinem/rust-cache@v2
         with:
