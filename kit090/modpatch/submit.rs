@@ -4,19 +4,19 @@
 // 所以不会有重叠面、不会有 z-fighting 的黑色闪面。
 fn rustall_tiles_submit(
     game: &crate::game::Game<'_>,
-    _pos: [i32; 3],
+    pos: [i32; 3],
     block: &str,
-    _state: horizon_world::registry::BlockStateId,
-    _entity: &mod_api::ModBlockEntity,
+    state: horizon_world::registry::BlockStateId,
+    entity: &mod_api::ModBlockEntity,
     draw: &mut crate::game::BlockEntityDraw,
 ) {
+    let _ = (pos, state, entity);
     if block != "rustall_tiles:tiles" {
         return;
     }
     use crate::game::native_block_entity_draw::CubeFace;
     use crate::game::rustall_tiles as rt;
 
-    // 满亮：天光 15、方块光 15（各 16 倍）
     game.native_draw_set_light(draw, (15u32 << 4) | ((15u32 << 4) << 8));
 
     const SPRITE: &str = "minecraft:block/stone";
