@@ -99,18 +99,15 @@ jobs:
           print([l for l in new.splitlines() if "BUILD_SERVER:" in l][:1])
           PY
 
-      # 界面强制中文：三处一起改，缺一不可
-      #   1) settings.rs 的默认语言（设置项初值）
-      #   2) lang.rs 的 DEFAULT（缺键回退）
-      #   3) options.rs 的 load_language 强制 zh_cn（覆盖存档里的旧 lang=en_us）
-      - name: 界面强制中文
+      # 界面中文：合并三个中文补丁 + 默认语言改 zh_cn
+      - name: 界面中文
         run: |
+          python3 zh/merge_zh.py src
           sed -i 's#^    language: "en_us".into(),#    language: "zh_cn".into(),#' src/crates/horizon-client-render/src/settings.rs
           sed -i 's#^pub const DEFAULT: &str = "en_us";#pub const DEFAULT: \&str = "zh_cn";#' src/crates/horizon-client-core/src/lang.rs
           sed -i 's#let root = self.options.resources.clone();#let root = self.options.resources.clone(); let code: \&str = "zh_cn";#' src/crates/horizon-client/src/game/options.rs
-          echo "--- settings.rs ---"; grep -n 'language: "' src/crates/horizon-client-render/src/settings.rs | head -3
-          echo "--- lang.rs ---";     grep -n 'pub const DEFAULT' src/crates/horizon-client-core/src/lang.rs
-          echo "--- options.rs ---";  grep -n 'let root = self.options.resources.clone(); let code' src/crates/horizon-client/src/game/options.rs
+          echo "--- settings ---"; grep -n 'language: "' src/crates/horizon-client-render/src/settings.rs | head -2
+          echo "--- DEFAULT ---"; grep -n 'pub const DEFAULT' src/crates/horizon-client-core/src/lang.rs
 
       # 模组目录（Modrinth 搜索接口）改成自建网关：游戏里就能看到本仓库构建的模组。
       - name: 模组目录指向自建网关
