@@ -63,11 +63,17 @@ jobs:
           sed -i 's/^codegen-units = 1$/codegen-units = 256/' Cargo.toml || true
           git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "starling v0.9.0 zh"
 
+      # native_build.sh 用 git archive HEAD 取源码，只看已提交内容；
+      # 字体、目录地址、模组 bundle 都必须 commit 进去，否则构建时看不到。
       - name: 拷中文字体
         run: |
           mkdir -p src/crates/horizon-theme/fonts
           cp kit090/CJK-*.ttf src/crates/horizon-theme/fonts/
           ls -lh src/crates/horizon-theme/fonts/
+          cd src
+          git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "zh fonts" || true
+          git ls-files crates/horizon-theme/fonts/ | head
 
       # 0.9.0 的「Horizon」标签读 index.json（官方地址已 404），指到我们网关
       - name: 模组目录指向自建网关
@@ -79,19 +85,7 @@ jobs:
             echo "--- $f ---"
             grep -n 'build.114514box.com' "$f" || echo "(该文件无匹配)"
           done
-
-      - name: 装微雕原生模组
-        run: |
-          set -e
-          D=src/horizon-native-mods/rustall_tiles
-          mkdir -p "$D"
-          cp kit090/modpatch/horizon-native.json "$D/"
-          cp kit090/modpatch/horizon-mixin.toml "$D/"
-          cp kit090/modpatch/*.rs "$D/"
-          ls -l "$D"
-          # 打开它：horizon-mods.txt 一行一个
-          echo "native.rustall_tiles:true" >> src/horizon-mods.txt || true
-          cat src/horizon-mods.txt || true
+          cd src && git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "catalog url" || true
 
       - name: 确认补丁真的进去了
         run: |
