@@ -28,13 +28,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 10 GB swap：mod host 编译时 CI 内存不够（上游 README 明确说过）
-      - name: 挂 swap
+      # swap：mod host 编译内存不够时兜底。失败不致命（runner 自带内存多数时候够）
+      - name: 挂 swap（可选）
+        continue-on-error: true
         run: |
-          sudo fallocate -l 10G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=10240
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+          sudo fallocate -l 8G /swapfile 2>/dev/null || \
+            sudo dd if=/dev/zero of=/swapfile bs=1M count=8192 status=none 2>/dev/null || true
+          if [ -f /swapfile ]; then
+            sudo chmod 600 /swapfile || true
+            sudo mkswap /swapfile >/dev/null 2>&1 || true
+            sudo swapon /swapfile 2>/dev/null || true
+          fi
           free -h
 
       - name: 拉 0.9.0 源码
