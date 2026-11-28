@@ -1,0 +1,61 @@
+# RUSTALL微雕 —— Starling 版（.hnmod）
+#
+# 这是链路验证包：装进 Starling 后应当能在「选项 > 模组」里看到一行
+# 「RUSTALL微雕 1.0.0」，说明整条链路（导入 → build server → 换库）是通的。
+# 真正的微雕功能还没接进来，见 README。
+
+[mod]
+id = "rustall_tiles"
+version = "1.0.0"
+priority = 200
+
+[compatibility]
+horizon_revision = "0e5bb58a44efa8e38ee067172a11e3c573829976"
+
+# 钩点：Options > Mods 里的那一行。
+# 微雕网格与盒分解作为真模块注入（模块里可以有多个函数，helper 只能有一个）
+[[module]]
+id = "tiles"
+file = "crates/horizon-client/src/game.rs"
+name = "rustall_tiles"
+source = "tiles.rs"
+
+[[injection]]
+id = "entity"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_block_entity"
+helper = "entity.rs"
+bindings = [
+  { name = "block", ty = "&str", value = "block" },
+  { name = "entity", ty = "&mut Option<(String, horizon_world::nbt::Compound)>", value = "&mut *entity" },
+]
+
+[[injection]]
+id = "submit"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_block_entity_submit"
+helper = "submit.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "block", ty = "&str", value = "block" },
+  { name = "draw", ty = "&mut crate::game::native_block_entity_draw::BlockEntityDraw", value = "&mut *draw" },
+]
+
+# 用代码声明方块（API 145）
+[[injection]]
+id = "blocks"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_blocks"
+helper = "blocks.rs"
+bindings = [
+  { name = "blocks", ty = "&mut Vec<horizon_mods::content::Block>", value = "&mut *blocks" },
+]
+
+[[injection]]
+id = "list"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_mods"
+helper = "list.rs"
+bindings = [
+  { name = "mods", ty = "&mut Vec<crate::game::native_hooks::NativeMod>", value = "&mut *mods" },
+]

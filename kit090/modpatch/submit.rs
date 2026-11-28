@@ -1,0 +1,43 @@
+// native_block_entity_submit（API 71）：把盒分解的结果画出来。
+//
+// 只画「外露的面」：相邻盒子贴合的那一面两边都不画，
+// 所以不会有重叠面、不会有 z-fighting 的黑色闪面。
+fn rustall_tiles_submit(
+    game: &crate::game::Game<'_>,
+    block: &str,
+    draw: &mut crate::game::native_block_entity_draw::BlockEntityDraw,
+) {
+    if block != "rustall_tiles:tiles" {
+        return;
+    }
+    use crate::game::native_block_entity_draw::CubeFace;
+    use crate::game::rustall_tiles as rt;
+
+    // 满亮：天光 15、方块光 15（各 16 倍）
+    draw.light = (15u32 << 4) | ((15u32 << 4) << 8);
+
+    const SPRITE: &str = "minecraft:block/stone";
+    const INSET: f32 = 0.999;
+
+    let grid = rt::demo_grid();
+    for b in rt::decompose(&grid) {
+        // 每个方向：整面都贴着别的占用格就不画
+        let mut faces: [Option<CubeFace<'_>>; 6] = [None; 6];
+        for (dir, slot) in faces.iter_mut().enumerate() {
+            if rt::exposed(&grid, &b, dir) {
+                *slot = Some(CubeFace { sprite: SPRITE, uv: None });
+            }
+        }
+        if faces.iter().all(|f| f.is_none()) {
+            continue;   // 整个盒子被包住，什么都不画
+        }
+        let f = |v: i32| v as f32 * INSET;
+        let _ = game.native_draw_cube(
+            draw,
+            [f(b.x0), f(b.y0), f(b.z0)],
+            [f(b.x1), f(b.y1), f(b.z1)],
+            faces,
+            0xFFFFFF,
+        );
+    }
+}

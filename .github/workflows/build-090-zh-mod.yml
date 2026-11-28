@@ -69,6 +69,19 @@ jobs:
           cp kit090/CJK-*.ttf src/crates/horizon-theme/fonts/
           ls -lh src/crates/horizon-theme/fonts/
 
+      - name: 装微雕原生模组
+        run: |
+          set -e
+          D=src/horizon-native-mods/rustall_tiles
+          mkdir -p "$D"
+          cp kit090/modpatch/horizon-native.json "$D/"
+          cp kit090/modpatch/horizon-mixin.toml "$D/"
+          cp kit090/modpatch/*.rs "$D/"
+          ls -l "$D"
+          # 打开它：horizon-mods.txt 一行一个
+          echo "native.rustall_tiles:true" >> src/horizon-mods.txt || true
+          cat src/horizon-mods.txt || true
+
       - name: 确认补丁真的进去了
         run: |
           test -f src/crates/horizon-client/src/hanhua_zh.json && echo "hanhua_zh.json OK"
