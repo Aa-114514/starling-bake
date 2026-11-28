@@ -192,13 +192,16 @@ pub fn exposed(grid: &Grid, b: &Box3, dir: usize) -> bool {
     }
 }
 
-/// 测试样本：整块 16³ 去掉最上面一层（y=15），得到 16×16×15 的石头。
-/// 少一个面，肉眼一眼能看出这是自定义几何而不是原版方块。
+/// 测试样本：整块 16³ 去掉最上面 8 层，留下 16×16×8 —— 半高的石头。
+/// 半高是原版没有的形状（台阶是 16×16×8 但那是另一个方块），
+/// 一眼就能确认几何真的是我们自己算出来的。
 pub fn demo_grid() -> Grid {
     let mut g = Grid::full();
-    for z in 0..N {
-        for x in 0..N {
-            g.set(x, 15, z, false);
+    for y in 8..N {
+        for z in 0..N {
+            for x in 0..N {
+                g.set(x, y, z, false);
+            }
         }
     }
     g
