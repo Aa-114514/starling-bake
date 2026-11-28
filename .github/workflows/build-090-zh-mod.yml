@@ -74,7 +74,7 @@ jobs:
         run: |
           for f in src/launcher/src/browser/horizon.rs src/crates/starling-catalog/src/lib.rs; do
             [ -f "$f" ] || continue
-            sed -i 's#https://horizon-rust.github.io/horizon-mods/index.json#https://build.114514box.com/index.json#g' "$f"
+            sed -i 's#https://horizon-rust.github.io/horizon-mods/index.json#https://aa-114514.github.io/starling-bake/index.json#g' "$f"
             sed -i 's#https://api.modrinth.com/v2/search#https://build.114514box.com/v2/search#g' "$f"
             echo "--- $f ---"
             grep -n 'build.114514box.com' "$f" || echo "(该文件无匹配)"
@@ -162,6 +162,70 @@ jobs:
           cp target/android/*.apk ../out/ 2>/dev/null || true
           cp target/android/*.apk.zip ../out/ 2>/dev/null || true
           ls -lh ../out
+
+      - name: 生成 Pages 索引
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess, urllib.request
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tok = os.environ["GH_TOKEN"]
+          def api(u):
+              r = urllib.request.Request(u, headers={"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "User-Agent": "idx"})
+              return json.load(urllib.request.urlopen(r, timeout=60))
+
+          seen, projects = set(), []
+          for rel in api(f"https://api.github.com/repos/{repo}/releases?per_page=100"):
+              for a in rel.get("assets", []):
+                  name = a["name"]
+                  if not name.endswith(".hmod"):
+                      continue
+                  stem = re.sub(r"\.hmod$", "", name, flags=re.I)
+                  stem = re.sub(r"[-_]v?\d+(\.\d+)*$", "", stem)
+                  key = stem.lower()
+                  if key in seen:
+                      continue
+                  seen.add(key)
+                  slug = re.sub(r"[^a-z0-9_.-]", "-", key).strip("-")
+                  pretty = {"rustall-tiles-content": ("RUSTALL微雕", "微方块系统：1/8 ~ 1/4096 五种粒度"),
+                            "rustall-tall": ("RUSTALL 超高山", "远视距 + 2096 格高的超高山维度")}
+                  title, summary = pretty.get(key, (stem, "由 Aa-114514/starling-bake 构建"))
+                  projects.append({
+                      "id": slug, "kind": "native-mod", "name": title,
+                      "summary": summary, "description": summary,
+                      "authors": ["RUSTALL"], "owners": ["Aa-114514"],
+                      "license": "MIT",
+                      "source": f"https://github.com/{repo}",
+                      "categories": ["content"], "tags": ["rustall"], "screenshots": [],
+                      "versions": [{
+                          "version": rel["tag_name"], "published": rel["created_at"][:10],
+                          "game": "26.3", "file": a["browser_download_url"],
+                          "sha256": "", "changelog": "",
+                      }],
+                  })
+
+          # sha256：下载算（文件都小，几十 KB）
+          import hashlib
+          for pr in projects:
+              v = pr["versions"][0]
+              try:
+                  r = urllib.request.Request(v["file"], headers={"User-Agent": "idx"})
+                  v["sha256"] = hashlib.sha256(urllib.request.urlopen(r, timeout=120).read()).hexdigest()
+              except Exception as e:
+                  print("sha fail", pr["id"], e, file=sys.stderr)
+                  v["sha256"] = "0" * 64
+
+          out = pathlib.Path("docs"); out.mkdir(exist_ok=True)
+          (out / "index.json").write_text(json.dumps({"projects": projects}, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("projects:", len(projects))
+          PY
+          git config user.email ci@local && git config user.name ci
+          git add docs/index.json
+          git diff --staged --quiet || git commit -qm "docs: refresh catalog index"
+          git push origin HEAD:main || true
 
       - uses: actions/upload-artifact@v4
         with:
