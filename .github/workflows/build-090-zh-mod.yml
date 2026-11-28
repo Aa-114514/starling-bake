@@ -43,12 +43,12 @@ jobs:
 
       - name: 拉 0.9.0 源码
         run: |
-          git clone --depth 1 --branch "$STARLING_TAG" https://github.com/starling-client/starling.git src || \
-          git clone --depth 1 https://github.com/starling-client/starling.git src
-          cd src
-          git log -1 --format='source commit %H %s'
+          curl -sSL -o /tmp/src.tar.gz "https://codeload.github.com/starling-client/starling/tar.gz/refs/tags/v0.9.0"
+          tar xzf /tmp/src.tar.gz
+          mv starling-0.9.0 src
+          cd src && git init -q . && git config user.email build@local && git config user.name build
 
-      - name: 打汉化与登录补丁
+      - name: 打补丁（汉化 + 登录 + 商店回退）
         run: |
           cd src
           git config user.email build@local
@@ -57,12 +57,24 @@ jobs:
             echo "=== applying $p ==="
             git apply --verbose "$p" || { echo "PATCH FAILED: $p"; exit 1; }
           done
+          if [ -f ../kit090/store-fallback.patch ]; then
+            git apply --verbose ../kit090/store-fallback.patch || echo "store-fallback 未应用（可忽略）"
+          fi
+          sed -i 's/^codegen-units = 1$/codegen-units = 256/' Cargo.toml || true
+          git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "starling v0.9.0 zh"
 
       - name: 拷中文字体
         run: |
           mkdir -p src/crates/horizon-theme/fonts
           cp kit090/CJK-*.ttf src/crates/horizon-theme/fonts/
           ls -lh src/crates/horizon-theme/fonts/
+
+      - name: 确认补丁真的进去了
+        run: |
+          test -f src/crates/horizon-client/src/hanhua_zh.json && echo "hanhua_zh.json OK"
+          test -f src/crates/horizon-theme/fonts/CJK-Regular.ttf && echo "CJK font OK"
+          grep -q 'oauth20_connect.srf' src/crates/starling-account/src/lib.rs && echo "login patch OK"
+          python3 -c "import json;print('游戏内词条', len(json.load(open('src/crates/horizon-client/assets/horizon/lang/zh_cn.json'))))"
 
       - uses: actions/setup-python@v5
         with:
@@ -98,18 +110,21 @@ jobs:
           grep -rl 'curl\.exe' src --include='*.py' --include='*.sh' 2>/dev/null | xargs -r sed -i 's/curl\.exe/curl/g' || true
           sudo ln -sf "$(command -v curl)" /usr/local/bin/curl.exe
 
-      - name: 预取导出器输入
-        working-directory: src
-        run: python3 tools/prefetch_exporter_inputs.py .
+      # 0.9.0 上游没有 tools/prefetch_exporter_inputs.py（那是 0.8.0 CN 版自加的），跳过
 
       # 固定签名：用仓库里自己的 keystore，所有版本可覆盖安装
       - name: 用固定密钥库签名
         run: |
-          cp sign/rustall.keystore target-android.keystore 2>/dev/null || mkdir -p target/android && cp sign/rustall.keystore target/android/rustall.keystore
-          echo "HORIZON_ANDROID_KEYSTORE=$PWD/target/android/rustall.keystore" >> "$GITHUB_ENV"
-          echo "HORIZON_ANDROID_KEY_ALIAS=rustall" >> "$GITHUB_ENV"
-          echo "HORIZON_ANDROID_STORE_PASSWORD=RustallTiles2026" >> "$GITHUB_ENV"
-          echo "HORIZON_ANDROID_KEY_PASSWORD=RustallTiles2026" >> "$GITHUB_ENV"
+          set -e
+          mkdir -p "$RUNNER_TEMP/sign"
+          cp sign/rustall.keystore "$RUNNER_TEMP/sign/rustall.keystore"
+          ls -l "$RUNNER_TEMP/sign/"
+          {
+            echo "HORIZON_ANDROID_KEYSTORE=$RUNNER_TEMP/sign/rustall.keystore"
+            echo "HORIZON_ANDROID_KEY_ALIAS=rustall"
+            echo "HORIZON_ANDROID_STORE_PASSWORD=RustallTiles2026"
+            echo "HORIZON_ANDROID_KEY_PASSWORD=RustallTiles2026"
+          } >> "$GITHUB_ENV"
 
       - name: 编译 APK
         run: |
