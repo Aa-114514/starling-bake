@@ -1,0 +1,8 @@
+{
+  "keystore": "sign/rustall.keystore",
+  "alias": "rustall",
+  "storePassword": "RustallTiles2026",
+  "keyPassword": "RustallTiles2026",
+  "note": "固定签名：所有构建共用此密钥库，因此后续版本可直接覆盖安装。sha256=8D3B185B3035D49EEC04AFD8880B2A246C753180AAB0E1FF15860071A58A7331",
+  "validityDays": 36500
+}

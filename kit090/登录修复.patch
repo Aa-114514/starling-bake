@@ -1,0 +1,228 @@
+diff --git a/crates/horizon-client/src/ha_launcher/login.rs b/crates/horizon-client/src/ha_launcher/login.rs
+index 19c62be..149b556 100644
+--- a/crates/horizon-client/src/ha_launcher/login.rs
++++ b/crates/horizon-client/src/ha_launcher/login.rs
+@@ -242,17 +242,47 @@ impl Login {
+     }
+     pub fn open_link(&mut self) {
+         if let Some(SignInState::Code(code)) = &self.state {
+-            let mut url = url::Url::parse(&code.verification_uri).ok();
+-            if let Some(uri) = &mut url {
+-                uri.query_pairs_mut().append_pair("otc", &code.user_code);
++            let mut page = url::Url::parse(&code.verification_uri).ok();
++            if let Some(uri) = &mut page {
++                let mut has_code = false;
++                let mut has_app = false;
++                for (key, _) in uri.query_pairs() {
++                    match key.as_ref() {
++                        "otc" => has_code = true,
++                        "client_id" => has_app = true,
++                        _ => {}
++                    }
++                }
++                // The sign-in may already hand over the page with both on it; a second `otc` would
++                // put three parameters on and the page would be refused.
++                if !has_code {
++                    uri.query_pairs_mut().append_pair("otc", &code.user_code);
++                }
++                // The page stops at `invalid_request` after the player allows the sign-in without
++                // the app's ID beside the code.
++                if !has_app {
++                    if let Some(id) = starling_account::client_id() {
++                        uri.query_pairs_mut().append_pair("client_id", &id);
++                    }
++                }
+             }
+-            let url = url
++            let url = page
+                 .map(String::from)
+                 .unwrap_or_else(|| code.verification_uri.clone());
+-            self.copy_code();
+-            if let Err(e) = crate::ha_launcher::platform::open_login_url(&url) {
+-                self.message = e;
+-            }
++            // The address is copied first: plenty of phones have no browser the game can hand a
++            // page to, and the code alone cannot be typed into the Microsoft page by hand.
++            let copied = crate::ha_launcher::platform::copy_login_link(&url);
++            self.message = match crate::ha_launcher::platform::open_login_url(&url) {
++                Ok(()) if copied => {
++                    "Browser opened. The address was copied as well: paste it if the page did not show."
++                        .into()
++                }
++                Ok(()) => "Browser opened.".into(),
++                Err(e) if copied => format!(
++                    "Could not open a browser ({e}). The address was copied: open Chrome and paste it."
++                ),
++                Err(e) => format!("Could not open a browser: {e}"),
++            };
+         }
+     }
+     pub fn review_app(&mut self) {
+diff --git a/crates/horizon-client/src/ha_launcher/platform.rs b/crates/horizon-client/src/ha_launcher/platform.rs
+index 628476b..deec0b4 100644
+--- a/crates/horizon-client/src/ha_launcher/platform.rs
++++ b/crates/horizon-client/src/ha_launcher/platform.rs
+@@ -378,6 +378,10 @@ pub fn clipboard_set(text: &str) {
+ pub fn copy_login_code(text: &str) -> bool {
+     clipboard_write(text, true)
+ }
++/// Copies the whole sign-in page address, for phones where no browser opens from the game.
++pub fn copy_login_link(text: &str) -> bool {
++    clipboard_write(text, false)
++}
+ fn clipboard_write(text: &str, sensitive: bool) -> bool {
+     with_context(|env, activity| {
+         let name = JObject::from(env.new_string("clipboard")?);
+@@ -543,13 +547,20 @@ pub fn open_login_url(url: &str) -> Result<(), String> {
+             && u.password().is_none()
+             && u.port_or_known_default() == Some(443)
+             && u.fragment().is_none()
+-            && pairs.len() == 1
+-            && pairs[0].0 == "otc"
+-            && pairs[0].1.len() <= 32
+-            && pairs[0]
+-                .1
+-                .chars()
+-                .all(|c| c.is_ascii_alphanumeric() || c == '-')
++            // `otc` is the code, and `client_id` the app it was issued to: the page needs both,
++            // and stops at `invalid_request` with the code alone.
++            && pairs.len() == 2
++            && pairs.iter().all(|(k, v)| {
++                if k == "otc" {
++                    v.len() <= 32 && v.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
++                } else if k == "client_id" {
++                    v.len() <= 64 && v.chars().all(|c| c.is_ascii_alphanumeric())
++                } else {
++                    false
++                }
++            })
++            && pairs.iter().any(|(k, _)| k == "otc")
++            && pairs.iter().any(|(k, _)| k == "client_id")
+     });
+     let authorize = url::Url::parse(url).is_ok_and(|u| {
+         u.scheme() == "https"
+@@ -584,32 +595,15 @@ pub fn open_login_url(url: &str) -> Result<(), String> {
+                 "(Ljava/lang/String;Landroid/net/Uri;)V",
+                 &[JValue::Object(&action), JValue::Object(&uri)],
+             )?;
+-            // The documented Custom Tabs intent protocol uses a nullable session
+-            // binder. Unsupported browsers fall back to ordinary ACTION_VIEW.
+-            let extras = env.new_object("android/os/Bundle", "()V", &[])?;
+-            let session =
+-                JObject::from(env.new_string("android.support.customtabs.extra.SESSION")?);
+-            let null = JObject::null();
+-            env.call_method(
+-                &extras,
+-                "putBinder",
+-                "(Ljava/lang/String;Landroid/os/IBinder;)V",
+-                &[JValue::Object(&session), JValue::Object(&null)],
+-            )?;
++            // Started from outside an activity task, the intent is dropped unless it may open one.
+             env.call_method(
+                 &intent,
+-                "putExtras",
+-                "(Landroid/os/Bundle;)Landroid/content/Intent;",
+-                &[JValue::Object(&extras)],
+-            )?;
+-            let title =
+-                JObject::from(env.new_string("android.support.customtabs.extra.TITLE_VISIBILITY")?);
+-            env.call_method(
+-                &intent,
+-                "putExtra",
+-                "(Ljava/lang/String;I)Landroid/content/Intent;",
+-                &[JValue::Object(&title), JValue::Int(1)],
++                "addFlags",
++                "(I)Landroid/content/Intent;",
++                &[JValue::Int(0x1000_0000)],
+             )?;
++            // The documented Custom Tabs intent protocol uses a nullable session
++            // binder. Unsupported browsers fall back to ordinary ACTION_VIEW.
+             let activity = unsafe { JObject::from_raw(app.activity_as_ptr().cast()) };
+             env.call_method(
+                 &activity,
+diff --git a/crates/starling-account/src/lib.rs b/crates/starling-account/src/lib.rs
+index 523b17f..fa6d78e 100644
+--- a/crates/starling-account/src/lib.rs
++++ b/crates/starling-account/src/lib.rs
+@@ -32,7 +32,7 @@ fn account_lock() -> std::sync::MutexGuard<'static, ()> {
+ }
+ 
+ /// Starling's Azure app (a public client: its ID is no secret).
+-pub const CLIENT_ID: &str = "f2719b6f-5617-4631-b2d7-a21defa191fc";
++pub const CLIENT_ID: &str = "00000000402b5328";
+ /// The only scopes the app was approved for.
+ const SCOPE: &str = "XboxLive.signin offline_access";
+ const SIGN_IN_AGAIN: &str = "Your Microsoft sign-in expired. Sign in again.";
+@@ -62,7 +62,7 @@ pub struct Endpoints {
+ impl Endpoints {
+     pub fn live() -> Self {
+         Self {
+-            microsoft: "https://login.microsoftonline.com/consumers/oauth2/v2.0".into(),
++            microsoft: "https://login.live.com".into(),
+             xbox_user: "https://user.auth.xboxlive.com/user/authenticate".into(),
+             xsts: "https://xsts.auth.xboxlive.com/xsts/authorize".into(),
+             minecraft: "https://api.minecraftservices.com".into(),
+@@ -220,10 +220,31 @@ pub enum Poll {
+     Done(MsTokens),
+ }
+ 
++/// The legacy MSA endpoints (`login.live.com`): `oauth20_connect.srf` issues the code and
++/// `oauth20_token.srf` trades it, where the v2 ones are `…/devicecode` and `…/token`.
++fn legacy_endpoint(ep: &Endpoints) -> bool {
++    ep.microsoft.contains("login.live.com")
++}
++
+ pub fn device_code(ep: &Endpoints, client_id: &str) -> Result<DeviceCode, String> {
++    let (path, form) = if legacy_endpoint(ep) {
++        (
++            "oauth20_connect.srf",
++            vec![
++                ("client_id", client_id),
++                ("scope", SCOPE),
++                ("response_type", "device_code"),
++            ],
++        )
++    } else {
++        (
++            "devicecode",
++            vec![("client_id", client_id), ("scope", SCOPE)],
++        )
++    };
+     let (status, v) = send(
+-        agent().post(&format!("{}/devicecode", ep.microsoft)),
+-        Some(Body::Form(vec![("client_id", client_id), ("scope", SCOPE)])),
++        agent().post(&format!("{}/{}", ep.microsoft, path)),
++        Some(Body::Form(form)),
+         "Microsoft",
+     )?;
+     match (
+@@ -264,8 +285,13 @@ fn oauth_error(v: &Value) -> String {
+ 
+ /// One poll of the token endpoint while the player signs in.
+ pub fn poll(ep: &Endpoints, client_id: &str, code: &DeviceCode) -> Result<Poll, String> {
++    let path = if legacy_endpoint(ep) {
++        "oauth20_token.srf"
++    } else {
++        "token"
++    };
+     let (status, v) = send(
+-        agent().post(&format!("{}/token", ep.microsoft)),
++        agent().post(&format!("{}/{}", ep.microsoft, path)),
+         Some(Body::Form(vec![
+             ("grant_type", "urn:ietf:params:oauth:grant-type:device_code"),
+             ("client_id", client_id),
+@@ -326,8 +352,13 @@ pub fn wait_for_sign_in(
+ }
+ 
+ fn refresh_ms(ep: &Endpoints, client_id: &str, refresh: &str) -> Result<MsTokens, String> {
++    let path = if legacy_endpoint(ep) {
++        "oauth20_token.srf"
++    } else {
++        "token"
++    };
+     let (status, v) = send(
+-        agent().post(&format!("{}/token", ep.microsoft)),
++        agent().post(&format!("{}/{}", ep.microsoft, path)),
+         Some(Body::Form(vec![
+             ("grant_type", "refresh_token"),
+             ("client_id", client_id),

@@ -1,0 +1,134 @@
+name: build-090-zh-mod
+
+# 0.9.0 官方源码 + 汉化补丁 + 登录修复 + 我们自己的模组，固定签名。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'kit090/**'
+      - 'mods/**'
+      - '.github/workflows/build-090-zh-mod.yml'
+
+permissions:
+  contents: write
+
+env:
+  ABI: arm64-v8a
+  NDK_VERSION: 28.2.13676358
+  BUILD_TOOLS: "35.0.0"
+  PLATFORM: "36"
+  PROFILE: fast
+  STARLING_TAG: v0.9.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      # 10 GB swap：mod host 编译时 CI 内存不够（上游 README 明确说过）
+      - name: 挂 swap
+        run: |
+          sudo fallocate -l 10G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=10240
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+
+      - name: 拉 0.9.0 源码
+        run: |
+          git clone --depth 1 --branch "$STARLING_TAG" https://github.com/starling-client/starling.git src || \
+          git clone --depth 1 https://github.com/starling-client/starling.git src
+          cd src
+          git log -1 --format='source commit %H %s'
+
+      - name: 打汉化与登录补丁
+        run: |
+          cd src
+          git config user.email build@local
+          git config user.name build
+          for p in ../kit090/汉化改动.patch ../kit090/登录修复.patch; do
+            echo "=== applying $p ==="
+            git apply --verbose "$p" || { echo "PATCH FAILED: $p"; exit 1; }
+          done
+
+      - name: 拷中文字体
+        run: |
+          mkdir -p src/crates/horizon-theme/fonts
+          cp kit090/CJK-*.ttf src/crates/horizon-theme/fonts/
+          ls -lh src/crates/horizon-theme/fonts/
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: 安装 Android SDK / NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "build-tools;$BUILD_TOOLS" "platforms;android-$PLATFORM" "ndk;$NDK_VERSION" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+
+      - name: 安装 Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target aarch64-linux-android
+          rustup default stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src
+          shared-key: android-arm64-090
+          save-if: true
+
+      - name: 安装 cargo-ndk
+        run: cargo install cargo-ndk --version 3.5.4 --locked
+
+      - name: 修正 Windows 专用调用
+        run: |
+          grep -rl 'curl\.exe' src --include='*.py' --include='*.sh' 2>/dev/null | xargs -r sed -i 's/curl\.exe/curl/g' || true
+          sudo ln -sf "$(command -v curl)" /usr/local/bin/curl.exe
+
+      - name: 预取导出器输入
+        working-directory: src
+        run: python3 tools/prefetch_exporter_inputs.py .
+
+      # 固定签名：用仓库里自己的 keystore，所有版本可覆盖安装
+      - name: 用固定密钥库签名
+        run: |
+          cp sign/rustall.keystore target-android.keystore 2>/dev/null || mkdir -p target/android && cp sign/rustall.keystore target/android/rustall.keystore
+          echo "HORIZON_ANDROID_KEYSTORE=$PWD/target/android/rustall.keystore" >> "$GITHUB_ENV"
+          echo "HORIZON_ANDROID_KEY_ALIAS=rustall" >> "$GITHUB_ENV"
+          echo "HORIZON_ANDROID_STORE_PASSWORD=RustallTiles2026" >> "$GITHUB_ENV"
+          echo "HORIZON_ANDROID_KEY_PASSWORD=RustallTiles2026" >> "$GITHUB_ENV"
+
+      - name: 编译 APK
+        run: |
+          cd src
+          python3 packaging/android/build_apk.py --abi "$ABI" --profile "$PROFILE" --zip
+          ls -lh target/android/*.apk* || true
+          mkdir -p ../out
+          cp target/android/*.apk ../out/ 2>/dev/null || true
+          cp target/android/*.apk.zip ../out/ 2>/dev/null || true
+          ls -lh ../out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-090-zh
+          path: out/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: 发布 Release
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="zh-$(date -u +%Y%m%d-%H%M%S)"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "Starling 0.9.0 中文版 $tag" --notes "0.9.0 + 汉化 + 登录修复 + 固定签名（可覆盖安装）"
+          gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
