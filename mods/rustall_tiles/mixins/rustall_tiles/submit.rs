@@ -1,6 +1,10 @@
-// native_block_entity_submit（API 71）：按贪心盒分解绘制微雕方块。
-// 每个盒子画一次 native_draw_cube，内部面（整面贴着另一占用格）不画，
-// 所以不会有重叠面、不会 z-fighting。
+// native_block_entity_submit（API 71）：两路对照，一次构建就能分辨卡在哪。
+//
+// A 路（格 0,0,0）：translate 到格位再 scale 1/16，用 native_draw_block 画
+//    minecraft:stone 的模型。不依赖 sprite 名字符串，验证「钩子被调用 + 姿态栈正确」。
+// B 路（格 8,0,8）：native_draw_cube 精确盒子，验证 sprite 名是否命中图集。
+//
+// 两者都内缩 999/1000，避免与方块自身表面共面导致 z-fighting。
 fn rustall_tiles_submit(
     game: &crate::game::Game<'_>,
     block: &str,
@@ -10,23 +14,24 @@ fn rustall_tiles_submit(
         return;
     }
     use crate::game::native_block_entity_draw::CubeFace;
-    use crate::game::rustall_tiles as rt;
 
-    const SPRITE: &str = "minecraft:block/stone";
-    let grid = rt::demo_grid();
-    for b in rt::decompose(&grid) {
-        let mut faces: [Option<CubeFace<'_>>; 6] = [None; 6];
-        for (dir, slot) in faces.iter_mut().enumerate() {
-            if rt::exposed(&grid, &b, dir) {
-                *slot = Some(CubeFace { sprite: SPRITE, uv: None });
-            }
-        }
-        let _ = game.native_draw_cube(
-            draw,
-            [b.x0 as f32, b.y0 as f32, b.z0 as f32],
-            [b.x1 as f32, b.y1 as f32, b.z1 as f32],
-            faces,
-            0xFFFFFF,
-        );
-    }
+    const S: f32 = 1.0 / 16.0;
+    const INSET: f32 = 0.999;
+
+    // A 路：完整方块模型缩到 1/16，放在 (0,0,0) 格
+    draw.push();
+    draw.translate([0.0, 0.0, 0.0]);
+    draw.scale([S * INSET, S * INSET, S * INSET]);
+    let _ = game.native_draw_block(draw, "minecraft:stone", &[]);
+    draw.pop();
+
+    // B 路：精确盒子，放在 (8,0,8) 格，六面都给
+    let face = Some(CubeFace { sprite: "minecraft:block/stone", uv: None });
+    let _ = game.native_draw_cube(
+        draw,
+        [8.0, 0.0, 8.0],
+        [8.9, 0.9, 8.9],
+        [face, face, face, face, face, face],
+        0xFFFFFF,
+    );
 }

@@ -192,10 +192,39 @@ pub fn exposed(grid: &Grid, b: &Box3, dir: usize) -> bool {
     }
 }
 
-/// 演示用网格：整块填满，只挖掉西北下角那一格。
-/// 分解后正好是 3 个盒子，用来验证「挖一格 → 三盒」这条逻辑。
+/// 测试样本：整块 16³ 去掉最上面一层（y=15），得到 16×16×15 的石头。
+/// 少一个面，肉眼一眼能看出这是自定义几何而不是原版方块。
 pub fn demo_grid() -> Grid {
     let mut g = Grid::full();
-    g.set(0, 0, 0, false);
+    for z in 0..N {
+        for x in 0..N {
+            g.set(x, 15, z, false);
+        }
+    }
     g
+}
+
+/// 幽灵落点用的坐标：给定命中点在本方块内的格坐标，返回该格
+/// 对应的「格子下角」在世界中的位置（0..1 相对本方块），
+/// 供放置预览与碰撞外框使用。
+pub fn cell_origin(x: i32, y: i32, z: i32) -> Option<[f32; 3]> {
+    if !(0..N).contains(&x) || !(0..N).contains(&y) || !(0..N).contains(&z) {
+        return None;
+    }
+    Some([
+        x as f32 / N as f32,
+        y as f32 / N as f32,
+        z as f32 / N as f32,
+    ])
+}
+
+/// 由世界坐标的小数部分换算格坐标（16 分之一）。
+pub fn cell_at_fraction(fx: f64, fy: f64, fz: f64) -> Option<(i32, i32, i32)> {
+    let conv = |f: f64| -> Option<i32> {
+        if !(0.0..1.0).contains(&f) {
+            return None;
+        }
+        Some((f * N as f64).floor() as i32)
+    };
+    Some((conv(fx)?, conv(fy)?, conv(fz)?))
 }
