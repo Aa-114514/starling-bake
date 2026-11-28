@@ -1,8 +1,7 @@
-# RUSTALL微雕 —— Starling 版（.hnmod）
+# RUSTALL微雕 —— 原生模组（mixin bundle）
 #
-# 这是链路验证包：装进 Starling 后应当能在「选项 > 模组」里看到一行
-# 「RUSTALL微雕 1.0.0」，说明整条链路（导入 → build server → 换库）是通的。
-# 真正的微雕功能还没接进来，见 README。
+# 由 native_build.sh 调 horizon-mixins 注入进游戏库。
+# 下面 horizon_revision 那一行会被 native_build.sh 自动改写成实际构建的 commit。
 
 [mod]
 id = "rustall_tiles"
