@@ -46,6 +46,34 @@ bindings = [
   { name = "canceled", ty = "&mut bool", value = "&mut *canceled" },
 ]
 
+
+# Dynamic collision: visual boxes and physical collision share the same greedy decomposition.
+
+# Outline/selection boxes follow the same greedy decomposition as collision and rendering.
+[[injection]]
+id = "outline"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::Game<'_>::outline_boxes_in_context"
+helper = "outline.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "world", ty = "&horizon_client::world::World", value = "world" },
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+]
+
+[[injection]]
+id = "collision"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::Game<'_>::block_collision_shape_in"
+helper = "collision.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "world", ty = "&horizon_client::world::World", value = "world" },
+  { name = "p", ty = "[i32; 3]", value = "p" },
+]
+
 [[injection]]
 id = "items"
 kind = "HEAD"
@@ -85,6 +113,17 @@ bindings = [
   { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
   { name = "mod_id", ty = "&str", value = "mod_id" },
   { name = "button", ty = "usize", value = "button" },
+]
+
+
+# Register a real block entity type so placement creates NBT and the renderer calls submit.
+[[injection]]
+id = "block_entity_type"
+kind = "RETURN"
+target = "horizon_client::game::api_values::block_entity_declarations"
+helper = "block_entity_type.rs"
+bindings = [
+  { name = "declarations", ty = "Vec<horizon_mod_package::content::BlockEntityType>", value = "$value" },
 ]
 
 [[injection]]
