@@ -174,71 +174,88 @@ jobs:
 
           repo = os.environ["GITHUB_REPOSITORY"]
           tok = os.environ["GH_TOKEN"]
-          api = "https://api.github.com"
+          API = "https://api.github.com"
 
-          def get(u, raw=False):
+          def open_json(u):
               r = urllib.request.Request(u, headers={
                   "Authorization": "Bearer " + tok,
                   "Accept": "application/vnd.github+json",
-                  "User-Agent": "idx",
+                  "User-Agent": "catalog",
               })
-              return urllib.request.urlopen(r, timeout=90).read()
+              return json.load(urllib.request.urlopen(r, timeout=90))
 
-          releases = json.loads(get(f"{api}/repos/{repo}/releases?per_page=100"))
-          seen, projects = set(), []
-          pretty = {
-              "rustall-tiles-content": ("RUSTALL微雕", "微方块系统：把方块凿成 1/8 ~ 1/4096"),
+          def open_bytes(u):
+              r = urllib.request.Request(u, headers={"User-Agent": "catalog"})
+              return urllib.request.urlopen(r, timeout=180).read()
+
+          PRETTY = {
+              "rustall-tiles-content": ("RUSTALL微雕", "把方块凿成 1/8 ~ 1/4096 的微雕系统"),
               "rustall-tall": ("RUSTALL 超高山", "远视距 + 2096 格高的超高山维度"),
               "rustall-vision": ("RUSTALL 远视距", "解锁渲染距离上限"),
           }
-          for rel in releases:
-              for a in rel.get("assets", []):
-                  if not a["name"].endswith(".hmod"):
+
+          seen, projects = set(), []
+          for rel in open_json(f"{API}/repos/{repo}/releases?per_page=100"):
+              for asset in rel.get("assets", []):
+                  name = asset["name"]
+                  if not name.endswith(".hmod"):
                       continue
-                  stem = re.sub(r"\.hmod$", "", a["name"], flags=re.I)
+                  stem = re.sub(r"\.hmod$", "", name, flags=re.I)
                   stem = re.sub(r"[-_]v?\d+(\.\d+)*$", "", stem)
-                  key = re.sub(r"[^a-z0-9_.-]", "-", stem.lower()).strip("-")
-                  if key in seen:
+                  pid = re.sub(r"[^a-z0-9_.-]", "-", stem.lower()).strip("-")
+                  if pid in seen:
                       continue
-                  seen.add(key)
-                  title, summary = pretty.get(key, (stem, "由 " + repo + " 构建"))
+                  seen.add(pid)
+                  title, summary = PRETTY.get(pid, (stem, "由 " + repo + " 构建"))
+                  try:
+                      blob = open_bytes(asset["browser_download_url"])
+                      digest = hashlib.sha256(blob).hexdigest()
+                      size = len(blob)
+                  except Exception as exc:
+                      print("skip", pid, exc, file=sys.stderr)
+                      continue
                   projects.append({
-                      "id": key, "kind": "native-mod", "name": title,
-                      "summary": summary, "description": summary,
-                      "authors": ["RUSTALL"], "owners": ["Aa-114514"],
+                      "id": pid,
+                      "kind": "mod",
+                      "name": title,
+                      "summary": summary,
+                      "description": summary,
+                      "authors": ["RUSTALL"],
+                      "owners": ["Aa-114514"],
                       "license": "MIT",
-                      "source": "https://github.com/" + repo,
-                      "categories": ["content"], "tags": ["rustall"],
-                      "screenshots": [],
+                      "source": f"https://github.com/{repo}",
                       "versions": [{
                           "version": rel["tag_name"],
                           "published": rel["created_at"][:10],
-                          "game": "26.3",
-                          "file": a["browser_download_url"],
-                          "sha256": "",
                           "changelog": "",
+                          "api": "0.1",
+                          "game": "26.3",
+                          "file": {
+                              "name": name,
+                              "url": asset["browser_download_url"],
+                              "size": size,
+                              "sha256": digest,
+                          },
                       }],
                   })
 
-          for pr in projects:
-              v = pr["versions"][0]
-              try:
-                  blob = get(v["file"])
-                  v["sha256"] = hashlib.sha256(blob).hexdigest()
-              except Exception as exc:
-                  print("sha fail", pr["id"], exc, file=sys.stderr)
-                  v["sha256"] = "0" * 64
+          doc = {
+              "schema": 1,
+              "generated": __import__("datetime").datetime.now(
+                  __import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "projects": projects,
+              "revoked": [],
+          }
 
           out = pathlib.Path("docs")
           out.mkdir(exist_ok=True)
           (out / "index.json").write_text(
-              json.dumps({"projects": projects}, ensure_ascii=False, indent=1),
-              encoding="utf-8")
-          print("catalog projects:", len(projects))
+              json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("catalog:", len(projects), "projects, schema 1")
           PY
           git config user.email ci@local && git config user.name ci
           git add docs/index.json
-          git diff --staged --quiet || git commit -qm "docs: refresh catalog"
+          git diff --staged --quiet || git commit -qm "docs: refresh catalog (schema 1)"
           git push origin HEAD:main || true
 
       - name: 编译带模组的 APK
