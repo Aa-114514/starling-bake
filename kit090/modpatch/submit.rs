@@ -1,8 +1,11 @@
 // native_block_entity_submit：从方块实体 NBT 读取真实微格并绘制贪心合并盒。
 //
-// ★ 单位：native_draw_cube 的两个角是「16 分之一格」（texel），跟方块模型元素一样。
-//   传 [16,16,16] 才是 1 个方块；传 [1,1,1] 只有 1/16 方块。
-//   之前写 v/16 把整个方块缩成了 1 格，看起来就像「角落里一小块」。
+// 单位：native_draw_cube 的 from/to 是 texel（16 分之一格），格坐标直接用。
+//
+// 本轮加「绘制通路探针」：
+//   在方块底部 y=0..3 画一条红色薄板（用 horizon/white，atlas 里必定存在的 key）。
+//   看到红板 = 绘制通路正常，问题只在 sprite key；
+//   连红板都没有 = native_draw_cube 整个不产出几何。
 fn rustall_tiles_submit(
     game: &crate::game::Game<'_>,
     pos: [i32; 3],
@@ -13,60 +16,46 @@ fn rustall_tiles_submit(
 ) {
     use crate::game::native_block_entity_draw::CubeFace;
     use crate::game::rustall_tiles as rt;
-    use horizon_core::nbt::Tag;
+    use horizon_core::nbt::{JavaString, Tag};
 
     let _ = (pos, state);
-    let named = block == "rustall_tiles:tiles" || entity.id() == "rustall_tiles:tiles";
+    if block != "rustall_tiles:tiles" && entity.id() != "rustall_tiles:tiles" {
+        return;
+    }
 
     game.native_draw_set_light(draw, (15u32 << 4) | ((15u32 << 4) << 8));
 
-    if !named {
-        return;
-    }
-
-    let cells_key = horizon_core::nbt::JavaString::from("cells");
-    let material_key = horizon_core::nbt::JavaString::from("material");
-    let (grid, initialised) = match entity.nbt.get(&cells_key) {
-        Some(Tag::ByteArray(bytes)) => match rt::Grid::from_bytes(bytes) {
-            Some(grid) => (grid, true),
-            None => (rt::Grid::full(), false),
-        },
-        _ => (rt::Grid::full(), false),
-    };
-
-    // 探针：submit 被调用但 NBT 没初始化时，在方块中心画一个红色小方块。
-    // 看到红块 = 实体渲染通了、只是 NBT 没写进去；什么都看不到 = submit 压根没被调用。
-    if !initialised {
-        const RED: &str = "horizon/white";
+    // 探针：底部红色薄板。horizon/white 是 HudAtlas 硬编码插入的 key，必定存在。
+    {
+        const WHITE: &str = "horizon/white";
         let faces: [Option<CubeFace<'_>>; 6] = [
-            Some(CubeFace::new(RED)),
-            Some(CubeFace::new(RED)),
-            Some(CubeFace::new(RED)),
-            Some(CubeFace::new(RED)),
-            Some(CubeFace::new(RED)),
-            Some(CubeFace::new(RED)),
+            Some(CubeFace::new(WHITE)),
+            Some(CubeFace::new(WHITE)),
+            Some(CubeFace::new(WHITE)),
+            Some(CubeFace::new(WHITE)),
+            Some(CubeFace::new(WHITE)),
+            Some(CubeFace::new(WHITE)),
         ];
-        let _ = game.native_draw_cube(draw, [6.0, 6.0, 6.0], [10.0, 10.0, 10.0], faces, 0xFF0000);
-        return;
+        let _ = game.native_draw_cube(draw, [0.0, 0.0, 0.0], [16.0, 3.0, 16.0], faces, 0xFF0000);
     }
 
-    // 材质：NBT 里存的是 "minecraft:stone" 这类方块 id；atlas key 是 "block/stone"。
-    let sprite: &str = match entity.nbt.get(&material_key) {
-        Some(Tag::String(_)) => "block/stone",
-        _ => "block/stone",
+    let cells_key = JavaString::from("cells");
+    let grid = match entity.nbt.get(&cells_key) {
+        Some(Tag::ByteArray(bytes)) => rt::Grid::from_bytes(bytes).unwrap_or_else(rt::Grid::full),
+        _ => rt::Grid::full(),
     };
 
+    const SPRITE: &str = "block/stone";
     for b in rt::decompose(&grid) {
         let mut faces: [Option<CubeFace<'_>>; 6] = [None, None, None, None, None, None];
         for (dir, face) in faces.iter_mut().enumerate() {
             if rt::exposed(&grid, &b, dir) {
-                *face = Some(CubeFace::new(sprite));
+                *face = Some(CubeFace::new(SPRITE));
             }
         }
         if faces.iter().all(Option::is_none) {
             continue;
         }
-        // 格坐标直接就是 texel，不再除以 N。
         let f = |v: i32| v as f32;
         let _ = game.native_draw_cube(
             draw,

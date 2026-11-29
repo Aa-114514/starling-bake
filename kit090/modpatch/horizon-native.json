@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "rustall_tiles",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "game": "26.3",
   "horizon": "0e5bb58a44efa8e38ee067172a11e3c573829976",
   "mixins": "5a64af938ec86b00d53d16a408aabc0038fb3e57",
