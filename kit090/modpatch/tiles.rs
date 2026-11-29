@@ -8,6 +8,7 @@ pub const N: i32 = 16;
 pub const CELLS: usize = 4096;
 
 /// 16³ 占用位图：64 个 u64，一格一位。
+#[derive(Clone, PartialEq, Eq)]
 pub struct Grid {
     bits: [u64; 64],
 }
@@ -52,6 +53,70 @@ impl Grid {
 
     pub fn count(&self) -> usize {
         self.bits.iter().map(|w| w.count_ones() as usize).sum()
+    }
+
+    /// 4096 位占用表写成 512 字节；NBT 用 ByteArray 保存这一份即可。
+    pub fn to_bytes(&self) -> Vec<i8> {
+        let mut out = Vec::with_capacity(512);
+        for word in self.bits {
+            out.extend(word.to_le_bytes().map(|b| b as i8));
+        }
+        out
+    }
+
+    /// 从 NBT ByteArray 恢复。长度或版本不对时交给调用方使用迁移默认。
+    pub fn from_bytes(bytes: &[i8]) -> Option<Self> {
+        if bytes.len() != 512 {
+            return None;
+        }
+        let mut bits = [0u64; 64];
+        for (i, chunk) in bytes.chunks_exact(8).enumerate() {
+            let raw: [u8; 8] = core::array::from_fn(|k| chunk[k] as u8);
+            bits[i] = u64::from_le_bytes(raw);
+        }
+        Some(Self { bits })
+    }
+
+    /// 对一个包含两次点击端点的闭区间添加或删除微格。
+    pub fn edit_box(&mut self, a: Cell, b: Cell, add: bool) -> usize {
+        let min = Cell::new(a.x.min(b.x), a.y.min(b.y), a.z.min(b.z));
+        let max = Cell::new(a.x.max(b.x), a.y.max(b.y), a.z.max(b.z));
+        let mut changed = 0;
+        for y in min.y..=max.y {
+            for z in min.z..=max.z {
+                for x in min.x..=max.x {
+                    if self.get(x, y, z) != add {
+                        self.set(x, y, z, add);
+                        changed += 1;
+                    }
+                }
+            }
+        }
+        changed
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Cell {
+    pub x: i32,
+    pub y: i32,
+    pub z: i32,
+}
+
+impl Cell {
+    pub fn new(x: i32, y: i32, z: i32) -> Self {
+        Self {
+            x: x.clamp(0, N - 1),
+            y: y.clamp(0, N - 1),
+            z: z.clamp(0, N - 1),
+        }
+    }
+
+    /// LT 的 1/2/4/8/16 网格档位：在 16³ 存储网格上吸附到对应步长。
+    pub fn snapped(self, grid: i32) -> Self {
+        let step = (N / grid.clamp(1, N)).max(1);
+        let snap = |v: i32| (v.clamp(0, N - 1) / step) * step;
+        Self::new(snap(self.x), snap(self.y), snap(self.z))
     }
 }
 

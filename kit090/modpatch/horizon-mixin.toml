@@ -5,11 +5,56 @@
 
 [mod]
 id = "rustall_tiles"
-version = "1.0.0"
+version = "1.1.0"
 priority = 200
 
 [compatibility]
 horizon_revision = "0e5bb58a44efa8e38ee067172a11e3c573829976"
+
+
+[[module]]
+id = "runtime"
+file = "crates/horizon-client/src/game.rs"
+name = "rustall_tiles_runtime"
+source = "runtime.rs"
+
+[[module]]
+id = "native"
+file = "crates/horizon-client/src/game.rs"
+name = "rustall_tiles_native"
+source = "native.rs"
+
+# LittleTiles-style two-point interaction. Official Wrench uses the same private Game::use_item site.
+[[injection]]
+id = "use"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::Game<'_>::use_item"
+helper = "use.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+# First corner: left click on a micro-tile block, cancel normal block breaking.
+[[injection]]
+id = "first"
+kind = "HEAD"
+target = "horizon_client::game::Game<'_>::native_left_click_block"
+helper = "first.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "canceled", ty = "&mut bool", value = "&mut *canceled" },
+]
+
+[[injection]]
+id = "items"
+kind = "HEAD"
+target = "horizon_client::game::Game<'_>::native_items"
+helper = "items.rs"
+bindings = [
+  { name = "context", ty = "&mod_api::RegistrationContext", value = "context" },
+  { name = "items", ty = "&mut Vec<mod_api::Item>", value = "&mut *items" },
+]
 
 # 钩点：Options > Mods 里的那一行。
 # 微雕网格与盒分解作为真模块注入（模块里可以有多个函数，helper 只能有一个）
