@@ -150,6 +150,30 @@ bindings = [
   { name = "entity", ty = "&mut Option<horizon_core::nbt::Compound>", value = "entity" },
 ]
 
+
+# Server sends the cells to every viewer, so a joined player draws the same sculpture.
+[[injection]]
+id = "update_tag"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_block_entity_update_tag"
+helper = "update_tag.rs"
+bindings = [
+  { name = "pos", ty = "[i32; 3]", value = "pos" },
+  { name = "entity", ty = "&mod_api::ModBlockEntity", value = "entity" },
+  { name = "tag", ty = "&mut Option<horizon_core::nbt::Compound>", value = "&mut *tag" },
+]
+
+# The sculpture fills its block; widen the culling box by a block.
+[[injection]]
+id = "bounds"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_block_entity_render_bounding_box"
+helper = "bounds.rs"
+bindings = [
+  { name = "block", ty = "&str", value = "block" },
+  { name = "bounds", ty = "&mut [f32; 6]", value = "&mut *bounds" },
+]
+
 [[injection]]
 id = "submit"
 kind = "HEAD"

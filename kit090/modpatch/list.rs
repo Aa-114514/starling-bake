@@ -2,7 +2,7 @@
 fn rustall_tiles_listed(mods: &mut Vec<crate::game::native_hooks::NativeMod>) {
     mods.push(crate::game::native_hooks::NativeMod {
         id: "rustall_tiles".into(),
-        title: "RUSTALL微雕 1.1.0".to_string(),
+        title: "RUSTALL微雕 1.3.0".to_string(),
         description: "把原版方块凿成最多 4096 个小方块的微雕建筑系统。".into(),
         keys: Vec::new(),
     });
