@@ -1,5 +1,6 @@
 // native_block_entity_submit（0.9.0 API 71）：把盒分解的结果画出来。
 //
+// CubeFace 是 #[non_exhaustive]，只能走 CubeFace::new(sprite) 构造（E0639）。
 // 只画「外露的面」：相邻盒子贴合的那一面两边都不画，
 // 所以不会有重叠面、不会有 z-fighting 的黑色闪面。
 fn rustall_tiles_submit(
@@ -27,7 +28,7 @@ fn rustall_tiles_submit(
         let mut faces: [Option<CubeFace<'_>>; 6] = [None, None, None, None, None, None];
         for (dir, slot) in faces.iter_mut().enumerate() {
             if rt::exposed(&grid, &b, dir) {
-                *slot = Some(CubeFace { sprite: SPRITE, uv: None });
+                *slot = Some(CubeFace::new(SPRITE));
             }
         }
         if faces.iter().all(|f| f.is_none()) {
