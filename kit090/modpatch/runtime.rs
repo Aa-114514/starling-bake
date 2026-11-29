@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
 
 pub const ID: &str = "rustall_carve";
-pub const VERSION: &str = "1.6.0";
+pub const VERSION: &str = "1.7.0";
 pub const CHISEL: &str = "rustall_carve:chisel";
 pub const HAMMER: &str = "rustall_carve:hammer";
 pub const GRID_SETTING: &str = "grid";

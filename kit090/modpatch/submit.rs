@@ -25,7 +25,10 @@ fn rustall_carve_submit(
 
     game.native_draw_set_light(draw, (15u32 << 4) | ((15u32 << 4) << 8));
 
-    // 探针：底部红色薄板。horizon/white 是 HudAtlas 硬编码插入的 key，必定存在。
+    // 探针 A：整块石头模型（走 pack 的烘焙模型表，不查 atlas.sprites）。
+    let _ = game.native_draw_block(draw, "minecraft:stone", &[]);
+
+    // 探针 B：底部红色薄板。horizon/white 是 HudAtlas 硬编码插入的 key，必定存在。
     {
         const WHITE: &str = "horizon/white";
         let faces: [Option<CubeFace<'_>>; 6] = [

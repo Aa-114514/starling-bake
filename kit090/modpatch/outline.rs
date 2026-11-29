@@ -23,7 +23,7 @@ fn rustall_carve_outline(
         Some(Tag::ByteArray(bytes)) => rt::Grid::from_bytes(bytes).unwrap_or_else(rt::Grid::full),
         _ => rt::Grid::full(),
     };
-    let f = |v: i32| v as f64 / f64::from(rt::N);
+    let f = |v: i32| f64::from(v) / 16.0;
     let rect = |b: &rt::Box3| {
         [
             f64::from(pos[0]) + f(b.x0),
