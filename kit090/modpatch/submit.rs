@@ -1,8 +1,6 @@
 // native_block_entity_submit（0.9.0 API 71）：把盒分解的结果画出来。
 //
-// CubeFace 是 #[non_exhaustive]，只能走 CubeFace::new(sprite) 构造（E0639）。
-// 只画「外露的面」：相邻盒子贴合的那一面两边都不画，
-// 所以不会有重叠面、不会有 z-fighting 的黑色闪面。
+// 对 p1..p5 五个探针方块都生效，方便一次构建比出哪种声明有效。
 fn rustall_tiles_submit(
     game: &crate::game::Game<'_>,
     pos: [i32; 3],
@@ -12,7 +10,7 @@ fn rustall_tiles_submit(
     draw: &mut crate::game::BlockEntityDraw,
 ) {
     let _ = (pos, state, entity);
-    if block != "rustall_tiles:tiles" {
+    if !block.starts_with("rustall_tiles:p") {
         return;
     }
     use crate::game::native_block_entity_draw::CubeFace;
