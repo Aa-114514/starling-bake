@@ -1,10 +1,10 @@
 // native_blocks（0.9.0 API 145）：注册微雕方块本体。
 //
-// 用 minecraft:structure_void —— 原版里真正「没有模型」的方块，自己不画任何东西，
-// 所以可见内容只有 submit 钩子 decompose 出来的盒子。
-//
-// 注意：BlockShapes 是 #[non_exhaustive] 且没有 Default（E0639/E0599），
-// 这一版先不设 collision_shapes，让链路先通；碰撞随后单独补。
+// 两件事必须同时成立，否则 submit 钩子不会被调用：
+//   1. render_shape = EntityblockAnimated —— 走「方块实体渲染」通道
+//   2. template = structure_void —— 本体没有模型，不画多余的东西
+// 只设 structure_void 而不设 render_shape 时，render_shape 默认 Model，
+// 而 structure_void 没有模型 → 什么都不画，submit 根本不被调用。
 fn rustall_tiles_blocks(
     context: &mod_api::RegistrationContext,
     blocks: &mut Vec<mod_api::Block>,
@@ -12,5 +12,6 @@ fn rustall_tiles_blocks(
     let _ = context;
     let mut block = mod_api::Block::new("rustall_tiles:tiles", "minecraft:structure_void");
     block.item = true;
+    block.render_shape = Some(mod_api::RenderShape::EntityblockAnimated);
     blocks.push(block);
 }
