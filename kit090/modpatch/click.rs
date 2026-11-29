@@ -1,0 +1,19 @@
+fn rustall_tiles_click(
+    game: &mut crate::game::Game<'_>,
+    mod_id: &str,
+    button: usize,
+) {
+    use crate::game::rustall_tiles_runtime as rt;
+    if mod_id != rt::ID { return; }
+    match button {
+        0 => {
+            let drag = rt::drag_box(game.native_setting(rt::ID, rt::SHAPE_SETTING).as_deref());
+            game.native_set_setting(rt::ID, rt::SHAPE_SETTING, if drag { "pixel" } else { "drag_box" });
+        }
+        1 => {
+            let grid = rt::grid(game.native_setting(rt::ID, rt::GRID_SETTING).as_deref());
+            game.native_set_setting(rt::ID, rt::GRID_SETTING, rt::next_grid(grid));
+        }
+        _ => {}
+    }
+}

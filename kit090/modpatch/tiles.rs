@@ -290,3 +290,31 @@ pub fn cell_at_fraction(fx: f64, fy: f64, fz: f64) -> Option<(i32, i32, i32)> {
     };
     Some((conv(fx)?, conv(fy)?, conv(fz)?))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn nbt_bytes_round_trip() {
+        let mut grid = Grid::new();
+        grid.set(15, 7, 2, true);
+        grid.set(0, 0, 0, true);
+        assert_eq!(Grid::from_bytes(&grid.to_bytes()), Some(grid));
+    }
+
+    #[test]
+    fn drag_box_edits_both_clicked_corners() {
+        let mut grid = Grid::full();
+        let changed = grid.edit_box(Cell::new(3, 4, 5), Cell::new(1, 2, 3), false);
+        assert_eq!(changed, 27);
+        assert_eq!(grid.count(), CELLS - 27);
+    }
+
+    #[test]
+    fn one_missing_corner_decomposes_to_three_boxes() {
+        let boxes = decompose(&demo_grid());
+        assert_eq!(boxes.len(), 3);
+        assert_eq!(boxes.iter().map(Box3::volume).sum::<i32>(), 4095);
+    }
+}
