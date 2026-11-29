@@ -5,13 +5,13 @@
 //   native_block_entity_submit 才会被调用。
 //
 // 注意：properties.shape 只在内容文件（JSON）里有，mod_api::BlockProperties
-// 没有这个字段（E0609）；碰撞后面走 data/rustall_tiles/.../block.json 那条路。
-fn rustall_tiles_blocks(
+// 没有这个字段（E0609）；碰撞后面走 data/rustall_carve/.../block.json 那条路。
+fn rustall_carve_blocks(
     context: &mod_api::RegistrationContext,
     blocks: &mut Vec<mod_api::Block>,
 ) {
     let _ = context;
-    let mut block = mod_api::Block::new("rustall_tiles:tiles", "minecraft:structure_void");
+    let mut block = mod_api::Block::new("rustall_carve:tiles", "minecraft:structure_void");
     block.item = true;
     block.properties.render_shape = Some(mod_api::RenderShape::EntityblockAnimated);
     blocks.push(block);

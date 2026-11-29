@@ -1,15 +1,15 @@
 // native_block_entity（0.9.0 API 15）：微雕方块拥有自己的方块实体。
-fn rustall_tiles_entity(
+fn rustall_carve_entity(
     block: &str,
     state: horizon_world::registry::BlockStateId,
     entity: &mut Option<horizon_core::nbt::Compound>,
 ) {
     let _ = state;
-    if block != "rustall_tiles:tiles" {
+    if block != "rustall_carve:tiles" {
         return;
     }
     use horizon_core::nbt::Tag;
-    use crate::game::rustall_tiles as rt;
+    use crate::game::rustall_carve as rt;
 
     // 新放置的微雕方块默认是一整块石头；工具随后按 LT 的选择区域添加/删除格子。
     let grid = rt::Grid::full();

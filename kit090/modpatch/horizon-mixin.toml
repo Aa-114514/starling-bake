@@ -4,8 +4,8 @@
 # 下面 horizon_revision 那一行会被 native_build.sh 自动改写成实际构建的 commit。
 
 [mod]
-id = "rustall_tiles"
-version = "1.5.0"
+id = "rustall_carve"
+version = "1.6.0"
 priority = 200
 
 [compatibility]
@@ -15,13 +15,13 @@ horizon_revision = "0e5bb58a44efa8e38ee067172a11e3c573829976"
 [[module]]
 id = "runtime"
 file = "crates/horizon-client/src/game.rs"
-name = "rustall_tiles_runtime"
+name = "rustall_carve_runtime"
 source = "runtime.rs"
 
 [[module]]
 id = "native"
 file = "crates/horizon-client/src/game.rs"
-name = "rustall_tiles_native"
+name = "rustall_carve_native"
 source = "native.rs"
 
 # LittleTiles-style two-point interaction. Official Wrench uses the same private Game::use_item site.
@@ -102,7 +102,7 @@ bindings = [
 [[module]]
 id = "tiles"
 file = "crates/horizon-client/src/game.rs"
-name = "rustall_tiles"
+name = "rustall_carve"
 source = "tiles.rs"
 
 

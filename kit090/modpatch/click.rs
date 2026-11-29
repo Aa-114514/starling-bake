@@ -1,9 +1,9 @@
-fn rustall_tiles_click(
+fn rustall_carve_click(
     game: &mut crate::game::Game<'_>,
     mod_id: &str,
     button: usize,
 ) {
-    use crate::game::rustall_tiles_runtime as rt;
+    use crate::game::rustall_carve_runtime as rt;
     if mod_id != rt::ID { return; }
     match button {
         0 => {

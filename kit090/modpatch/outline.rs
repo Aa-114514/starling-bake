@@ -1,9 +1,9 @@
-fn rustall_tiles_outline(
+fn rustall_carve_outline(
     game: &crate::game::Game<'_>,
     world: &horizon_client::world::World,
     pos: [i32; 3],
 ) -> core::ops::ControlFlow<Vec<[f64; 6]>> {
-    use crate::game::rustall_tiles as rt;
+    use crate::game::rustall_carve as rt;
     use horizon_client::containers::BlockEntity;
     use horizon_core::nbt::Tag;
 
@@ -11,7 +11,7 @@ fn rustall_tiles_outline(
     let Some(block) = game.pack.assets.registry.state(state) else {
         return core::ops::ControlFlow::Continue(());
     };
-    if block.name != "rustall_tiles:tiles" {
+    if block.name != "rustall_carve:tiles" {
         return core::ops::ControlFlow::Continue(());
     }
     let key = (pos[0], pos[1], pos[2]);
@@ -37,7 +37,7 @@ fn rustall_tiles_outline(
     let mut boxes: Vec<[f64; 6]> = rt::decompose(&grid).iter().map(rect).collect();
     // The ghost of the box the next right click would commit, so the shape is visible before
     // the server changes anything.
-    if let Some(p) = crate::game::rustall_tiles_runtime::preview().filter(|p| p.pos == pos) {
+    if let Some(p) = crate::game::rustall_carve_runtime::preview().filter(|p| p.pos == pos) {
         let start = if p.drag { p.first.unwrap_or(p.hover) } else { p.hover };
         let area = rt::Area::new(start, p.hover);
         let mut ghost = rt::Grid::new();

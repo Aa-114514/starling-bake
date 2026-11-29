@@ -1,9 +1,9 @@
-fn rustall_tiles_collision(
+fn rustall_carve_collision(
     game: &crate::game::Game<'_>,
     world: &horizon_client::world::World,
     p: [i32; 3],
 ) -> core::ops::ControlFlow<VoxelShape> {
-    use crate::game::rustall_tiles as rt;
+    use crate::game::rustall_carve as rt;
     use horizon_client::containers::BlockEntity;
     use horizon_core::geometry::{Aabb, ShapeOp, Vec3};
     use horizon_core::nbt::Tag;
@@ -12,7 +12,7 @@ fn rustall_tiles_collision(
     let Some(block) = game.pack.assets.registry.state(state) else {
         return core::ops::ControlFlow::Continue(());
     };
-    if block.name != "rustall_tiles:tiles" {
+    if block.name != "rustall_carve:tiles" {
         return core::ops::ControlFlow::Continue(());
     }
     let key = (p[0], p[1], p[2]);

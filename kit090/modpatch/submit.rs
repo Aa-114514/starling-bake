@@ -6,7 +6,7 @@
 //   在方块底部 y=0..3 画一条红色薄板（用 horizon/white，atlas 里必定存在的 key）。
 //   看到红板 = 绘制通路正常，问题只在 sprite key；
 //   连红板都没有 = native_draw_cube 整个不产出几何。
-fn rustall_tiles_submit(
+fn rustall_carve_submit(
     game: &crate::game::Game<'_>,
     pos: [i32; 3],
     block: &str,
@@ -15,11 +15,11 @@ fn rustall_tiles_submit(
     draw: &mut crate::game::BlockEntityDraw,
 ) {
     use crate::game::native_block_entity_draw::CubeFace;
-    use crate::game::rustall_tiles as rt;
+    use crate::game::rustall_carve as rt;
     use horizon_core::nbt::{JavaString, Tag};
 
     let _ = (pos, state);
-    if block != "rustall_tiles:tiles" && entity.id() != "rustall_tiles:tiles" {
+    if block != "rustall_carve:tiles" && entity.id() != "rustall_carve:tiles" {
         return;
     }
 

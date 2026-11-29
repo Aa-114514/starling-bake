@@ -1,6 +1,6 @@
-fn rustall_tiles_first(
+fn rustall_carve_first(
     game: &mut crate::game::Game<'_>,
     canceled: &mut bool,
 ) {
-    game.rustall_tiles_first(canceled);
+    game.rustall_carve_first(canceled);
 }

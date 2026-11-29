@@ -1,7 +1,7 @@
 // native_block_entity_update_tag: a client's copy of the block entity gets the cells the
 // server holds, so a joined player draws the same sculpture. The server also sends the tag
 // whenever the block changes, which is what an edit on the authority produces.
-fn rustall_tiles_update_tag(
+fn rustall_carve_update_tag(
     pos: [i32; 3],
     entity: &mod_api::ModBlockEntity,
     tag: &mut Option<horizon_core::nbt::Compound>,

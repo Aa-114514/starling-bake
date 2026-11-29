@@ -2,17 +2,17 @@
 use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
 
-pub const ID: &str = "rustall_tiles";
-pub const VERSION: &str = "1.5.0";
-pub const CHISEL: &str = "rustall_tiles:chisel";
-pub const HAMMER: &str = "rustall_tiles:hammer";
+pub const ID: &str = "rustall_carve";
+pub const VERSION: &str = "1.6.0";
+pub const CHISEL: &str = "rustall_carve:chisel";
+pub const HAMMER: &str = "rustall_carve:hammer";
 pub const GRID_SETTING: &str = "grid";
 pub const SHAPE_SETTING: &str = "shape";
 
 #[derive(Clone, Copy, Debug)]
 pub struct Selection {
     pub pos: [i32; 3],
-    pub cell: super::rustall_tiles::Cell,
+    pub cell: super::rustall_carve::Cell,
     pub add: bool,
 }
 
@@ -20,8 +20,8 @@ pub struct Selection {
 #[derive(Clone, Copy, Debug)]
 pub struct Preview {
     pub pos: [i32; 3],
-    pub hover: super::rustall_tiles::Cell,
-    pub first: Option<super::rustall_tiles::Cell>,
+    pub hover: super::rustall_carve::Cell,
+    pub first: Option<super::rustall_carve::Cell>,
     pub add: bool,
     pub drag: bool,
 }

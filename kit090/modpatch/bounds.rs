@@ -1,10 +1,10 @@
 // native_block_entity_render_bounding_box: the sculpture can reach the block's edge; a block of
 // margin keeps every face drawn while the player walks around it.
-fn rustall_tiles_bounds(
+fn rustall_carve_bounds(
     block: &str,
     bounds: &mut [f32; 6],
 ) {
-    if block != "rustall_tiles:tiles" {
+    if block != "rustall_carve:tiles" {
         return;
     }
     bounds[0] = -1.0;

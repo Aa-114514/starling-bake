@@ -1,9 +1,9 @@
-fn rustall_tiles_page(
+fn rustall_carve_page(
     game: &mut crate::game::Game<'_>,
     mod_id: &str,
     buttons: &mut Vec<String>,
 ) {
-    use crate::game::rustall_tiles_runtime as rt;
+    use crate::game::rustall_carve_runtime as rt;
     if mod_id != rt::ID { return; }
     let grid = rt::grid(game.native_setting(rt::ID, rt::GRID_SETTING).as_deref());
     let shape = if rt::drag_box(game.native_setting(rt::ID, rt::SHAPE_SETTING).as_deref()) {
