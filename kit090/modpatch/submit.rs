@@ -1,11 +1,17 @@
-// native_block_entity_submit（0.9.0 API 71）：把盒分解的结果画出来。
+// native_block_entity_submit（0.9.0 API 71）—— 诊断版。
 //
-// ★ 关键修正：CubeFace 的 sprite 是 atlas.sprites 的 key，
-//   而 atlas 的 key **不带 namespace**：真实是 "block/stone"（见
-//   horizon-client-render/src/hud.rs:3538 测试里用的 atlas.sprites["block/test_row"]，
-//   以及 1159 行 insert 的 "horizon/white"）。
-//   之前写 "minecraft:block/stone" → 查不到 → native_draw_cube 把面跳过 →
-//   看起来像「完全不渲染」，其实只是 sprite 名错了。
+// 现在的现象：方块有轮廓、但什么都不画。两种可能：
+//   A. submit 根本没被调用
+//   B. submit 被调用了，但 sprite 查找失败 / 绘制无效
+//
+// 所以这里放两个「一定能分辨」的探针：
+//   探针 1：native_draw_block("minecraft:stone")
+//           它走 pack 的模型表，不查 atlas.sprites —— 只要 submit 被调用，
+//           就一定会出现一个石头立方体。
+//   探针 2：CubeFace::new("horizon/white")
+//           horizon/white 是 atlas 里一定存在的 key（hud.rs:1159 硬编码插入）。
+//           如果画出一个白方块，说明 sprite 查找本身没问题，
+//           那 "block/stone" 这种 key 就是错的。
 fn rustall_tiles_submit(
     game: &crate::game::Game<'_>,
     pos: [i32; 3],
@@ -15,37 +21,52 @@ fn rustall_tiles_submit(
     draw: &mut crate::game::BlockEntityDraw,
 ) {
     let _ = (pos, state, entity);
-    if !block.starts_with("rustall_tiles:p") {
+    if block != "rustall_tiles:tiles" {
         return;
     }
     use crate::game::native_block_entity_draw::CubeFace;
     use crate::game::rustall_tiles as rt;
 
-    // 满亮：天光 15、方块光 15（各 16 倍）
     game.native_draw_set_light(draw, (15u32 << 4) | ((15u32 << 4) << 8));
 
-    const SPRITE: &str = "block/stone";
-    const INSET: f32 = 0.999;
+    // ── 探针 1：用方块模型画石头（不经过 atlas.sprites）──
+    // 放在方块下半部，尺寸靠模型自身。
+    let _ = game.native_draw_block(draw, "minecraft:stone", &[]);
 
+    // ── 探针 2：用一定存在的 atlas key 画一个白色小方块 ──
+    {
+        const WHITE: &str = "horizon/white";
+        let faces: [Option<CubeFace<'_>>; 6] = [
+            Some(CubeFace::new(WHITE)),
+            Some(CubeFace::new(WHITE)),
+            Some(CubeFace::new(WHITE)),
+            Some(CubeFace::new(WHITE)),
+            Some(CubeFace::new(WHITE)),
+            Some(CubeFace::new(WHITE)),
+        ];
+        let _ = game.native_draw_cube(draw, [0.10, 0.10, 0.10], [0.40, 0.40, 0.40], faces, 0xFFFFFF);
+    }
+
+    // ── 探针 3：原来那套盒分解，用候选 key 逐个试 ──
+    const CANDIDATES: [&str; 4] = ["block/stone", "stone", "minecraft:block/stone", "horizon/white"];
     let grid = rt::demo_grid();
-    for b in rt::decompose(&grid) {
-        // 每个方向：整面都贴着别的占用格就不画，避免重叠面与 z-fighting
-        let mut faces: [Option<CubeFace<'_>>; 6] = [None, None, None, None, None, None];
-        for (dir, slot) in faces.iter_mut().enumerate() {
-            if rt::exposed(&grid, &b, dir) {
-                *slot = Some(CubeFace::new(SPRITE));
-            }
-        }
-        if faces.iter().all(|f| f.is_none()) {
+    for (i, key) in CANDIDATES.iter().enumerate() {
+        // 每个候选画一个小方块，沿 x 排开
+        let x0 = 0.55 + i as f32 * 0.10;
+        if x0 + 0.08 > 1.0 {
             continue;
         }
-        let f = |v: i32| v as f32 * INSET;
+        let mut faces: [Option<CubeFace<'_>>; 6] = [None, None, None, None, None, None];
+        for slot in faces.iter_mut() {
+            *slot = Some(CubeFace::new(key));
+        }
         let _ = game.native_draw_cube(
             draw,
-            [f(b.x0), f(b.y0), f(b.z0)],
-            [f(b.x1), f(b.y1), f(b.z1)],
+            [x0, 0.55, 0.10],
+            [x0 + 0.08, 0.63, 0.18],
             faces,
             0xFFFFFF,
         );
     }
+    let _ = grid;
 }
