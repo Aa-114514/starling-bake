@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated": "2026-11-29T06:01:45Z",
+ "generated": "2026-11-29T06:22:15Z",
  "projects": [
   {
-   "id": "rustall-tiles-content",
+   "id": "rustall_tiles",
    "kind": "mod",
    "name": "RUSTALL微雕",
    "summary": "把方块凿成 1/8 ~ 1/4096 的微雕系统",
@@ -33,7 +33,7 @@
    ]
   },
   {
-   "id": "rustall-tall",
+   "id": "rustall_tall",
    "kind": "mod",
    "name": "RUSTALL 超高山",
    "summary": "远视距 + 2096 格高的超高山维度",
