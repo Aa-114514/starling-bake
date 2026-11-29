@@ -24,18 +24,34 @@ fn rustall_tiles_outline(
         _ => rt::Grid::full(),
     };
     let f = |v: i32| v as f64 / f64::from(rt::N);
-    let boxes = rt::decompose(&grid)
-        .into_iter()
-        .map(|b| {
-            [
-                f64::from(pos[0]) + f(b.x0),
-                f64::from(pos[1]) + f(b.y0),
-                f64::from(pos[2]) + f(b.z0),
-                f64::from(pos[0]) + f(b.x1),
-                f64::from(pos[1]) + f(b.y1),
-                f64::from(pos[2]) + f(b.z1),
-            ]
-        })
-        .collect();
+    let rect = |b: &rt::Box3| {
+        [
+            f64::from(pos[0]) + f(b.x0),
+            f64::from(pos[1]) + f(b.y0),
+            f64::from(pos[2]) + f(b.z0),
+            f64::from(pos[0]) + f(b.x1),
+            f64::from(pos[1]) + f(b.y1),
+            f64::from(pos[2]) + f(b.z1),
+        ]
+    };
+    let mut boxes: Vec<[f64; 6]> = rt::decompose(&grid).iter().map(rect).collect();
+    // The ghost of the box the next right click would commit, so the shape is visible before
+    // the server changes anything.
+    if let Some(p) = rt::preview().filter(|p| p.pos == pos) {
+        let start = if p.drag { p.first.unwrap_or(p.hover) } else { p.hover };
+        let area = rt::Area::new(start, p.hover);
+        let mut ghost = rt::Grid::new();
+        for cell in area.cells() {
+            ghost.set(cell.x, cell.y, cell.z, true);
+        }
+        let changed = if p.add {
+            ghost.without(&grid).count()
+        } else {
+            ghost.intersect(&grid).count()
+        };
+        if changed > 0 {
+            boxes.extend(rt::decompose(&ghost).iter().map(rect));
+        }
+    }
     core::ops::ControlFlow::Break(boxes)
 }

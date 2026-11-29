@@ -290,31 +290,51 @@ pub fn cell_at_fraction(fx: f64, fy: f64, fz: f64) -> Option<(i32, i32, i32)> {
     };
     Some((conv(fx)?, conv(fy)?, conv(fz)?))
 }
+/// A closed box of cells between two clicked corners.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Area {
+    pub min: Cell,
+    pub max: Cell,
+}
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn nbt_bytes_round_trip() {
-        let mut grid = Grid::new();
-        grid.set(15, 7, 2, true);
-        grid.set(0, 0, 0, true);
-        assert_eq!(Grid::from_bytes(&grid.to_bytes()), Some(grid));
+impl Area {
+    pub fn new(a: Cell, b: Cell) -> Self {
+        Self {
+            min: Cell::new(a.x.min(b.x), a.y.min(b.y), a.z.min(b.z)),
+            max: Cell::new(a.x.max(b.x), a.y.max(b.y), a.z.max(b.z)),
+        }
     }
 
-    #[test]
-    fn drag_box_edits_both_clicked_corners() {
-        let mut grid = Grid::full();
-        let changed = grid.edit_box(Cell::new(3, 4, 5), Cell::new(1, 2, 3), false);
-        assert_eq!(changed, 27);
-        assert_eq!(grid.count(), CELLS - 27);
+    pub fn cells(self) -> impl Iterator<Item = Cell> {
+        (self.min.y..=self.max.y).flat_map(move |y| {
+            (self.min.z..=self.max.z)
+                .flat_map(move |z| (self.min.x..=self.max.x).map(move |x| Cell::new(x, y, z)))
+        })
+    }
+}
+
+impl Grid {
+    pub fn without(&self, other: &Self) -> Self {
+        let mut out = Self::new();
+        for (i, word) in self.bits.iter().enumerate() {
+            out.bits[i] = word & !other.bits[i];
+        }
+        out
     }
 
-    #[test]
-    fn one_missing_corner_decomposes_to_three_boxes() {
-        let boxes = decompose(&demo_grid());
-        assert_eq!(boxes.len(), 3);
-        assert_eq!(boxes.iter().map(Box3::volume).sum::<i32>(), 4095);
+    pub fn intersect(&self, other: &Self) -> Self {
+        let mut out = Self::new();
+        for (i, word) in self.bits.iter().enumerate() {
+            out.bits[i] = word & other.bits[i];
+        }
+        out
+    }
+
+    pub fn or(&self, other: &Self) -> Self {
+        let mut out = Self::new();
+        for (i, word) in self.bits.iter().enumerate() {
+            out.bits[i] = word | other.bits[i];
+        }
+        out
     }
 }

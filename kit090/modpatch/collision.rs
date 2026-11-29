@@ -2,10 +2,10 @@ fn rustall_tiles_collision(
     game: &crate::game::Game<'_>,
     world: &horizon_client::world::World,
     p: [i32; 3],
-) -> core::ops::ControlFlow<horizon_core::geometry::VoxelShape> {
+) -> core::ops::ControlFlow<VoxelShape> {
     use crate::game::rustall_tiles as rt;
     use horizon_client::containers::BlockEntity;
-    use horizon_core::geometry::{Aabb, ShapeOp, Vec3, VoxelShape};
+    use horizon_core::geometry::{Aabb, ShapeOp, Vec3};
     use horizon_core::nbt::Tag;
 
     let state = world.block(p[0], p[1], p[2]);
@@ -30,8 +30,12 @@ fn rustall_tiles_collision(
         let Ok(part) = VoxelShape::from_box(Aabb::new(
             Vec3::new(f(b.x0), f(b.y0), f(b.z0)),
             Vec3::new(f(b.x1), f(b.y1), f(b.z1)),
-        )) else { continue; };
-        let Ok(joined) = shape.join_unoptimized(&part, ShapeOp::OR) else { continue; };
+        )) else {
+            continue;
+        };
+        let Ok(joined) = shape.join_unoptimized(&part, ShapeOp::OR) else {
+            continue;
+        };
         shape = joined;
     }
     core::ops::ControlFlow::Break(shape.optimized().unwrap_or(shape))

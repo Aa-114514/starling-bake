@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
 
 pub const ID: &str = "rustall_tiles";
-pub const VERSION: &str = "1.1.0";
+pub const VERSION: &str = "1.2.0";
 pub const CHISEL: &str = "rustall_tiles:chisel";
 pub const HAMMER: &str = "rustall_tiles:hammer";
 pub const GRID_SETTING: &str = "grid";
@@ -16,8 +16,19 @@ pub struct Selection {
     pub add: bool,
 }
 
+/// What the crosshair points at right now, refreshed every frame by the block highlight hook.
+#[derive(Clone, Copy, Debug)]
+pub struct Preview {
+    pub pos: [i32; 3],
+    pub hover: super::rustall_tiles::Cell,
+    pub first: Option<super::rustall_tiles::Cell>,
+    pub add: bool,
+    pub drag: bool,
+}
+
 static SELECTIONS: LazyLock<Mutex<HashMap<u128, Selection>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
+static PREVIEW: LazyLock<Mutex<Option<Preview>>> = LazyLock::new(|| Mutex::new(None));
 
 pub fn set_first(player: u128, selection: Selection) {
     SELECTIONS.lock().unwrap().insert(player, selection);
@@ -27,8 +38,20 @@ pub fn take_first(player: u128) -> Option<Selection> {
     SELECTIONS.lock().unwrap().remove(&player)
 }
 
+pub fn first(player: u128) -> Option<Selection> {
+    SELECTIONS.lock().unwrap().get(&player).copied()
+}
+
 pub fn cancel(player: u128) {
     SELECTIONS.lock().unwrap().remove(&player);
+}
+
+pub fn set_preview(preview: Option<Preview>) {
+    *PREVIEW.lock().unwrap() = preview;
+}
+
+pub fn preview() -> Option<Preview> {
+    *PREVIEW.lock().unwrap()
 }
 
 pub fn grid(setting: Option<&str>) -> i32 {
