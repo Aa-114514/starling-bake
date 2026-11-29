@@ -37,7 +37,7 @@ fn rustall_tiles_outline(
     let mut boxes: Vec<[f64; 6]> = rt::decompose(&grid).iter().map(rect).collect();
     // The ghost of the box the next right click would commit, so the shape is visible before
     // the server changes anything.
-    if let Some(p) = rt::preview().filter(|p| p.pos == pos) {
+    if let Some(p) = crate::game::rustall_tiles_runtime::preview().filter(|p| p.pos == pos) {
         let start = if p.drag { p.first.unwrap_or(p.hover) } else { p.hover };
         let area = rt::Area::new(start, p.hover);
         let mut ghost = rt::Grid::new();
