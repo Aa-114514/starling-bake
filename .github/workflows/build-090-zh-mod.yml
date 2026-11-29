@@ -75,17 +75,23 @@ jobs:
           git -c user.name=ci -c user.email=ci@local commit -qm "zh fonts" || true
           git ls-files crates/horizon-theme/fonts/ | head
 
-      # 0.9.0 的「Horizon」标签读 index.json（官方地址已 404），指到我们网关
+      # 0.9.0 的「Horizon」标签读 index.json（官方地址已 404）。
+      # 不在固定文件列表上改，而是全树 grep 出声明的那个常量再替换，避免漏掉副本。
       - name: 模组目录指向自建网关
         run: |
-          for f in src/launcher/src/browser/horizon.rs src/crates/starling-catalog/src/lib.rs; do
-            [ -f "$f" ] || continue
-            sed -i 's#https://horizon-rust.github.io/horizon-mods/index.json#https://raw.githubusercontent.com/Aa-114514/starling-bake/main/docs/index.json#g' "$f"
-            sed -i 's#https://api.modrinth.com/v2/search#https://build.114514box.com/v2/search#g' "$f"
-            echo "--- $f ---"
-            grep -n 'build.114514box.com' "$f" || echo "(该文件无匹配)"
-          done
-          cd src && git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "catalog url" || true
+          set -e
+          cd src
+          echo "---- 替换前 ----"
+          grep -rn 'horizon-rust.github.io/horizon-mods/index.json' --include='*.rs' . || echo "(未找到该常量)"
+          grep -rl 'horizon-rust.github.io/horizon-mods/index.json' --include='*.rs' . \
+            | xargs -r sed -i 's#https://horizon-rust.github.io/horizon-mods/index.json#https://raw.githubusercontent.com/Aa-114514/starling-bake/main/docs/index.json#g'
+          grep -rl 'https://api.modrinth.com/v2/search' --include='*.rs' . \
+            | xargs -r sed -i 's#https://api.modrinth.com/v2/search#https://raw.githubusercontent.com/Aa-114514/starling-bake/main/docs/index.json#g'
+          echo "---- 替换后 ----"
+          grep -rn 'raw.githubusercontent.com/Aa-114514' --include='*.rs' . || { echo "SED FAILED: 没有命中任何文件"; exit 1; }
+          git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "catalog url" || true
+          git log --oneline -1
 
       - name: 确认补丁真的进去了
         run: |
