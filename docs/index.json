@@ -1,13 +1,43 @@
 {
  "schema": 1,
- "generated": "2026-11-29T07:13:53Z",
+ "generated": "2026-11-29T08:14:15Z",
  "projects": [
+  {
+   "id": "rustall_tiles_native",
+   "kind": "native-mod",
+   "name": "RUSTALL微雕（原生）",
+   "summary": "需在游戏里 Compile 编进游戏库",
+   "description": "需在游戏里 Compile 编进游戏库",
+   "authors": [
+    "RUSTALL"
+   ],
+   "owners": [
+    "Aa-114514"
+   ],
+   "license": "MIT",
+   "source": "https://github.com/Aa-114514/starling-bake",
+   "versions": [
+    {
+     "version": "native-1.0.0",
+     "published": "2026-11-29",
+     "changelog": "",
+     "api": "0.1",
+     "game": "26.3",
+     "file": {
+      "name": "RUSTALL-tiles-native-v1.0.0.hnmod",
+      "url": "https://github.com/Aa-114514/starling-bake/releases/download/native-1.0.0/RUSTALL-tiles-native-v1.0.0.hnmod",
+      "size": 6522,
+      "sha256": "1697de14a3f3a60aca3f08f9e51ebb15b0e34593d9844801eb53f3aa77e753b7"
+     }
+    }
+   ]
+  },
   {
    "id": "rustall_tall",
    "kind": "mod",
-   "name": "RUSTALL-tall",
-   "summary": "由 Aa-114514/starling-bake 构建",
-   "description": "由 Aa-114514/starling-bake 构建",
+   "name": "RUSTALL 超高山",
+   "summary": "远视距 + 2096 格高的超高山维度",
+   "description": "远视距 + 2096 格高的超高山维度",
    "authors": [
     "RUSTALL"
    ],
@@ -35,9 +65,9 @@
   {
    "id": "rustall_tiles_content",
    "kind": "mod",
-   "name": "RUSTALL-tiles-content",
-   "summary": "由 Aa-114514/starling-bake 构建",
-   "description": "由 Aa-114514/starling-bake 构建",
+   "name": "RUSTALL微雕",
+   "summary": "把方块凿成 1/8 ~ 1/4096 的微雕系统",
+   "description": "把方块凿成 1/8 ~ 1/4096 的微雕系统",
    "authors": [
     "RUSTALL"
    ],
@@ -58,36 +88,6 @@
       "url": "https://github.com/Aa-114514/starling-bake/releases/download/content-1.2.0/RUSTALL-tiles-content-v1.2.0.hmod",
       "size": 1662698,
       "sha256": "00b974a198f5a32407a67d124d11d960497f03ac6473a26a8099b47af3576126"
-     }
-    }
-   ]
-  },
-  {
-   "id": "rustall_tiles_native",
-   "kind": "native-mod",
-   "name": "RUSTALL微雕（原生）",
-   "summary": "微雕方块的原生 mixin 版本：需在游戏里 Compile 编进游戏库",
-   "description": "把原版方块凿成最多 4096 个小方块的微雕系统。原生版由构建服务器编译进 libhorizon_android.so，不换 APK。",
-   "authors": [
-    "RUSTALL"
-   ],
-   "owners": [
-    "Aa-114514"
-   ],
-   "license": "MIT",
-   "source": "https://github.com/Aa-114514/starling-bake",
-   "versions": [
-    {
-     "version": "native-1.0.0",
-     "published": "2026-11-29",
-     "changelog": "首个可编译的原生 bundle",
-     "api": "0.1",
-     "game": "26.3",
-     "file": {
-      "name": "RUSTALL-tiles-native-v1.0.0.hnmod",
-      "url": "https://github.com/Aa-114514/starling-bake/releases/download/native-1.0.0/RUSTALL-tiles-native-v1.0.0.hnmod",
-      "size": 6522,
-      "sha256": "1697de14a3f3a60aca3f08f9e51ebb15b0e34593d9844801eb53f3aa77e753b7"
      }
     }
    ]
