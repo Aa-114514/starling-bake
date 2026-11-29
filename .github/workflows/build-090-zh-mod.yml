@@ -269,6 +269,23 @@ jobs:
           echo "---- build.json ----"
           cat out/build.json || true
 
+      # profile=fast 不 strip，调试段占了 .so 的大半体积。
+      # 只去掉 .debug_* 与 DWARF，保留 .symtab：报错仍带函数名，体积砍一半。
+      - name: 压缩调试段（可选）
+        continue-on-error: true
+        run: |
+          set -e
+          SO=$(ls out/libhorizon_android.so 2>/dev/null || true)
+          [ -n "$SO" ] || { echo "no .so, skip"; exit 0; }
+          before=$(stat -c%s "$SO")
+          STRIP=$(ls $ANDROID_NDK_HOME/toolchains/llvm/prebuilt/*/bin/llvm-strip 2>/dev/null | head -1)
+          if [ -z "$STRIP" ]; then echo "llvm-strip not found, skip"; exit 0; fi
+          cp "$SO" "$SO.full"
+          "$STRIP" --strip-debug "$SO" || { echo "strip failed, keep original"; mv "$SO.full" "$SO"; exit 0; }
+          after=$(stat -c%s "$SO")
+          echo "libhorizon_android.so  $before -> $after bytes ($(( (before-after)/1048576 )) MiB saved)"
+          ls -lh out/
+
       - uses: actions/upload-artifact@v4
         with:
           name: apk-090-zh
