@@ -189,18 +189,20 @@ jobs:
               return urllib.request.urlopen(r, timeout=180).read()
 
           PRETTY = {
-              "rustall-tiles-content": ("RUSTALL微雕", "把方块凿成 1/8 ~ 1/4096 的微雕系统"),
-              "rustall-tall": ("RUSTALL 超高山", "远视距 + 2096 格高的超高山维度"),
-              "rustall-vision": ("RUSTALL 远视距", "解锁渲染距离上限"),
+              "rustall_tiles_content": ("RUSTALL微雕", "把方块凿成 1/8 ~ 1/4096 的微雕系统"),
+              "rustall_tiles_native": ("RUSTALL微雕（原生）", "需在游戏里 Compile 编进游戏库"),
+              "rustall_tall": ("RUSTALL 超高山", "远视距 + 2096 格高的超高山维度"),
+              "rustall_vision": ("RUSTALL 远视距", "解锁渲染距离上限"),
           }
 
           seen, projects = set(), []
           for rel in open_json(f"{API}/repos/{repo}/releases?per_page=100"):
               for asset in rel.get("assets", []):
                   name = asset["name"]
-                  if not name.endswith(".hmod"):
+                  native = name.endswith(".hnmod")
+                  if not (name.endswith(".hmod") or native):
                       continue
-                  stem = re.sub(r"\.hmod$", "", name, flags=re.I)
+                  stem = re.sub(r"\.(h|hn)mod$", "", name, flags=re.I)
                   stem = re.sub(r"[-_]v?\d+(\.\d+)*$", "", stem)
                   pid = re.sub(r"[^a-z0-9_]", "_", stem.lower()).strip("_")
                   if pid in seen:
@@ -216,7 +218,7 @@ jobs:
                       continue
                   projects.append({
                       "id": pid,
-                      "kind": "mod",
+                      "kind": "native-mod" if native else "mod",
                       "name": title,
                       "summary": summary,
                       "description": summary,
