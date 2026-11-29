@@ -271,6 +271,19 @@ jobs:
           echo "---- build.json ----"
           cat out/build.json || true
 
+      # 0.9.0 默认 BUILD_SERVER 指向官方的 sslip 域名（已失效）。
+      # 改成我们的网关，Compile 才会打到我们这里。
+      - name: 把构建服务器指向自建网关
+        run: |
+          set -e
+          cd src
+          grep -rn '191-234-193-205.sslip.io' --include='*.rs' . || echo "(未找到官方地址)"
+          grep -rl '191-234-193-205.sslip.io' --include='*.rs' . \
+            | xargs -r sed -i 's#https://191-234-193-205.sslip.io#https://build.114514box.com#g'
+          grep -rn 'build.114514box.com' --include='*.rs' . || { echo "SED FAILED: 构建服务器地址没改到"; exit 1; }
+          git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "build server -> our gateway" || true
+
       # profile=fast 不 strip，调试段占了 .so 的大半体积。
       # 只去掉 .debug_* 与 DWARF，保留 .symtab：报错仍带函数名，体积砍一半。
       - name: 压缩调试段（可选）
