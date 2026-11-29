@@ -135,16 +135,19 @@ jobs:
 
       # 固定签名：用仓库里自己的 keystore，所有版本可覆盖安装
       - name: 用固定密钥库签名
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           set -e
           mkdir -p "$RUNNER_TEMP/sign"
-          cp sign/rustall.keystore "$RUNNER_TEMP/sign/rustall.keystore"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/sign/rustall.keystore"
           ls -l "$RUNNER_TEMP/sign/"
           {
             echo "HORIZON_ANDROID_KEYSTORE=$RUNNER_TEMP/sign/rustall.keystore"
             echo "HORIZON_ANDROID_KEY_ALIAS=rustall"
-            echo "HORIZON_ANDROID_STORE_PASSWORD=RustallTiles2026"
-            echo "HORIZON_ANDROID_KEY_PASSWORD=RustallTiles2026"
+            echo "HORIZON_ANDROID_STORE_PASSWORD=$KS_PASS"
+            echo "HORIZON_ANDROID_KEY_PASSWORD=$KS_PASS"
           } >> "$GITHUB_ENV"
 
       # horizon-rust/horizon-mixins 是私有仓库，cargo 拉不到；换成含同一提交的公开 fork。
@@ -156,6 +159,82 @@ jobs:
 
       # 关键：必须走 native_build.sh，它才会 horizon-mixins apply 把模组编进游戏库。
       # build_apk.py 只编游戏本体，模组永远不会进去（这就是日志里 mods {} 为空的原因）。
+      - name: 生成公开目录
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, sys, urllib.request
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tok = os.environ["GH_TOKEN"]
+          api = "https://api.github.com"
+
+          def get(u, raw=False):
+              r = urllib.request.Request(u, headers={
+                  "Authorization": "Bearer " + tok,
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "idx",
+              })
+              return urllib.request.urlopen(r, timeout=90).read()
+
+          releases = json.loads(get(f"{api}/repos/{repo}/releases?per_page=100"))
+          seen, projects = set(), []
+          pretty = {
+              "rustall-tiles-content": ("RUSTALL微雕", "微方块系统：把方块凿成 1/8 ~ 1/4096"),
+              "rustall-tall": ("RUSTALL 超高山", "远视距 + 2096 格高的超高山维度"),
+              "rustall-vision": ("RUSTALL 远视距", "解锁渲染距离上限"),
+          }
+          for rel in releases:
+              for a in rel.get("assets", []):
+                  if not a["name"].endswith(".hmod"):
+                      continue
+                  stem = re.sub(r"\.hmod$", "", a["name"], flags=re.I)
+                  stem = re.sub(r"[-_]v?\d+(\.\d+)*$", "", stem)
+                  key = re.sub(r"[^a-z0-9_.-]", "-", stem.lower()).strip("-")
+                  if key in seen:
+                      continue
+                  seen.add(key)
+                  title, summary = pretty.get(key, (stem, "由 " + repo + " 构建"))
+                  projects.append({
+                      "id": key, "kind": "native-mod", "name": title,
+                      "summary": summary, "description": summary,
+                      "authors": ["RUSTALL"], "owners": ["Aa-114514"],
+                      "license": "MIT",
+                      "source": "https://github.com/" + repo,
+                      "categories": ["content"], "tags": ["rustall"],
+                      "screenshots": [],
+                      "versions": [{
+                          "version": rel["tag_name"],
+                          "published": rel["created_at"][:10],
+                          "game": "26.3",
+                          "file": a["browser_download_url"],
+                          "sha256": "",
+                          "changelog": "",
+                      }],
+                  })
+
+          for pr in projects:
+              v = pr["versions"][0]
+              try:
+                  blob = get(v["file"])
+                  v["sha256"] = hashlib.sha256(blob).hexdigest()
+              except Exception as exc:
+                  print("sha fail", pr["id"], exc, file=sys.stderr)
+                  v["sha256"] = "0" * 64
+
+          out = pathlib.Path("docs")
+          out.mkdir(exist_ok=True)
+          (out / "index.json").write_text(
+              json.dumps({"projects": projects}, ensure_ascii=False, indent=1),
+              encoding="utf-8")
+          print("catalog projects:", len(projects))
+          PY
+          git config user.email ci@local && git config user.name ci
+          git add docs/index.json
+          git diff --staged --quiet || git commit -qm "docs: refresh catalog"
+          git push origin HEAD:main || true
+
       - name: 编译带模组的 APK
         run: |
           set -e
