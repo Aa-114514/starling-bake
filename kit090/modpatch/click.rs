@@ -12,7 +12,8 @@ fn rustall_tiles_click(
         }
         1 => {
             let grid = rt::grid(game.native_setting(rt::ID, rt::GRID_SETTING).as_deref());
-            game.native_set_setting(rt::ID, rt::GRID_SETTING, rt::next_grid(grid));
+            let next = rt::next_grid(grid).to_string();
+            game.native_set_setting(rt::ID, rt::GRID_SETTING, &next);
         }
         _ => {}
     }

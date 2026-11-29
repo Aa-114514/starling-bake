@@ -56,22 +56,22 @@ impl Grid {
     }
 
     /// 4096 位占用表写成 512 字节；NBT 用 ByteArray 保存这一份即可。
-    pub fn to_bytes(&self) -> Vec<i8> {
+    pub fn to_bytes(&self) -> Vec<u8> {
         let mut out = Vec::with_capacity(512);
         for word in self.bits {
-            out.extend(word.to_le_bytes().map(|b| b as i8));
+            out.extend(word.to_le_bytes());
         }
         out
     }
 
     /// 从 NBT ByteArray 恢复。长度或版本不对时交给调用方使用迁移默认。
-    pub fn from_bytes(bytes: &[i8]) -> Option<Self> {
+    pub fn from_bytes(bytes: &[u8]) -> Option<Self> {
         if bytes.len() != 512 {
             return None;
         }
         let mut bits = [0u64; 64];
         for (i, chunk) in bytes.chunks_exact(8).enumerate() {
-            let raw: [u8; 8] = core::array::from_fn(|k| chunk[k] as u8);
+            let raw: [u8; 8] = core::array::from_fn(|k| chunk[k]);
             bits[i] = u64::from_le_bytes(raw);
         }
         Some(Self { bits })

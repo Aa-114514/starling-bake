@@ -15,23 +15,19 @@ fn rustall_tiles_submit(
     use crate::game::rustall_tiles as rt;
     use horizon_core::nbt::Tag;
 
-    let grid = match entity.nbt.get("cells") {
+    let cells_key = horizon_core::nbt::JavaString::from("cells");
+    let grid = match entity.nbt.get(&cells_key) {
         Some(Tag::ByteArray(bytes)) => rt::Grid::from_bytes(bytes).unwrap_or_else(rt::demo_grid),
         _ => rt::demo_grid(),
     };
-    let sprite = match entity.nbt.get("material") {
-        Some(Tag::String(material)) => material.strip_prefix("minecraft:").unwrap_or(material),
-        _ => "stone",
-    };
-    // HudAtlas 的原版 key 是 block/stone 形式；当前第一版只允许整块单材质。
-    let sprite = if sprite.contains('/') { sprite } else { "block/stone" };
+    const SPRITE: &str = "block/stone";
 
     game.native_draw_set_light(draw, (15u32 << 4) | ((15u32 << 4) << 8));
     for b in rt::decompose(&grid) {
         let mut faces: [Option<CubeFace<'_>>; 6] = [None, None, None, None, None, None];
         for (dir, face) in faces.iter_mut().enumerate() {
             if rt::exposed(&grid, &b, dir) {
-                *face = Some(CubeFace::new(sprite));
+                *face = Some(CubeFace::new(SPRITE));
             }
         }
         if faces.iter().all(Option::is_none) {

@@ -93,14 +93,16 @@ impl Game<'_> {
         if entity.id() != "rustall_tiles:tiles" {
             return Some(Some(Hand::Main));
         }
-        let mut cells = match entity.nbt.get("cells") {
+        let cells_key = horizon_core::nbt::JavaString::from("cells");
+        let revision_key = horizon_core::nbt::JavaString::from("revision");
+        let mut cells = match entity.nbt.get(&cells_key) {
             Some(Tag::ByteArray(bytes)) => grid::Grid::from_bytes(bytes).unwrap_or_else(grid::Grid::full),
             _ => grid::Grid::full(),
         };
         let changed = cells.edit_box(first_cell, second, add);
         if changed > 0 {
             entity.nbt.insert("cells".into(), Tag::ByteArray(cells.to_bytes()));
-            let revision = match entity.nbt.get("revision") {
+            let revision = match entity.nbt.get(&revision_key) {
                 Some(Tag::Long(v)) => *v,
                 _ => 0,
             };
