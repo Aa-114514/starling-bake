@@ -202,7 +202,7 @@ jobs:
                       continue
                   stem = re.sub(r"\.hmod$", "", name, flags=re.I)
                   stem = re.sub(r"[-_]v?\d+(\.\d+)*$", "", stem)
-                  pid = re.sub(r"[^a-z0-9_.-]", "-", stem.lower()).strip("-")
+                  pid = re.sub(r"[^a-z0-9_]", "_", stem.lower()).strip("_")
                   if pid in seen:
                       continue
                   seen.add(pid)
