@@ -1,10 +1,11 @@
-// native_block_entity_submit：方块实体的自绘入口。
+// native_block_entity_submit：方块实体自绘。
 //
-// 单位是 texel：16 = 一整块。所以 [0,0,0]..[1,1,1] 就是 1/16 的小方块。
+// 2.1.0 实测：几何体确实产生了（用户确认有面剔除），但看不见。
+// 原因：quad() 里 layer 固定为 0 = 方块图集，而 horizon/white 是 GUI 图集的
+// sprite，坐标不通用，采样落到错误位置（透明区）。
 //
-// 两个方块分工：
-//   rustall_carve:tiles_probe -> 画整块红色，证明 submit 真的被调用
-//   rustall_carve:tiles       -> 画 1/16 白色小方块（目标形态）
+// 这一版改用方块图集里的真实 sprite：block/stone。
+// 单位仍是 texel：16 = 一整块。
 fn rustall_carve_submit(
     game: &crate::game::Game<'_>,
     pos: [i32; 3],
@@ -14,38 +15,41 @@ fn rustall_carve_submit(
     draw: &mut crate::game::BlockEntityDraw,
 ) {
     let _ = (pos, state, entity);
-    let white = || Some(crate::game::native_block_entity_draw::CubeFace::new("horizon/white"));
+
+    // 六个面都用方块图集里的石头。
+    let stone = || Some(crate::game::native_block_entity_draw::CubeFace::new("block/stone"));
 
     if block == "rustall_carve:tiles_probe" {
-        let faces = [white(), white(), white(), white(), white(), white()];
+        // 整块立方体：能看见就说明自绘通路完全打通。
+        let faces = [stone(), stone(), stone(), stone(), stone(), stone()];
         let _ = game.native_draw_cube(
             draw,
             [0.0, 0.0, 0.0],
             [16.0, 16.0, 16.0],
             faces,
-            0xFF0000,
+            0xFFFFFF,
         );
         return;
     }
 
     if block == "rustall_carve:tiles" {
-        // 1/16 小方块，放在角落，颜色用石头灰，方便和红探针区分。
-        let faces = [white(), white(), white(), white(), white(), white()];
+        // 1/16 小方块（左下前角）。
+        let f1 = [stone(), stone(), stone(), stone(), stone(), stone()];
         let _ = game.native_draw_cube(
             draw,
             [0.0, 0.0, 0.0],
             [1.0, 1.0, 1.0],
-            faces,
-            0x808080,
+            f1,
+            0xFF0000,
         );
-        // 再画一条 8/16 的柱子，确认尺寸可控。
-        let faces2 = [white(), white(), white(), white(), white(), white()];
+        // 8/16 半块（右上后角），两档尺寸一眼分得出。
+        let f2 = [stone(), stone(), stone(), stone(), stone(), stone()];
         let _ = game.native_draw_cube(
             draw,
-            [8.0, 0.0, 8.0],
-            [16.0, 8.0, 16.0],
-            faces2,
-            0x00A0FF,
+            [8.0, 8.0, 8.0],
+            [16.0, 16.0, 16.0],
+            f2,
+            0x00FF00,
         );
     }
 }

@@ -5,7 +5,7 @@
 
 [mod]
 id = "rustall_carve"
-version = "2.1.0"
+version = "2.2.0"
 priority = 200
 
 [compatibility]
