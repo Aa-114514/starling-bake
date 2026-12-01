@@ -5,7 +5,7 @@
 
 [mod]
 id = "rustall_carve"
-version = "2.3.0"
+version = "2.4.0"
 priority = 200
 
 [compatibility]
@@ -67,4 +67,16 @@ bindings = [
   { name = "state", ty = "horizon_world::registry::BlockStateId", value = "state" },
   { name = "entity", ty = "&mod_api::ModBlockEntity", value = "entity" },
   { name = "draw", ty = "&mut crate::game::BlockEntityDraw", value = "&mut *draw" },
+]
+
+# 方块实体创建钩子：没有这一条，实体不存在，submit 不会被调用。
+[[injection]]
+id = "entity"
+kind = "HEAD"
+target = "horizon_client::game::GameLevel<'_>::native_block_entity"
+helper = "entity.rs"
+bindings = [
+  { name = "block", ty = "&str", value = "block" },
+  { name = "state", ty = "horizon_world::registry::BlockStateId", value = "state" },
+  { name = "entity", ty = "&mut Option<horizon_core::nbt::Compound>", value = "&mut *entity" },
 ]
