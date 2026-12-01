@@ -26,7 +26,7 @@ fn rustall_carve_blocks(
             b.shapes = Some(mod_api::BlockShapes {
                 properties: Vec::new(),
                 values: std::collections::BTreeMap::new(),
-                default: Some(boxes),
+                default: Some(boxes.clone()),
             });
             b.collision_shapes = Some(mod_api::BlockShapes {
                 properties: Vec::new(),
