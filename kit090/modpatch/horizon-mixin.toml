@@ -24,14 +24,6 @@ bindings = [
 ]
 
 # 钩点：Options > Mods 里的那一行。
-# 微雕网格与盒分解作为真模块注入（模块里可以有多个函数，helper 只能有一个）
-[[module]]
-id = "tiles"
-file = "crates/horizon-client/src/game.rs"
-name = "rustall_carve"
-source = "tiles.rs"
-
-
 [[injection]]
 id = "blocks"
 kind = "HEAD"
