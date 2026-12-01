@@ -1,11 +1,11 @@
 // native_block_entity_submit：方块实体自绘。
 //
-// 2.1.0 实测：几何体确实产生了（用户确认有面剔除），但看不见。
-// 原因：quad() 里 layer 固定为 0 = 方块图集，而 horizon/white 是 GUI 图集的
-// sprite，坐标不通用，采样落到错误位置（透明区）。
+// 2.2.0 实测：block/stone 采到了真实纹理，tint 也生效（绿块、棕块出现），
+// 但 native_draw_cube 出来的面半透明、尺寸不好控。
 //
-// 这一版改用方块图集里的真实 sprite：block/stone。
-// 单位仍是 texel：16 = 一整块。
+// 这一版换更可靠的路：用 native_draw_block 画「完整方块模型」，
+// 再用 native_draw_scale 把它缩到 1/16。模型自带正确的 UV、光照、面剔除，
+// 不依赖 atlas sprite 查找。
 fn rustall_carve_submit(
     game: &crate::game::Game<'_>,
     pos: [i32; 3],
@@ -16,40 +16,24 @@ fn rustall_carve_submit(
 ) {
     let _ = (pos, state, entity);
 
-    // 六个面都用方块图集里的石头。
-    let stone = || Some(crate::game::native_block_entity_draw::CubeFace::new("block/stone"));
-
     if block == "rustall_carve:tiles_probe" {
-        // 整块立方体：能看见就说明自绘通路完全打通。
-        let faces = [stone(), stone(), stone(), stone(), stone(), stone()];
-        let _ = game.native_draw_cube(
-            draw,
-            [0.0, 0.0, 0.0],
-            [16.0, 16.0, 16.0],
-            faces,
-            0xFFFFFF,
-        );
+        // 不缩放：整块石头模型。能看见就说明 native_draw_block 这条路可用。
+        let _ = game.native_draw_block(draw, "minecraft:stone", &[]);
         return;
     }
 
     if block == "rustall_carve:tiles" {
-        // 1/16 小方块（左下前角）。
-        let f1 = [stone(), stone(), stone(), stone(), stone(), stone()];
-        let _ = game.native_draw_cube(
-            draw,
-            [0.0, 0.0, 0.0],
-            [1.0, 1.0, 1.0],
-            f1,
-            0xFF0000,
-        );
-        // 8/16 半块（右上后角），两档尺寸一眼分得出。
-        let f2 = [stone(), stone(), stone(), stone(), stone(), stone()];
-        let _ = game.native_draw_cube(
-            draw,
-            [8.0, 8.0, 8.0],
-            [16.0, 16.0, 16.0],
-            f2,
-            0x00FF00,
-        );
+        // 1/16 小方块，放在左下前角。
+        game.native_draw_push(draw);
+        game.native_draw_scale(draw, [1.0 / 16.0, 1.0 / 16.0, 1.0 / 16.0]);
+        let _ = game.native_draw_block(draw, "minecraft:stone", &[]);
+        game.native_draw_pop(draw);
+
+        // 8/16 半块，放在右上后角：translate 到 0.5，再缩到一半。
+        game.native_draw_push(draw);
+        game.native_draw_translate(draw, [0.5, 0.5, 0.5]);
+        game.native_draw_scale(draw, [0.5, 0.5, 0.5]);
+        let _ = game.native_draw_block(draw, "minecraft:stone", &[]);
+        game.native_draw_pop(draw);
     }
 }
