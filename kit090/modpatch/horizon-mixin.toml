@@ -5,88 +5,14 @@
 
 [mod]
 id = "rustall_carve"
-version = "1.7.0"
+version = "1.8.0"
 priority = 200
 
 [compatibility]
 horizon_revision = "0e5bb58a44efa8e38ee067172a11e3c573829976"
 
 
-[[module]]
-id = "runtime"
-file = "crates/horizon-client/src/game.rs"
-name = "rustall_carve_runtime"
-source = "runtime.rs"
-
-[[module]]
-id = "native"
-file = "crates/horizon-client/src/game.rs"
-name = "rustall_carve_native"
-source = "native.rs"
-
 # LittleTiles-style two-point interaction. Official Wrench uses the same private Game::use_item site.
-[[injection]]
-id = "use"
-kind = "HEAD"
-cancellable = true
-target = "horizon_client::game::Game<'_>::use_item"
-helper = "use.rs"
-bindings = [
-  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
-]
-
-# First corner: left click on a micro-tile block, cancel normal block breaking.
-[[injection]]
-id = "first"
-kind = "HEAD"
-target = "horizon_client::game::Game<'_>::native_left_click_block"
-helper = "first.rs"
-bindings = [
-  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
-  { name = "canceled", ty = "&mut bool", value = "&mut *canceled" },
-]
-
-
-# Dynamic collision: visual boxes and physical collision share the same greedy decomposition.
-
-# Outline/selection boxes follow the same greedy decomposition as collision and rendering.
-
-# Per-frame ghost: what the crosshair rests on and what the next click would change.
-[[injection]]
-id = "highlight"
-kind = "HEAD"
-target = "horizon_client::game::native_hooks::Game<'_>::native_block_highlight"
-helper = "highlight.rs"
-bindings = [
-  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
-  { name = "pos", ty = "[i32; 3]", value = "pos" },
-  { name = "state", ty = "horizon_world::registry::BlockStateId", value = "state" },
-]
-
-[[injection]]
-id = "outline"
-kind = "HEAD"
-cancellable = true
-target = "horizon_client::game::Game<'_>::outline_boxes_in_context"
-helper = "outline.rs"
-bindings = [
-  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
-  { name = "world", ty = "&horizon_client::world::World", value = "world" },
-  { name = "pos", ty = "[i32; 3]", value = "pos" },
-]
-
-[[injection]]
-id = "collision"
-kind = "HEAD"
-cancellable = true
-target = "horizon_client::game::Game<'_>::block_collision_shape_in"
-helper = "collision.rs"
-bindings = [
-  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
-  { name = "world", ty = "&horizon_client::world::World", value = "world" },
-  { name = "p", ty = "[i32; 3]", value = "p" },
-]
-
 [[injection]]
 id = "items"
 kind = "HEAD"
@@ -106,89 +32,6 @@ name = "rustall_carve"
 source = "tiles.rs"
 
 
-[[injection]]
-id = "settings"
-kind = "HEAD"
-target = "horizon_client::game::native_hooks::Game<'_>::native_settings"
-helper = "settings.rs"
-bindings = [
-  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
-  { name = "mod_id", ty = "&str", value = "mod_id" },
-  { name = "buttons", ty = "&mut Vec<String>", value = "&mut *buttons" },
-]
-
-[[injection]]
-id = "settings_click"
-kind = "HEAD"
-target = "horizon_client::game::native_hooks::Game<'_>::native_settings_click"
-helper = "click.rs"
-bindings = [
-  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
-  { name = "mod_id", ty = "&str", value = "mod_id" },
-  { name = "button", ty = "usize", value = "button" },
-]
-
-
-# Register a real block entity type so placement creates NBT and the renderer calls submit.
-[[injection]]
-id = "block_entity_type"
-kind = "RETURN"
-target = "horizon_client::game::api_values::block_entity_declarations"
-helper = "block_entity_type.rs"
-bindings = [
-  { name = "declarations", ty = "Vec<horizon_mod_package::content::BlockEntityType>", value = "$value" },
-]
-
-[[injection]]
-id = "entity"
-kind = "HEAD"
-target = "horizon_client::game::GameLevel<'_>::native_block_entity"
-helper = "entity.rs"
-bindings = [
-  { name = "block", ty = "&str", value = "block" },
-  { name = "state", ty = "horizon_world::registry::BlockStateId", value = "state" },
-  { name = "entity", ty = "&mut Option<horizon_core::nbt::Compound>", value = "entity" },
-]
-
-
-# Server sends the cells to every viewer, so a joined player draws the same sculpture.
-[[injection]]
-id = "update_tag"
-kind = "HEAD"
-target = "horizon_client::game::native_hooks::Game<'_>::native_block_entity_update_tag"
-helper = "update_tag.rs"
-bindings = [
-  { name = "pos", ty = "[i32; 3]", value = "pos" },
-  { name = "entity", ty = "&mod_api::ModBlockEntity", value = "entity" },
-  { name = "tag", ty = "&mut Option<horizon_core::nbt::Compound>", value = "&mut *tag" },
-]
-
-# The sculpture fills its block; widen the culling box by a block.
-[[injection]]
-id = "bounds"
-kind = "HEAD"
-target = "horizon_client::game::native_hooks::Game<'_>::native_block_entity_render_bounding_box"
-helper = "bounds.rs"
-bindings = [
-  { name = "block", ty = "&str", value = "block" },
-  { name = "bounds", ty = "&mut [f32; 6]", value = "&mut *bounds" },
-]
-
-[[injection]]
-id = "submit"
-kind = "HEAD"
-target = "horizon_client::game::Game<'_>::native_block_entity_submit"
-helper = "submit.rs"
-bindings = [
-  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
-  { name = "pos", ty = "[i32; 3]", value = "pos" },
-  { name = "block", ty = "&str", value = "block" },
-  { name = "state", ty = "horizon_world::registry::BlockStateId", value = "state" },
-  { name = "entity", ty = "&mod_api::ModBlockEntity", value = "entity" },
-  { name = "draw", ty = "&mut crate::game::BlockEntityDraw", value = "&mut *draw" },
-]
-
-# 用代码声明方块（API 145）
 [[injection]]
 id = "blocks"
 kind = "HEAD"
