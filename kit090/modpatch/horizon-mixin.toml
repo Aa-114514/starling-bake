@@ -50,6 +50,9 @@ id = "block_entity_type"
 kind = "RETURN"
 target = "horizon_client::game::api_values::block_entity_declarations"
 helper = "block_entity_type.rs"
+bindings = [
+  { name = "declarations", ty = "Vec<horizon_mod_package::content::BlockEntityType>", value = "$value" },
+]
 
 # 自绘入口：方块实体每帧被渲染器调用。
 [[injection]]

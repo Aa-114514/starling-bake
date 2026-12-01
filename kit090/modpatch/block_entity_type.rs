@@ -1,17 +1,20 @@
 // block_entity_declarations 的 RETURN 注入。
 //
-// 引擎在装配内容时调用 crate::game::api_values::block_entity_declarations()，
-// 结果进 BlockEntityTypes；type_for(方块) 查的就是它。
-// 之前几版没生效，是因为 target 写错了模块路径（不是 modding::api_values）。
+// RETURN 钩子必须接收原返回值：bindings 里 $value 绑到 declarations。
+// 1.4.0 就是这么写的，这次漏了参数所以报 E_INVALID_BINDING。
 //
-// 这里直接返回我们的类型，把 rustall_carve 的两个方块挂上去。
-fn rustall_carve_entity_types()
--> Vec<horizon_mod_package::content::BlockEntityType> {
-    vec![horizon_mod_package::content::BlockEntityType {
+// 把我们的实体类型并进原列表，type_for(方块) 才有值，
+// 放置时才会创建方块实体，native_block_entity_submit 才会被调用。
+fn rustall_carve_entity_types(
+    declarations: Vec<horizon_mod_package::content::BlockEntityType>,
+) -> Vec<horizon_mod_package::content::BlockEntityType> {
+    let mut out = declarations;
+    out.push(horizon_mod_package::content::BlockEntityType {
         id: "rustall_carve:tiles".to_string(),
         blocks: vec![
             "rustall_carve:tiles".to_string(),
             "rustall_carve:tiles_probe".to_string(),
         ],
-    }]
+    });
+    out
 }
