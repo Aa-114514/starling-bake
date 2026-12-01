@@ -41,4 +41,20 @@ fn rustall_carve_blocks(
     mk("rustall_carve:film", "minecraft:white_carpet", &[]);
     // 整块基准。
     mk("rustall_carve:full", "minecraft:stone", &[]);
+
+    // 用户思路的落点：石头模板保证碰撞箱与描框，ENTITYBLOCK_ANIMATED 让
+    // native_block_entity_submit 接管绘制。
+    //   tiles_probe -> 画整块红（证明 submit 被调用）
+    //   tiles       -> 画 1/16 小方块
+    for (id, anim) in [
+        ("rustall_carve:tiles_probe", true),
+        ("rustall_carve:tiles", true),
+    ] {
+        let mut b = mod_api::Block::new(id, "minecraft:stone");
+        b.item = true;
+        if anim {
+            b.properties.render_shape = Some(mod_api::RenderShape::EntityblockAnimated);
+        }
+        blocks.push(b);
+    }
 }
