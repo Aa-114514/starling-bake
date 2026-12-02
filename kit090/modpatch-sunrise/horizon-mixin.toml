@@ -1,19 +1,29 @@
-# RUSTALL微雕 —— Sunrise 内核版 3.8.0
+# RUSTALL微雕 —— Sunrise 内核版 3.9.0
 #
-# 用 [[module]] 而不是 [[injection]]：
-#   Sunrise 的 game 子模块全部通过 #[path = "game/xxx.rs"] 引入，
-#   horizon-mixins 对它们一律报 E_UNSUPPORTED_CFG，注入走不通。
-#   模块声明只往 game.rs 里加一行 mod，不需要解析任何函数，能过。
-#
-# 渲染由源码补丁（kit090/patch_world_geometry.py）调用本模块的 draw_probe。
+# cfg_attr 已由 kit090/patch_world_geometry.py 去掉，game 子树可正常索引，
+# 因此回到 [[injection]]（比 [[module]] 干净：helper 放在本 bundle 内，不会撞名）。
 
 [mod]
 id = "rustall_carve"
-version = "3.8.0"
+version = "3.9.0"
 priority = 200
 
-[[module]]
-id = "probe"
-file = "crates/sunrise-client/src/game.rs"
-name = "rustall_carve_world_probe"
-source = "probe.rs"
+[[injection]]
+id = "gate"
+kind = "RETURN"
+target = "sunrise_client::game::Game<'_>::has_world_render_hooks"
+helper = "gate.rs"
+bindings = [
+  { name = "has", ty = "bool", value = "$value" },
+]
+
+[[injection]]
+id = "draw"
+kind = "HEAD"
+target = "sunrise_client::game::Game<'_>::native_submit_custom_geometry"
+helper = "draw.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "view", ty = "&mod_api::WorldRenderView<'_>", value = "view" },
+  { name = "draw", ty = "&mut crate::world_geometry::WorldGeometry", value = "&mut *draw" },
+]

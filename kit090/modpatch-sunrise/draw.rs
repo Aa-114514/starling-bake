@@ -1,18 +1,13 @@
-/// RUSTALL 微雕：世界几何探针。
-///
-/// 本文件通过 horizon-mixin.toml 的 [[module]] 挂进 crate::game::rustall_carve，
-/// 由源码补丁（kit090/patch_world_geometry.py）在 native_submit_custom_geometry 里调用。
-///
-/// 用 [[module]] 而不用 [[injection]]：Sunrise 的 game 子模块全是 #[path] 引入，
-/// horizon-mixins 一律判 E_UNSUPPORTED_CFG；模块声明不需要解析函数，能过。
-pub(crate) fn draw_probe(
+// native_submit_custom_geometry 的 HEAD 注入：
+// 每帧由 GameWorldStageDriver::on_custom_geometry 调用，参数正是 view + draw。
+fn rustall_carve_draw(
+    game: &crate::game::Game<'_>,
     view: &mod_api::WorldRenderView<'_>,
-    ctx: &mut dyn mod_api::WorldDrawContext,
+    draw: &mut crate::world_geometry::WorldGeometry,
 ) {
     use mod_api::{WorldDepth, WorldQuad};
 
-    fn cube(x: f64, y: f64, z: f64, s: f64, color: u32) -> [mod_api::WorldQuad; 6] {
-        use mod_api::{WorldDepth, WorldQuad};
+    fn cube(x: f64, y: f64, z: f64, s: f64, color: u32) -> [WorldQuad; 6] {
         let (x0, y0, z0) = (x, y, z);
         let (x1, y1, z1) = (x + s, y + s, z + s);
         [
@@ -25,6 +20,7 @@ pub(crate) fn draw_probe(
         ]
     }
 
+    let mut ctx = crate::game::host::draw::GameWorldDrawContext::new(game, draw);
     let c = view.camera_position();
     let f = view.camera_forward();
     let bx = c[0] + f[0] * 3.0;
