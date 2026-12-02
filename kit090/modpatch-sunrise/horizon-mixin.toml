@@ -1,21 +1,14 @@
-# RUSTALL微雕 —— Sunrise 内核版 3.2.0
+# RUSTALL微雕 —— Sunrise 内核版 3.3.0
 #
-# 只留一条注入：native_submit_custom_geometry（标准模块，已验证可定位）。
-# 闸门 has_world_render_hooks 由构建脚本在源码里直接改成 true
-# （它所在的模块是 #[path] 引入的，horizon-mixins 拒绝注入）。
+# Sunrise 的 native_custom_geometry 与 native_hooks 都在 horizon-mixins 眼里是
+# "unresolved cfg"（E_UNSUPPORTED_CFG / E_TARGET_NOT_FOUND），注入走不通。
+#
+# 改为源码补丁：构建脚本直接改两处
+#   1. has_world_render_hooks -> true
+#   2. native_submit_custom_geometry 里加一段 quads 提交
+# 所以这个 bundle 没有 injection，只作为随包清单存在。
 
 [mod]
 id = "rustall_carve"
-version = "3.2.0"
+version = "3.3.0"
 priority = 200
-
-[[injection]]
-id = "draw"
-kind = "HEAD"
-target = "sunrise_client::game::Game<'_>::native_submit_custom_geometry"
-helper = "draw.rs"
-bindings = [
-  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
-  { name = "view", ty = "&mod_api::WorldRenderView<'_>", value = "view" },
-  { name = "draw", ty = "&mut crate::world_geometry::WorldGeometry", value = "&mut *draw" },
-]

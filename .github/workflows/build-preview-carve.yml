@@ -113,26 +113,92 @@ jobs:
           ls -l "$d/bin/catalog.rs"
           cd src && git add -A && git commit -qm "fix: inline catalog for sunrise-materialize bin"
 
-      # has_world_render_hooks 在 native_custom_geometry 里（该模块用 #[path] 引入，
-      # horizon-mixins 拒绝注入，E_UNSUPPORTED_CFG）。直接把它改成恒真，
-      # 这样世界几何驱动器才会被创建，native_submit_custom_geometry 才会被调用。
-      - name: 打开世界几何闸门
+      # horizon-mixins 把 native_custom_geometry / native_hooks 都判为 unresolved cfg
+      # （E_UNSUPPORTED_CFG / E_TARGET_NOT_FOUND），注入走不通。
+      # 直接打两处源码补丁：
+      #   1) has_world_render_hooks -> true        （打开世界几何驱动器）
+      #   2) native_submit_custom_geometry 里插 quads 提交（每帧画两个测试方块）
+      - name: 打世界几何补丁
         run: |
           set -e
-          f=src/crates/sunrise-client/src/game/modding/native_custom_geometry.rs
-          python3 - "$f" <<'PY'
-          import re, sys, pathlib
-          p = pathlib.Path(sys.argv[1])
-          t = p.read_text(encoding="utf-8")
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          # --- 1) 闸门 ---
+          gate = pathlib.Path("src/crates/sunrise-client/src/game/modding/native_custom_geometry.rs")
+          t = gate.read_text(encoding="utf-8")
           pat = re.compile(r"\n    pub\(super\) fn has_world_render_hooks\(&self\) -> bool \{[^}]*\}")
-          new, n = pat.subn("\n    pub(super) fn has_world_render_hooks(&self) -> bool { true }", t, count=1)
+          t2, n = pat.subn("\n    pub(super) fn has_world_render_hooks(&self) -> bool { true }", t, count=1)
           if n != 1:
-              sys.exit("has_world_render_hooks not patched (found %d)" % n)
-          p.write_text(new, encoding="utf-8")
-          print("patched has_world_render_hooks -> true")
+              sys.exit("gate not patched (%d)" % n)
+          gate.write_text(t2, encoding="utf-8")
+          print("gate: has_world_render_hooks -> true")
+
+          # --- 2) 绘制 ---
+          sub = pathlib.Path("src/crates/sunrise-client/src/game/native_hooks/submit_custom_geometry.rs")
+          s = sub.read_text(encoding="utf-8")
+          body = '''        self.fire_submit_custom_geometry(view, draw);
+        {
+            use mod_api::{WorldDepth, WorldDrawContext, WorldQuad};
+            use crate::game::rustall_carve_draw_quads;
+            rustall_carve_draw_quads(self, view, draw, &mut |ctx, quads| {
+                let _ = ctx.quads(quads);
+            });
+        }'''
+          old = "        self.fire_submit_custom_geometry(view, draw);"
+          if s.count(old) != 1:
+              sys.exit("fire call count %d" % s.count(old))
+          s = s.replace(old, body)
+          sub.write_text(s, encoding="utf-8")
+          print("draw: quads hook inserted")
           PY
-          grep -n "fn has_world_render_hooks" "$f"
-          cd src && git add -A && git commit -qm "gate: has_world_render_hooks always true"
+
+          # --- 3) 新增一个辅助模块（标准文件，不进 modding） ---
+          cat > src/crates/sunrise-client/src/game/rustall_carve_draw_quads.rs <<'RS'
+          use super::Game;
+
+          /// 相机前方画两个测试方块：1/16 红、8/16 绿。
+          pub(crate) fn rustall_carve_draw_quads(
+              game: &Game<'_>,
+              view: &mod_api::WorldRenderView<'_>,
+              draw: &mut sunrise_client::world_geometry::WorldGeometry,
+              emit: &mut dyn FnMut(&mut dyn mod_api::WorldDrawContext, &[mod_api::WorldQuad]),
+          ) {
+              use mod_api::{WorldDepth, WorldQuad};
+              let mut ctx = crate::game::host::draw::GameWorldDrawContext::new(game, draw);
+              let c = view.camera_position();
+              let f = view.camera_forward();
+              let bx = c[0] + f[0] * 3.0;
+              let by = c[1] + f[1] * 3.0;
+              let bz = c[2] + f[2] * 3.0;
+
+              fn cube(x: f64, y: f64, z: f64, s: f64, color: u32) -> [mod_api::WorldQuad; 6] {
+                  use mod_api::{WorldDepth, WorldQuad};
+                  let (x0, y0, z0) = (x, y, z);
+                  let (x1, y1, z1) = (x + s, y + s, z + s);
+                  [
+                      WorldQuad::new([[x0,y1,z0],[x0,y0,z0],[x1,y0,z0],[x1,y1,z0]], color, WorldDepth::Tested),
+                      WorldQuad::new([[x1,y1,z1],[x1,y0,z1],[x0,y0,z1],[x0,y1,z1]], color, WorldDepth::Tested),
+                      WorldQuad::new([[x0,y1,z1],[x0,y0,z1],[x0,y0,z0],[x0,y1,z0]], color, WorldDepth::Tested),
+                      WorldQuad::new([[x1,y1,z0],[x1,y0,z0],[x1,y0,z1],[x1,y1,z1]], color, WorldDepth::Tested),
+                      WorldQuad::new([[x0,y1,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1]], color, WorldDepth::Tested),
+                      WorldQuad::new([[x0,y0,z0],[x0,y0,z1],[x1,y0,z1],[x1,y0,z0]], color, WorldDepth::Tested),
+                  ]
+              }
+              let small = cube(bx, by, bz, 1.0 / 16.0, 0xFFFF_0000);
+              emit(&mut ctx, &small);
+              let half = cube(bx + 1.0, by, bz, 0.5, 0xFF00_FF00);
+              emit(&mut ctx, &half);
+          }
+          RS
+
+          # 注册模块（game.rs 里加一行）
+          g=src/crates/sunrise-client/src/game.rs
+          grep -q 'mod rustall_carve_draw_quads;' "$g" || \
+            sed -i 's|^mod native_criteria;$|mod native_criteria;\nmod rustall_carve_draw_quads;|' "$g"
+          grep -n 'rustall_carve_draw_quads' "$g"
+
+          cd src && git add -A && git commit -qm "world geometry probe: gate + quads"
 
       - name: 编译带模组的 APK
         run: |
