@@ -1,5 +1,7 @@
 // native_submit_custom_geometry 的 HEAD 注入：
 // 每帧由 GameWorldStageDriver::on_custom_geometry 调用，参数正是 view + draw。
+//
+// 坐标类型：camera_position() 是 f64，camera_forward() 是 f32，需转换。
 fn rustall_carve_draw(
     game: &crate::game::Game<'_>,
     view: &mod_api::WorldRenderView<'_>,
@@ -23,9 +25,9 @@ fn rustall_carve_draw(
     let mut ctx = crate::game::host::draw::GameWorldDrawContext::new(game, draw);
     let c = view.camera_position();
     let f = view.camera_forward();
-    let bx = c[0] + f[0] * 3.0;
-    let by = c[1] + f[1] * 3.0;
-    let bz = c[2] + f[2] * 3.0;
+    let bx = c[0] + f[0] as f64 * 3.0;
+    let by = c[1] + f[1] as f64 * 3.0;
+    let bz = c[2] + f[2] as f64 * 3.0;
 
     let _ = ctx.quads(&cube(bx, by, bz, 1.0 / 16.0, 0xFFFF_0000));
     let _ = ctx.quads(&cube(bx + 1.0, by, bz, 0.5, 0xFF00_FF00));
