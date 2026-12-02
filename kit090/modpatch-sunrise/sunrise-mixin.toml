@@ -9,7 +9,7 @@
 
 [mod]
 id = "rustall_carve"
-version = "3.6.0"
+version = "3.7.0"
 priority = 200
 
 [[module]]

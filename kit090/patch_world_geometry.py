@@ -28,10 +28,27 @@ FIRE_NEW = """        self.fire_submit_custom_geometry(view, draw);
             crate::game::rustall_carve::draw_probe(view, &mut ctx);
         }"""
 
+CFG_ATTR_GAME = re.compile(
+    r"#\[cfg_attr\([^\]]*?\)\]\s*\n\s*pub mod game;"
+)
+
+
 def main() -> None:
     src = pathlib.Path(sys.argv[1]).resolve()
     if not (src / "crates/sunrise-client/src/game.rs").is_file():
         sys.exit("not a Sunrise checkout: %s" % src)
+
+    # 0) 去掉 lib.rs 里 pub mod game; 上面的 #[cfg_attr(...)]。
+    #    它让 cfg_status 变成 Unknown -> inherited_cfg = true，
+    #    于是 game.rs 整棵子树在 horizon-mixins 索引里都是 "unresolved cfg"，
+    #    注入和 [[module]] 全被拒（E_UNSUPPORTED_CFG / E_MODULE）。
+    lib = src / "crates/sunrise-client/src/lib.rs"
+    text = lib.read_text(encoding="utf-8")
+    patched, count = CFG_ATTR_GAME.subn("pub mod game;", text, count=1)
+    if count != 1:
+        sys.exit("pub mod game; with cfg_attr not found (%d)" % count)
+    lib.write_text(patched, encoding="utf-8")
+    print("lib.rs: pub mod game; 的 cfg_attr 已去掉")
 
     # 1) 闸门
     gate = src / "crates/sunrise-client/src/game/modding/native_custom_geometry.rs"
