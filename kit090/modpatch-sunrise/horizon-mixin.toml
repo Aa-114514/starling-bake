@@ -1,0 +1,37 @@
+# RUSTALL微雕 —— Sunrise 内核版（preview-2026.12.01）
+#
+# 这一版不再走方块实体自绘，改用世界空间几何提交：
+#   has_world_render_hooks  -> true   （打开世界几何驱动器）
+#   submit_debug_geometry   -> 提交 quads（WorldDrawContext::quads）
+#
+# 为什么这样能成：
+#   WorldQuad 用白色图集 texel + 0xAARRGGBB，不查方块贴图，
+#   也不依赖 BlockEntityType / type_for / ENTITYBLOCK_ANIMATED。
+#   之前 1.x~2.x 卡住的整条链路被绕开了。
+
+[mod]
+id = "rustall_carve"
+version = "3.0.0"
+priority = 200
+
+# 闸门：引擎用这个返回值决定要不要建世界几何驱动器。
+[[injection]]
+id = "gate"
+kind = "RETURN"
+target = "sunrise_client::game::Game<'_>::has_world_render_hooks"
+helper = "gate.rs"
+bindings = [
+  { name = "has", ty = "bool", value = "$value" },
+]
+
+# 每帧提交几何。
+[[injection]]
+id = "draw"
+kind = "HEAD"
+target = "sunrise_client::game::Game<'_>::submit_debug_geometry"
+helper = "draw.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
+  { name = "view", ty = "&mod_api::WorldRenderView<'_>", value = "view" },
+  { name = "draw", ty = "&mut crate::world_geometry::WorldGeometry", value = "&mut *draw" },
+]

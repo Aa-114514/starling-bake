@@ -1,0 +1,141 @@
+name: build-preview-carve
+
+# Preview 内核（Sunrise）+ RUSTALL微雕 3.0.0
+# 目的：验证 submit_custom_geometry 世界几何通路，不走方块实体。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'kit090/modpatch-sunrise/**'
+      - '.github/workflows/build-preview-carve.yml'
+
+permissions:
+  contents: write
+
+env:
+  ABI: arm64-v8a
+  NDK_VERSION: 28.2.13676358
+  BUILD_TOOLS: "35.0.0"
+  PLATFORM: "36"
+  PROFILE: fast
+  STARLING_TAG: preview-2026.12.01
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 挂 swap（可选）
+        continue-on-error: true
+        run: |
+          sudo fallocate -l 8G /swapfile 2>/dev/null || \
+            sudo dd if=/dev/zero of=/swapfile bs=1M count=8192 status=none 2>/dev/null || true
+          if [ -f /swapfile ]; then
+            sudo chmod 600 /swapfile || true
+            sudo mkswap /swapfile >/dev/null 2>&1 || true
+            sudo swapon /swapfile 2>/dev/null || true
+          fi
+          free -h
+
+      - name: 拉 Preview 源码
+        run: |
+          curl -sSL -o /tmp/src.tar.gz "https://codeload.github.com/starling-client/starling/tar.gz/refs/tags/$STARLING_TAG"
+          tar xzf /tmp/src.tar.gz
+          mv starling-"$STARLING_TAG" src
+          cd src && git init -q . && git config user.email build@local && git config user.name build
+          git add -A && git commit -qm base
+          echo "commit $(git rev-parse HEAD)"
+
+      - name: 安装 Android SDK / NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "build-tools;$BUILD_TOOLS" "platforms;android-$PLATFORM" "ndk;$NDK_VERSION" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+
+      - name: 安装 Rust（含 rust-src）
+        run: |
+          rustup toolchain install stable --profile minimal --target aarch64-linux-android --component rust-src
+          rustup default stable
+          rustup component add rust-src
+          echo "CARGO_BUILD_JOBS=3" >> "$GITHUB_ENV"
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src
+          shared-key: android-arm64-preview
+          save-if: true
+
+      - name: 安装 cargo-ndk
+        run: cargo install cargo-ndk --version 3.5.4 --locked
+
+      - name: 修正 Windows 专用调用
+        run: |
+          grep -rl 'curl\.exe' src --include='*.py' --include='*.sh' 2>/dev/null | xargs -r sed -i 's/curl\.exe/curl/g' || true
+          sudo ln -sf "$(command -v curl)" /usr/local/bin/curl.exe
+
+      - name: 用固定密钥库签名
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/sign"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/sign/rustall.keystore"
+          {
+            echo "HORIZON_ANDROID_KEYSTORE=$RUNNER_TEMP/sign/rustall.keystore"
+            echo "HORIZON_ANDROID_KEY_ALIAS=rustall"
+            echo "HORIZON_ANDROID_STORE_PASSWORD=$KS_PASS"
+            echo "HORIZON_ANDROID_KEY_PASSWORD=$KS_PASS"
+          } >> "$GITHUB_ENV"
+
+      - name: 用公开镜像替换私有 mixins 仓库
+        run: |
+          sed -i 's#MIXINS_GIT=https://github.com/horizon-rust/horizon-mixins#MIXINS_GIT=https://github.com/YKKULTRA/horizon-mixins#' src/packaging/android/native_build.sh
+          grep -n 'MIXINS_GIT=' src/packaging/android/native_build.sh
+
+      - name: 编译带模组的 APK
+        run: |
+          set -e
+          export NATIVE_CACHE="$HOME/.cache/starling-native"
+          mkdir -p out
+          bash src/packaging/android/native_build.sh src out kit090/modpatch-sunrise
+          echo "---- out ----"
+          ls -lh out/
+          echo "---- build.json ----"
+          cat out/build.json || true
+
+      - name: 压缩调试段（可选）
+        continue-on-error: true
+        run: |
+          set -e
+          SO=$(ls out/libsunrise_android.so out/libhorizon_android.so 2>/dev/null | head -1 || true)
+          [ -n "$SO" ] || { echo "no .so, skip"; exit 0; }
+          before=$(stat -c%s "$SO")
+          STRIP=$(ls $ANDROID_NDK_HOME/toolchains/llvm/prebuilt/*/bin/llvm-strip 2>/dev/null | head -1)
+          if [ -z "$STRIP" ]; then echo "llvm-strip not found, skip"; exit 0; fi
+          cp "$SO" "$SO.full"
+          "$STRIP" --strip-debug "$SO" || { echo "strip failed, keep original"; mv "$SO.full" "$SO"; exit 0; }
+          after=$(stat -c%s "$SO")
+          echo "$(basename $SO)  $before -> $after bytes"
+          ls -lh out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-preview-carve
+          path: out/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: 发布 Release
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="carve-$(date -u +%Y%m%d-%H%M%S)"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
+            --title "Starling Preview + 微雕 3.0.0 $tag" \
+            --notes "Preview ($STARLING_TAG) + RUSTALL微雕 3.0.0（世界几何通路验证）"
+          gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
