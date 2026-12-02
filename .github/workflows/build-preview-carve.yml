@@ -85,11 +85,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/sign"
           printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/sign/rustall.keystore"
           {
+            # Preview 的 build_apk.py 只认 SUNRISE_* 前缀（build_apk.py:447）。
+            # 只设 HORIZON_* 会让它落到 else 分支，在 CI 现场生成 debug keystore，
+            # 签名每次都不一样，上一版永远无法被下一版覆盖安装。
+            echo "SUNRISE_ANDROID_KEYSTORE=$RUNNER_TEMP/sign/rustall.keystore"
+            echo "SUNRISE_ANDROID_KEY_ALIAS=rustall"
+            echo "SUNRISE_ANDROID_STORE_PASSWORD=$KS_PASS"
+            echo "SUNRISE_ANDROID_KEY_PASSWORD=$KS_PASS"
             echo "HORIZON_ANDROID_KEYSTORE=$RUNNER_TEMP/sign/rustall.keystore"
             echo "HORIZON_ANDROID_KEY_ALIAS=rustall"
             echo "HORIZON_ANDROID_STORE_PASSWORD=$KS_PASS"
             echo "HORIZON_ANDROID_KEY_PASSWORD=$KS_PASS"
           } >> "$GITHUB_ENV"
+          echo "keystore ready: $RUNNER_TEMP/sign/rustall.keystore"
 
       - name: 用公开镜像替换私有 mixins 仓库
         run: |
@@ -149,6 +157,22 @@ jobs:
           ls -lh out/
           echo "---- build.json ----"
           cat out/build.json || true
+
+      # 防退化：确认真的是用我们的固定 keystore 签的，不是现场生成的 debug key。
+      # 防退化：确认真的是用我们的固定 keystore 签的，而不是 CI 现场生成的 debug key。
+      - name: 校验签名证书
+        run: |
+          set -e
+          APK=$(ls out/*.apk | head -1)
+          echo "apk: $APK"
+          BT="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
+          "$BT/apksigner" verify --print-certs "$APK"
+          CERT=$("$BT/apksigner" verify --print-certs "$APK" | grep -i "certificate DN" | head -1 || true)
+          echo "cert: $CERT"
+          case "$CERT" in
+            *rustall*|*RUSTALL*) echo "OK: 使用固定证书 rustall" ;;
+            *) echo "::error::签名不是固定 keystore（可能退化成 CI 现场生成的 debug key），无法覆盖安装"; exit 1 ;;
+          esac
 
       - name: 压缩调试段（可选）
         continue-on-error: true
