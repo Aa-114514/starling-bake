@@ -25,7 +25,7 @@ FIRE = "        self.fire_submit_custom_geometry(view, draw);"
 FIRE_NEW = """        self.fire_submit_custom_geometry(view, draw);
         {
             let mut ctx = crate::game::host::draw::GameWorldDrawContext::new(self, draw);
-            crate::game::rustall_carve::draw_probe(view, &mut ctx);
+            crate::game::rustall_carve_world_probe::draw_probe(view, &mut ctx);
         }"""
 
 CFG_ATTR_GAME = re.compile(

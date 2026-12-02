@@ -1,4 +1,4 @@
-# RUSTALL微雕 —— Sunrise 内核版 3.6.0
+# RUSTALL微雕 —— Sunrise 内核版 3.8.0
 #
 # 用 [[module]] 而不是 [[injection]]：
 #   Sunrise 的 game 子模块全部通过 #[path = "game/xxx.rs"] 引入，
@@ -9,11 +9,11 @@
 
 [mod]
 id = "rustall_carve"
-version = "3.7.0"
+version = "3.8.0"
 priority = 200
 
 [[module]]
 id = "probe"
 file = "crates/sunrise-client/src/game.rs"
-name = "rustall_carve"
+name = "rustall_carve_world_probe"
 source = "probe.rs"
