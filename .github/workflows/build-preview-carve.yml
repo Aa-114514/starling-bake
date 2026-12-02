@@ -113,6 +113,27 @@ jobs:
           ls -l "$d/bin/catalog.rs"
           cd src && git add -A && git commit -qm "fix: inline catalog for sunrise-materialize bin"
 
+      # has_world_render_hooks 在 native_custom_geometry 里（该模块用 #[path] 引入，
+      # horizon-mixins 拒绝注入，E_UNSUPPORTED_CFG）。直接把它改成恒真，
+      # 这样世界几何驱动器才会被创建，native_submit_custom_geometry 才会被调用。
+      - name: 打开世界几何闸门
+        run: |
+          set -e
+          f=src/crates/sunrise-client/src/game/modding/native_custom_geometry.rs
+          python3 - "$f" <<'PY'
+          import re, sys, pathlib
+          p = pathlib.Path(sys.argv[1])
+          t = p.read_text(encoding="utf-8")
+          pat = re.compile(r"\n    pub\(super\) fn has_world_render_hooks\(&self\) -> bool \{[^}]*\}")
+          new, n = pat.subn("\n    pub(super) fn has_world_render_hooks(&self) -> bool { true }", t, count=1)
+          if n != 1:
+              sys.exit("has_world_render_hooks not patched (found %d)" % n)
+          p.write_text(new, encoding="utf-8")
+          print("patched has_world_render_hooks -> true")
+          PY
+          grep -n "fn has_world_render_hooks" "$f"
+          cd src && git add -A && git commit -qm "gate: has_world_render_hooks always true"
+
       - name: 编译带模组的 APK
         run: |
           set -e

@@ -1,26 +1,14 @@
-# RUSTALL微雕 —— Sunrise 内核版
+# RUSTALL微雕 —— Sunrise 内核版 3.2.0
 #
-# 两条注入，都选在标准模块（不带 #[path]）里，避开 horizon-mixins 的 E_UNSUPPORTED_CFG。
+# 只留一条注入：native_submit_custom_geometry（标准模块，已验证可定位）。
+# 闸门 has_world_render_hooks 由构建脚本在源码里直接改成 true
+# （它所在的模块是 #[path] 引入的，horizon-mixins 拒绝注入）。
 
 [mod]
 id = "rustall_carve"
-version = "3.1.0"
+version = "3.2.0"
 priority = 200
 
-# 闸门：has_world_render_hooks() 查 listened(SubmitCustomGeometry)，
-# 让它恒真，世界几何驱动器才会被创建。
-[[injection]]
-id = "gate"
-kind = "RETURN"
-target = "sunrise_mod_vocab::__private::listened"
-helper = "gate.rs"
-bindings = [
-  { name = "hook", ty = "mod_api::HookId", value = "hook" },
-  { name = "listened", ty = "bool", value = "$value" },
-]
-
-# 绘制：标准模块 game/native_hooks/submit_custom_geometry.rs 里的派发点，
-# 每帧由 GameWorldStageDriver::on_custom_geometry 调用。
 [[injection]]
 id = "draw"
 kind = "HEAD"
