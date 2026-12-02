@@ -7,7 +7,7 @@ fn rustall_carve_draw(
     view: &mod_api::WorldRenderView<'_>,
     draw: &mut crate::world_geometry::WorldGeometry,
 ) {
-    use mod_api::{WorldDepth, WorldQuad};
+    use mod_api::{WorldDepth, WorldDrawContext, WorldQuad};
 
     fn cube(x: f64, y: f64, z: f64, s: f64, color: u32) -> [WorldQuad; 6] {
         let (x0, y0, z0) = (x, y, z);
