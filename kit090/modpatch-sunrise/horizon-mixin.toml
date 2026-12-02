@@ -1,34 +1,30 @@
-# RUSTALL微雕 —— Sunrise 内核版（preview-2026.12.01）
+# RUSTALL微雕 —— Sunrise 内核版
 #
-# 这一版不再走方块实体自绘，改用世界空间几何提交：
-#   has_world_render_hooks  -> true   （打开世界几何驱动器）
-#   submit_debug_geometry   -> 提交 quads（WorldDrawContext::quads）
-#
-# 为什么这样能成：
-#   WorldQuad 用白色图集 texel + 0xAARRGGBB，不查方块贴图，
-#   也不依赖 BlockEntityType / type_for / ENTITYBLOCK_ANIMATED。
-#   之前 1.x~2.x 卡住的整条链路被绕开了。
+# 两条注入，都选在标准模块（不带 #[path]）里，避开 horizon-mixins 的 E_UNSUPPORTED_CFG。
 
 [mod]
 id = "rustall_carve"
-version = "3.0.0"
+version = "3.1.0"
 priority = 200
 
-# 闸门：引擎用这个返回值决定要不要建世界几何驱动器。
+# 闸门：has_world_render_hooks() 查 listened(SubmitCustomGeometry)，
+# 让它恒真，世界几何驱动器才会被创建。
 [[injection]]
 id = "gate"
 kind = "RETURN"
-target = "sunrise_client::game::Game<'_>::has_world_render_hooks"
+target = "sunrise_mod_vocab::__private::listened"
 helper = "gate.rs"
 bindings = [
-  { name = "has", ty = "bool", value = "$value" },
+  { name = "hook", ty = "mod_api::HookId", value = "hook" },
+  { name = "listened", ty = "bool", value = "$value" },
 ]
 
-# 每帧提交几何。
+# 绘制：标准模块 game/native_hooks/submit_custom_geometry.rs 里的派发点，
+# 每帧由 GameWorldStageDriver::on_custom_geometry 调用。
 [[injection]]
 id = "draw"
 kind = "HEAD"
-target = "sunrise_client::game::Game<'_>::submit_debug_geometry"
+target = "sunrise_client::game::Game<'_>::native_submit_custom_geometry"
 helper = "draw.rs"
 bindings = [
   { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
