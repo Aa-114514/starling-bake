@@ -24,48 +24,9 @@ FIRE = "        self.fire_submit_custom_geometry(view, draw);"
 
 FIRE_NEW = """        self.fire_submit_custom_geometry(view, draw);
         {
-            use mod_api::WorldDrawContext;
-            use crate::game::rustall_carve_draw_quads;
             let mut ctx = crate::game::host::draw::GameWorldDrawContext::new(self, draw);
-            rustall_carve_draw_quads(self, view, &mut ctx);
+            crate::game::rustall_carve::draw_probe(view, &mut ctx);
         }"""
-
-HELPER = r"""use super::Game;
-
-/// 相机前方画两个测试方块：1/16 红、8/16 绿。
-pub(crate) fn rustall_carve_draw_quads(
-    game: &Game<'_>,
-    view: &mod_api::WorldRenderView<'_>,
-    ctx: &mut dyn mod_api::WorldDrawContext,
-) {
-    use mod_api::{WorldDepth, WorldQuad};
-
-    let _ = game;
-    let c = view.camera_position();
-    let f = view.camera_forward();
-    let bx = c[0] + f[0] * 3.0;
-    let by = c[1] + f[1] * 3.0;
-    let bz = c[2] + f[2] * 3.0;
-
-    fn cube(x: f64, y: f64, z: f64, s: f64, color: u32) -> [mod_api::WorldQuad; 6] {
-        use mod_api::{WorldDepth, WorldQuad};
-        let (x0, y0, z0) = (x, y, z);
-        let (x1, y1, z1) = (x + s, y + s, z + s);
-        [
-            WorldQuad::new([[x0, y1, z0], [x0, y0, z0], [x1, y0, z0], [x1, y1, z0]], color, WorldDepth::Tested),
-            WorldQuad::new([[x1, y1, z1], [x1, y0, z1], [x0, y0, z1], [x0, y1, z1]], color, WorldDepth::Tested),
-            WorldQuad::new([[x0, y1, z1], [x0, y0, z1], [x0, y0, z0], [x0, y1, z0]], color, WorldDepth::Tested),
-            WorldQuad::new([[x1, y1, z0], [x1, y0, z0], [x1, y0, z1], [x1, y1, z1]], color, WorldDepth::Tested),
-            WorldQuad::new([[x0, y1, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1]], color, WorldDepth::Tested),
-            WorldQuad::new([[x0, y0, z0], [x0, y0, z1], [x1, y0, z1], [x1, y0, z0]], color, WorldDepth::Tested),
-        ]
-    }
-
-    let _ = ctx.quads(&cube(bx, by, bz, 1.0 / 16.0, 0xFFFF_0000));
-    let _ = ctx.quads(&cube(bx + 1.0, by, bz, 0.5, 0xFF00_FF00));
-}
-"""
-
 
 def main() -> None:
     src = pathlib.Path(sys.argv[1]).resolve()
@@ -88,22 +49,6 @@ def main() -> None:
         sys.exit("fire call count %d" % body.count(FIRE))
     sub.write_text(body.replace(FIRE, FIRE_NEW), encoding="utf-8")
     print("draw: quads call inserted")
-
-    # 3) 辅助模块
-    helper = src / "crates/sunrise-client/src/game/rustall_carve_draw_quads.rs"
-    helper.write_text(HELPER, encoding="utf-8")
-
-    game_rs = src / "crates/sunrise-client/src/game.rs"
-    text = game_rs.read_text(encoding="utf-8")
-    line = "mod rustall_carve_draw_quads;"
-    if line not in text:
-        anchor = "mod native_criteria;"
-        if anchor not in text:
-            sys.exit("anchor %r missing" % anchor)
-        text = text.replace(anchor, anchor + "\n" + line, 1)
-        game_rs.write_text(text, encoding="utf-8")
-    print("registered: mod rustall_carve_draw_quads;")
-
 
 if __name__ == "__main__":
     main()
