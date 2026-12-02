@@ -96,6 +96,18 @@ jobs:
           sed -i 's#MIXINS_GIT=https://github.com/horizon-rust/horizon-mixins#MIXINS_GIT=https://github.com/YKKULTRA/horizon-mixins#' src/packaging/android/native_build.sh
           grep -n 'MIXINS_GIT=' src/packaging/android/native_build.sh
 
+      # sunrise-mod-api-gen/src/sunrise-materialize.rs 里有 #[path = "../catalog.rs"]，
+      # 而 native_mixins_source.py 只扫 sunrise-client/src，漏了它，会触发 E_INVALID_PATH。
+      # 删掉这行属性后 mod catalog; 按默认同目录解析（src/catalog.rs），正确。
+      - name: 修正 api-gen 的父目录路径属性
+        run: |
+          f=src/crates/sunrise-mod-api-gen/src/sunrise-materialize.rs
+          grep -n 'path = "\.\./catalog\.rs"' "$f" || true
+          sed -i '/#\[path = "\.\.\/catalog\.rs"\]/d' "$f"
+          echo "---- 改后 ----"
+          grep -n 'mod catalog' "$f" || true
+          cd src && git add -A && git commit -qm "fix: drop parent path attr in sunrise-materialize"
+
       - name: 编译带模组的 APK
         run: |
           set -e
