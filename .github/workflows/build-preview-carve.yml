@@ -122,6 +122,23 @@ jobs:
           python3 kit090/patch_world_geometry.py src
           cd src && git add -A && git commit -qm "world geometry probe"
 
+      # 界面中文化：Preview 的 sunrise-client/assets/sunrise/lang/zh_cn.json 已有 59KB
+      # （MC 原生文本齐全），缺的是 Starling 自有界面语言表。
+      # 见 kit090/apply_zh_cn.py。
+      - name: 补全简体中文语言表
+        run: |
+          set -e
+          python3 kit090/apply_zh_cn.py src \
+            kit090/zh_cn_from_upstream.json \
+            kit090/zh_extra.json
+          for f in crates/starling-platform/assets/lang/zh_cn.json \
+                   crates/sunrise-discord/assets/lang/zh_cn.json \
+                   crates/sunrise-reconnect/assets/lang/zh_cn.json; do
+            echo "---- $f ----"
+            python3 -c "import json,sys;d=json.load(open('src/$f',encoding='utf-8'));print(len(d),'keys');print(list(d.items())[:2])"
+          done
+          cd src && git add -A && git commit -qm "zh-cn: fill Starling UI language tables"
+
       - name: 编译带模组的 APK
         run: |
           set -e
