@@ -1,14 +1,17 @@
 // native_submit_custom_geometry 的 HEAD 注入 —— 用真实方块模型渲染微缩方块。
 //
-// ⚠ horizon-mixins 要求 helper 文件「恰好一个私有 fn」，所以
-//   常量、static、辅助 fn 一律内联/嵌套在这个函数体内。
+// 约束（实测报错）：
+//   * helper 只能有一个私有 fn —— const/static/fn 全部内联进函数体
+//   * 参数名必须与 horizon-mixin.toml 的 bindings 逐字一致：game / view / draw
+//   * draw 的类型是 &mut WorldGeometry，WorldDrawContext 在函数体内构造
 
 fn rustall_carve_draw(
     game: &crate::game::Game<'_>,
-    _view: &mod_api::WorldRenderView<'_>,
-    ctx: &mut dyn mod_api::WorldDrawContext,
+    view: &mod_api::WorldRenderView<'_>,
+    draw: &mut crate::world_geometry::WorldGeometry,
 ) {
     use mod_api::{LightCoords, ModelInstance, Overlay, RenderAssets};
+    let _ = view;
 
     // (id, 缩放, 颜色)，顺序与 blocks.rs 的 table 一致
     const PROBES: &[(&str, f64, u32)] = &[
@@ -50,6 +53,8 @@ fn rustall_carve_draw(
     if list.is_empty() {
         return;
     }
+
+    let mut ctx = crate::game::host::draw::GameWorldDrawContext::new(game, draw);
 
     for (pos, idx) in list {
         let Some(&(_, scale, color)) = PROBES.get(idx) else { continue };
