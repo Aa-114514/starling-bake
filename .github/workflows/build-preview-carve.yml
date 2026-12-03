@@ -206,3 +206,30 @@ jobs:
             --title "Starling Preview + 微雕 3.0.0 $tag" \
             --notes "Preview ($STARLING_TAG) + RUSTALL微雕 3.0.0（世界几何通路验证）"
           gh release upload "$tag" out/* --repo "$GITHUB_REPOSITORY" --clobber
+
+      # ── 构建结果回传 ──────────────────────────────────────────
+      # 无论成败都跑：结论写进 Actions Summary，并在日志尾部打一段
+      # 可解析的标记，github_watch_run 直接取。
+      - name: 汇总构建结果
+        if: always()
+        run: |
+          set +e
+          echo "==== RESULT ${{ job.status }} run#${{ github.run_number }} ===="
+          {
+            echo "## 构建结果 run#${{ github.run_number }}"
+            echo ""
+            echo "- 结论：**${{ job.status }}**"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -d out ]; then
+            echo "---- out ----"
+            ls -lh out/ 2>/dev/null || true
+            APK=$(ls out/*.apk 2>/dev/null | head -1)
+            if [ -n "$APK" ]; then
+              BT="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
+              if [ -x "$BT/apksigner" ]; then
+                echo "---- cert ----"
+                "$BT/apksigner" verify --print-certs "$APK" | grep -i 'certificate DN' | head -1 || true
+              fi
+            fi
+          fi
+          echo "==== END ===="

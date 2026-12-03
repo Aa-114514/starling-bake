@@ -1,11 +1,13 @@
 // native_blocks 的 HEAD 注入：注册 6 个探针方块。
 //
-// 全部约束都来自实测报错：
-//   * helper 只能一个私有 fn
-//   * 参数名/类型与 binding 逐字一致
+// 约束全部来自实测报错：
+//   * helper 只能有一个私有 fn
+//   * 参数名/类型必须与 horizon-mixin.toml 的 bindings 逐字一致
 //   * render_shape 在 BlockProperties 上：decl.properties.render_shape
-//   * DeclarationStage = dyn FnMut(&mut DeclarationSink<'_, D>) -> bool
-//     （owned_namespaces.rs:182），所以调用形如 blocks(&mut |sink| {...})
+//   * 第二个参数是 DeclarationStage（owned_namespaces.rs:182）：
+//       dyn FnMut(&mut DeclarationSink<'_, D>) -> bool
+//     DeclarationSink 收 Answered<D>，mod_id 由 dispatch 填，这里只管提交 Block。
+//     Answered 的字段是 pub，直接结构体字面量构造并给出本模组 id。
 
 fn rustall_carve_blocks(
     blocks: &mut mod_api::__private::DeclarationStage<'_, mod_api::Block>,
@@ -29,9 +31,10 @@ fn rustall_carve_blocks(
         decls.push(decl);
     }
 
+    // Answered 的字段是 pub；mod_id 显式给成本模组 id。
     blocks(&mut |sink| {
         for d in decls {
-            let _ = sink(d);
+            let _ = sink(mod_api::Answered { answer: d, mod_id: "rustall_carve" });
         }
         true
     });
