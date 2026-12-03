@@ -10,7 +10,7 @@ fn rustall_carve_draw(
     view: &mod_api::WorldRenderView<'_>,
     draw: &mut crate::world_geometry::WorldGeometry,
 ) {
-    use mod_api::{LightCoords, ModelInstance, Overlay, RenderAssets};
+    use mod_api::{LightCoords, ModelInstance, Overlay, RenderAssets, WorldDrawContext};
     let _ = view;
 
     // (id, 缩放, 颜色)，顺序与 blocks.rs 的 table 一致
