@@ -38,6 +38,43 @@ impl Game<'_> {
 '''
 
 
+
+# --- 方块注册 ---------------------------------------------------------
+# Answered 是 #[non_exhaustive]，外部 crate 无法构造字面量。
+# 所以把注册代码直接写进 native_blocks 本体（同属 sunrise-client）。
+BLOCKS_OLD = "        Self::fire_blocks(context, blocks);"
+BLOCKS_NEW = """        Self::fire_blocks(context, blocks);
+        {
+            use mod_api::RenderShape;
+            let table: [(&str, &str, Option<RenderShape>); 6] = [
+                (\"carve_1_16\",       \"minecraft:stone\",          Some(RenderShape::Invisible)),
+                (\"carve_8_16\",       \"minecraft:stone\",          Some(RenderShape::Invisible)),
+                (\"carve_flag_solid\", \"minecraft:stone\",          Some(RenderShape::Invisible)),
+                (\"carve_flag_model\", \"minecraft:stone\",          Some(RenderShape::Model)),
+                (\"carve_flag_void\",  \"minecraft:structure_void\", None),
+                (\"carve_plank\",      \"minecraft:oak_planks\",     Some(RenderShape::Invisible)),
+            ];
+            let decls: Vec<mod_api::Block> = table
+                .iter()
+                .map(|(id, template, shape)| {
+                    let mut decl = mod_api::Block::new(*id, *template);
+                    decl.item = true;
+                    decl.properties.render_shape = shape.clone();
+                    decl
+                })
+                .collect();
+            blocks(&mut |sink| {
+                for d in decls {
+                    let _ = sink(mod_api::Answered {
+                        answer: d,
+                        mod_id: \"rustall_carve\",
+                    });
+                }
+                true
+            });
+        }"""
+
+
 def main() -> None:
     src = pathlib.Path(sys.argv[1]).resolve()
     lib = src / "crates/sunrise-client/src/lib.rs"
@@ -61,6 +98,17 @@ def main() -> None:
         print("game.rs: 追加 rustall_state_at")
     game_rs.write_text(text, encoding="utf-8")
     print("game.rs: native_camera_frame 不再要求 .smod")
+
+    # 3) 在 native_blocks 里注册探针方块
+    base_rs = src / "crates/sunrise-client/src/game/native_hooks/base.rs"
+    text = base_rs.read_text(encoding="utf-8")
+    if BLOCKS_OLD not in text:
+        sys.exit("base.rs: native_blocks 调用点未找到")
+    if "carve_1_16" not in text:
+        base_rs.write_text(text.replace(BLOCKS_OLD, BLOCKS_NEW, 1), encoding="utf-8")
+        print("base.rs: 注册 6 个探针方块")
+    else:
+        print("base.rs: 探针方块已存在")
 
 
 if __name__ == "__main__":

@@ -1,16 +1,15 @@
-# RUSTALL微雕 —— Sunrise 内核版 4.0.0
+# RUSTALL微雕 —— Sunrise 内核版 4.1.0
 #
-# 三条注入，全部落在标准模块（已实测可定位）：
-#   gate   : has_world_render_hooks 恒真，创建世界几何驱动
-#   blocks : 注册 6 个探针方块（Invisible 外观 + 自带物品）
-#   draw   : 每帧按方块坐标缩放着画真实模型
+# 两条注入（都在标准模块，已实测可定位）：
+#   gate : has_world_render_hooks 恒真，创建世界几何驱动
+#   draw : 每帧按方块坐标缩放着画真实模型
 #
-# 另需源码补丁 kit090/patch_world_geometry.py 去 lib.rs 的 cfg_attr 与
-# native_camera_frame 的 .smod 闸门。
+# 方块注册写进源码补丁（kit090/patch_world_geometry.py）：
+# Answered 是 #[non_exhaustive]，外部 crate 不能构造，只能在同一 crate 内写。
 
 [mod]
 id = "rustall_carve"
-version = "4.0.4"
+version = "4.1.0"
 priority = 200
 
 [[injection]]
@@ -20,15 +19,6 @@ target = "sunrise_client::game::Game<'_>::has_world_render_hooks"
 helper = "gate.rs"
 bindings = [
   { name = "has", ty = "bool", value = "$value" },
-]
-
-[[injection]]
-id = "blocks"
-kind = "HEAD"
-target = "sunrise_client::game::Game<'_>::native_blocks"
-helper = "blocks.rs"
-bindings = [
-  { name = "blocks", ty = "&mut mod_api::__private::DeclarationStage<'_, mod_api::Block>", value = "blocks" },
 ]
 
 [[injection]]
