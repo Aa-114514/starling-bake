@@ -42,8 +42,16 @@ impl Game<'_> {
 # --- 方块注册 ---------------------------------------------------------
 # Answered 是 #[non_exhaustive]，外部 crate 无法构造字面量。
 # 所以把注册代码直接写进 native_blocks 本体（同属 sunrise-client）。
-BLOCKS_OLD = "        Self::fire_blocks(context, blocks);"
-BLOCKS_NEW = """        Self::fire_blocks(context, blocks);
+
+
+# --- 探针方块注册 -----------------------------------------------------
+# Answered 是 #[non_exhaustive]，helper（外部 crate）无法构造。
+# 正解在 game/modding/mods/mod.rs 的 native_declared()：那里已经有
+#   declared.stage(listen, validate, publish)
+# 的范例，listen 会提供包好的 Answered。把我们的方块塞进同一个 stage 即可。
+DECL_OLD = """        declared.refusals = mod_api::__private::take_declaration_refusals(&context);"""
+DECL_NEW = """        // RUSTALL 微雕：6 个探针方块。
+        // 模板给碰撞与状态；render_shape=Invisible 表示外观交给世界几何层缩放着画。
         {
             use mod_api::RenderShape;
             let table: [(&str, &str, Option<RenderShape>); 6] = [
@@ -54,25 +62,21 @@ BLOCKS_NEW = """        Self::fire_blocks(context, blocks);
                 (\"carve_flag_void\",  \"minecraft:structure_void\", None),
                 (\"carve_plank\",      \"minecraft:oak_planks\",     Some(RenderShape::Invisible)),
             ];
-            let decls: Vec<mod_api::Block> = table
-                .iter()
-                .map(|(id, template, shape)| {
-                    let mut decl = mod_api::Block::new(*id, *template);
-                    decl.item = true;
-                    decl.properties.render_shape = shape.clone();
-                    decl
-                })
-                .collect();
-            blocks(&mut |sink| {
-                for d in decls {
-                    let _ = sink(mod_api::Answered {
-                        answer: d,
-                        mod_id: \"rustall_carve\",
-                    });
+            for (id, template, shape) in table {
+                let mut decl = mod_api::Block::new(id, template);
+                decl.item = true;
+                decl.properties.render_shape = shape;
+                if let Ok(engine) = decl.try_into_engine(&()).and_then(|b| b.validate_local()) {
+                    declared
+                        .batches
+                        .entry(\"rustall_carve\")
+                        .or_default()
+                        .blocks
+                        .push(engine);
                 }
-                true
-            });
-        }"""
+            }
+        }
+        declared.refusals = mod_api::__private::take_declaration_refusals(&context);"""
 
 
 def main() -> None:
@@ -99,16 +103,17 @@ def main() -> None:
     game_rs.write_text(text, encoding="utf-8")
     print("game.rs: native_camera_frame 不再要求 .smod")
 
-    # 3) 在 native_blocks 里注册探针方块
-    base_rs = src / "crates/sunrise-client/src/game/native_hooks/base.rs"
-    text = base_rs.read_text(encoding="utf-8")
-    if BLOCKS_OLD not in text:
-        sys.exit("base.rs: native_blocks 调用点未找到")
+    # 3) 在 native_declared() 里注册探针方块
+    decl_rs = src / "crates/sunrise-client/src/game/modding/mods/mod.rs"
+    text = decl_rs.read_text(encoding="utf-8")
+    if DECL_OLD not in text:
+        sys.exit("mods/mod.rs: declared.refusals 锚点未找到")
     if "carve_1_16" not in text:
-        base_rs.write_text(text.replace(BLOCKS_OLD, BLOCKS_NEW, 1), encoding="utf-8")
-        print("base.rs: 注册 6 个探针方块")
+        decl_rs.write_text(text.replace(DECL_OLD, DECL_NEW, 1), encoding="utf-8")
+        print("mods/mod.rs: 注册 6 个探针方块")
     else:
-        print("base.rs: 探针方块已存在")
+        print("mods/mod.rs: 探针方块已存在")
+
 
 
 if __name__ == "__main__":

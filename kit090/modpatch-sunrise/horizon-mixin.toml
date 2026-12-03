@@ -9,7 +9,7 @@
 
 [mod]
 id = "rustall_carve"
-version = "4.1.0"
+version = "4.1.1"
 priority = 200
 
 [[injection]]
