@@ -84,24 +84,42 @@ DECL_NEW = """        // RUSTALL 微雕：6 个探针方块。
 # catalog.rs 的 StateModels::load 从 model-states.json 查 schema，
 # 查不到就直接 Err("missing block model state schema")，整局启动失败。
 # 那张表只有原版方块；我们 rustall_carve:* 的条目要按模板补进去。
-CAT_OLD = """        Self::from_facts(root.source(), registry, blocks, sprites, &facts)"""
-CAT_NEW = """        let mut facts = facts;
-        // RUSTALL 微雕：模组方块不在原版 model-states.json 里，
-        // 按各自的模板抄一份 schema 进去，catalog 才肯为它们建模。
-        for probe in [\"carve_1_16\", \"carve_8_16\", \"carve_flag_solid\", \"carve_flag_model\", \"carve_plank\"] {
-            let key = format!(\"rustall_carve:{probe}\");
-            if !facts.contains_key(&key) {
-                if let Some(template) = facts.get(\"minecraft:stone\").cloned() {
-                    facts.insert(key, template);
+CAT_OLD = """        for block in blocks.iter().copied().collect::<BTreeSet<_>>() {"""
+CAT_NEW = """        // RUSTALL 微雕：模组方块不在原版 model-states.json 里。
+        // 缺 schema 时 catalog 会直接 Err，整局启动失败。
+        // 所以为它们按模板补一份，再进下面的绑定循环。
+        let mut patched_facts;
+        let facts: &BTreeMap<String, Value> = {
+            let mut need = false;
+            for b in blocks.iter().copied() {
+                if b.starts_with(\"rustall_carve:\") && !facts.contains_key(b) {
+                    need = true;
                 }
             }
-        }
-        if !facts.contains_key(\"rustall_carve:carve_flag_void\") {
-            if let Some(template) = facts.get(\"minecraft:structure_void\").cloned() {
-                facts.insert(\"rustall_carve:carve_flag_void\".to_owned(), template);
+            if need {
+                let mut copy = facts.clone();
+                for b in blocks.iter().copied() {
+                    if !b.starts_with(\"rustall_carve:\") || copy.contains_key(b) {
+                        continue;
+                    }
+                    let template = if b.ends_with(\"flag_void\") {
+                        \"minecraft:structure_void\"
+                    } else if b.ends_with(\"plank\") {
+                        \"minecraft:oak_planks\"
+                    } else {
+                        \"minecraft:stone\"
+                    };
+                    if let Some(t) = copy.get(template).cloned() {
+                        copy.insert(b.to_owned(), t);
+                    }
+                }
+                patched_facts = copy;
+                &patched_facts
+            } else {
+                facts
             }
-        }
-        Self::from_facts(root.source(), registry, blocks, sprites, &facts)"""
+        };
+        for block in blocks.iter().copied().collect::<BTreeSet<_>>() {"""
 
 
 def main() -> None:
