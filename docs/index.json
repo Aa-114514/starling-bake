@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-03T05:01:38Z",
+ "generated": "2026-12-04T00:45:24Z",
  "projects": [
   {
    "id": "rustall_tiles_native",
@@ -28,66 +28,6 @@
       "url": "https://github.com/Aa-114514/starling-bake/releases/download/native-1.0.0/RUSTALL-tiles-native-v1.0.0.hnmod",
       "size": 6522,
       "sha256": "1697de14a3f3a60aca3f08f9e51ebb15b0e34593d9844801eb53f3aa77e753b7"
-     }
-    }
-   ]
-  },
-  {
-   "id": "rustall_tall",
-   "kind": "mod",
-   "name": "RUSTALL 超高山",
-   "summary": "远视距 + 2096 格高的超高山维度",
-   "description": "远视距 + 2096 格高的超高山维度",
-   "authors": [
-    "RUSTALL"
-   ],
-   "owners": [
-    "Aa-114514"
-   ],
-   "license": "MIT",
-   "source": "https://github.com/Aa-114514/starling-bake",
-   "versions": [
-    {
-     "version": "mods-1",
-     "published": "2026-11-26",
-     "changelog": "",
-     "api": "0.1",
-     "game": "26.3",
-     "file": {
-      "name": "RUSTALL-tall-0.1.0.hmod",
-      "url": "https://github.com/Aa-114514/starling-bake/releases/download/mods-1/RUSTALL-tall-0.1.0.hmod",
-      "size": 1461,
-      "sha256": "f67e97c58b78fb047bb27f9ec4163584ee04c0702de612909c8ff6b0a2fa304c"
-     }
-    }
-   ]
-  },
-  {
-   "id": "rustall_tiles_content",
-   "kind": "mod",
-   "name": "RUSTALL微雕",
-   "summary": "把方块凿成 1/8 ~ 1/4096 的微雕系统",
-   "description": "把方块凿成 1/8 ~ 1/4096 的微雕系统",
-   "authors": [
-    "RUSTALL"
-   ],
-   "owners": [
-    "Aa-114514"
-   ],
-   "license": "MIT",
-   "source": "https://github.com/Aa-114514/starling-bake",
-   "versions": [
-    {
-     "version": "content-1.2.0",
-     "published": "2026-11-26",
-     "changelog": "",
-     "api": "0.1",
-     "game": "26.3",
-     "file": {
-      "name": "RUSTALL-tiles-content-v1.2.0.hmod",
-      "url": "https://github.com/Aa-114514/starling-bake/releases/download/content-1.2.0/RUSTALL-tiles-content-v1.2.0.hmod",
-      "size": 1662698,
-      "sha256": "00b974a198f5a32407a67d124d11d960497f03ac6473a26a8099b47af3576126"
      }
     }
    ]
