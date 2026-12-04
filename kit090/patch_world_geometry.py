@@ -79,6 +79,31 @@ DECL_NEW = """        // RUSTALL 微雕：6 个探针方块。
         declared.refusals = mod_api::__private::take_declaration_refusals(&context);"""
 
 
+
+# --- 模组方块的 model-state schema -------------------------------------
+# catalog.rs 的 StateModels::load 从 model-states.json 查 schema，
+# 查不到就直接 Err("missing block model state schema")，整局启动失败。
+# 那张表只有原版方块；我们 rustall_carve:* 的条目要按模板补进去。
+CAT_OLD = """        Self::from_facts(root.source(), registry, blocks, sprites, &facts)"""
+CAT_NEW = """        let mut facts = facts;
+        // RUSTALL 微雕：模组方块不在原版 model-states.json 里，
+        // 按各自的模板抄一份 schema 进去，catalog 才肯为它们建模。
+        for probe in [\"carve_1_16\", \"carve_8_16\", \"carve_flag_solid\", \"carve_flag_model\", \"carve_plank\"] {
+            let key = format!(\"rustall_carve:{probe}\");
+            if !facts.contains_key(&key) {
+                if let Some(template) = facts.get(\"minecraft:stone\").cloned() {
+                    facts.insert(key, template);
+                }
+            }
+        }
+        if !facts.contains_key(\"rustall_carve:carve_flag_void\") {
+            if let Some(template) = facts.get(\"minecraft:structure_void\").cloned() {
+                facts.insert(\"rustall_carve:carve_flag_void\".to_owned(), template);
+            }
+        }
+        Self::from_facts(root.source(), registry, blocks, sprites, &facts)"""
+
+
 def main() -> None:
     src = pathlib.Path(sys.argv[1]).resolve()
     lib = src / "crates/sunrise-client/src/lib.rs"
@@ -113,6 +138,17 @@ def main() -> None:
         print("mods/mod.rs: 注册 6 个探针方块")
     else:
         print("mods/mod.rs: 探针方块已存在")
+
+    # 4) 给模组方块补 model-state schema，否则 catalog 启动即报错
+    cat = src / "crates/sunrise-client-render/src/models/catalog.rs"
+    text = cat.read_text(encoding="utf-8")
+    if CAT_OLD not in text:
+        sys.exit("catalog.rs: from_facts 调用点未找到")
+    if "rustall_carve:" not in text:
+        cat.write_text(text.replace(CAT_OLD, CAT_NEW, 1), encoding="utf-8")
+        print("catalog.rs: 模组方块 schema 已补")
+    else:
+        print("catalog.rs: schema 补丁已存在")
 
 
 
