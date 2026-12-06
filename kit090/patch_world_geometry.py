@@ -84,32 +84,29 @@ DECL_NEW = """        // RUSTALL 微雕：6 个探针方块。
 # catalog.rs 的 StateModels::load 从 model-states.json 查 schema，
 # 查不到就直接 Err("missing block model state schema")，整局启动失败。
 # 那张表只有原版方块；我们 rustall_carve:* 的条目要按模板补进去。
-CAT_OLD = """            let facts = facts.get(&name).ok_or(\"missing block model state schema\")?;"""
-CAT_NEW = """            // RUSTALL 微雕：模组方块不在原版 model-states.json 里。
-            // 缺 schema 时借用模板的；连模板都没有就跳过这个方块，绝不让整局启动失败。
-            let owned;
-            let facts = match facts.get(&name) {
-                Some(f) => f,
-                None => {
-                    let template = if name.ends_with(\"flag_void\") {
-                        \"minecraft:structure_void\"
-                    } else if name.ends_with(\"plank\") {
-                        \"minecraft:oak_planks\"
-                    } else {
-                        \"minecraft:stone\"
-                    };
-                    match facts.get(template).or_else(|| facts.get(\"minecraft:stone\")) {
-                        Some(f) => {
-                            owned = f.clone();
-                            &owned
-                        }
-                        None => {
-                            log::error!("[RUSTALL] NO TEMPLATE for {:?}, skipping", name);
-                            continue;
-                        }
-                    }
-                }
-            };"""
+CAT_OLD = """    let blocks: Vec<&str> = facts\n        .keys()"""
+CAT_NEW = """        // RUSTALL 微雕：模组方块已在 registry 里（default_state 命中），
+        // 但 model-states.json 只有原版名字，查不到就整局启动失败。
+        // 这里按模板给模组方块抄一份 schema 塞进 facts。
+        let mut facts = facts;
+        for (probe, template) in [
+            (\"carve_1_16\", \"minecraft:stone\"),
+            (\"carve_8_16\", \"minecraft:stone\"),
+            (\"carve_flag_solid\", \"minecraft:stone\"),
+            (\"carve_flag_model\", \"minecraft:stone\"),
+            (\"carve_plank\", \"minecraft:oak_planks\"),
+            (\"carve_flag_void\", \"minecraft:structure_void\"),
+        ] {
+            let key = format!(\"rustall_carve:{probe}\");
+            if facts.contains_key(&key) { continue; }
+            if let Some(base) = facts.get(template).cloned() {
+                log::error!(\"[RUSTALL] injecting schema for {key} from {template}\");
+                facts.insert(key, base);
+            } else {
+                log::error!(\"[RUSTALL] template {template} missing for {key}\");
+            }
+        }
+    let blocks: Vec<&str> = facts\n        .keys()"""
 
 
 # --- 诊断日志：让游戏自己说出 blocks 与缺失的 schema ---------------------
@@ -160,28 +157,16 @@ def main() -> None:
     else:
         print("mods/mod.rs: 探针方块已存在")
 
-    # 4) 给模组方块补 model-state schema，否则 catalog 启动即报错
-    cat = src / "crates/sunrise-client-render/src/models/catalog.rs"
-    text = cat.read_text(encoding="utf-8")
+    # 4) 给模组方块补 model-state schema（在 models.rs 入口，blocks 生成之前）
+    md = src / "crates/sunrise-client-render/src/models.rs"
+    text = md.read_text(encoding="utf-8")
     if CAT_OLD not in text:
-        sys.exit("catalog.rs: from_facts 调用点未找到")
+        sys.exit("models.rs: blocks 生成点未找到")
     if "rustall_carve:" not in text:
-        cat.write_text(text.replace(CAT_OLD, CAT_NEW, 1), encoding="utf-8")
-        print("catalog.rs: 模组方块 schema 已补")
+        md.write_text(text.replace(CAT_OLD, CAT_NEW, 1), encoding="utf-8")
+        print("models.rs: 模组方块 schema 已补")
     else:
-        print("catalog.rs: schema 补丁已存在")
-
-    # 5) 诊断日志
-    text = cat.read_text(encoding="utf-8")
-    if DIAG_OLD not in text:
-        sys.exit("catalog.rs: 诊断锚点未找到")
-    if "[RUSTALL] blocks=" not in text:
-        cat.write_text(text.replace(DIAG_OLD, DIAG_NEW, 1), encoding="utf-8")
-        print("catalog.rs: 诊断日志已插入")
-    else:
-        print("catalog.rs: 诊断日志已存在")
-
-
+        print("models.rs: schema 补丁已存在")
 
 if __name__ == "__main__":
     main()
