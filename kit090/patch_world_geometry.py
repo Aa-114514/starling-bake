@@ -84,42 +84,45 @@ DECL_NEW = """        // RUSTALL 微雕：6 个探针方块。
 # catalog.rs 的 StateModels::load 从 model-states.json 查 schema，
 # 查不到就直接 Err("missing block model state schema")，整局启动失败。
 # 那张表只有原版方块；我们 rustall_carve:* 的条目要按模板补进去。
-CAT_OLD = """        for block in blocks.iter().copied().collect::<BTreeSet<_>>() {"""
-CAT_NEW = """        // RUSTALL 微雕：模组方块不在原版 model-states.json 里。
-        // 缺 schema 时 catalog 会直接 Err，整局启动失败。
-        // 所以为它们按模板补一份，再进下面的绑定循环。
-        let mut patched_facts;
-        let facts: &BTreeMap<String, Value> = {
-            let mut need = false;
-            for b in blocks.iter().copied() {
-                if b.starts_with(\"rustall_carve:\") && !facts.contains_key(b) {
-                    need = true;
-                }
-            }
-            if need {
-                let mut copy = facts.clone();
-                for b in blocks.iter().copied() {
-                    if !b.starts_with(\"rustall_carve:\") || copy.contains_key(b) {
-                        continue;
-                    }
-                    let template = if b.ends_with(\"flag_void\") {
+CAT_OLD = """            let facts = facts.get(&name).ok_or(\"missing block model state schema\")?;"""
+CAT_NEW = """            // RUSTALL 微雕：模组方块不在原版 model-states.json 里。
+            // 缺 schema 时借用模板的；连模板都没有就跳过这个方块，绝不让整局启动失败。
+            let owned;
+            let facts = match facts.get(&name) {
+                Some(f) => f,
+                None => {
+                    let template = if name.ends_with(\"flag_void\") {
                         \"minecraft:structure_void\"
-                    } else if b.ends_with(\"plank\") {
+                    } else if name.ends_with(\"plank\") {
                         \"minecraft:oak_planks\"
                     } else {
                         \"minecraft:stone\"
                     };
-                    if let Some(t) = copy.get(template).cloned() {
-                        copy.insert(b.to_owned(), t);
+                    match facts.get(template).or_else(|| facts.get(\"minecraft:stone\")) {
+                        Some(f) => {
+                            owned = f.clone();
+                            &owned
+                        }
+                        None => {
+                            log::error!("[RUSTALL] NO TEMPLATE for {:?}, skipping", name);
+                            continue;
+                        }
                     }
                 }
-                patched_facts = copy;
-                &patched_facts
-            } else {
-                facts
-            }
-        };
-        for block in blocks.iter().copied().collect::<BTreeSet<_>>() {"""
+            };"""
+
+
+# --- 诊断日志：让游戏自己说出 blocks 与缺失的 schema ---------------------
+# 手机上没有 root 拿不到日志文件时，靠这些 [RUSTALL] 行定位问题。
+DIAG_OLD = """        definitions: Option<&BlockStateModelTable>,
+    ) -> Result<Self> {
+        let mut choices = Vec::new();"""
+DIAG_NEW = """        definitions: Option<&BlockStateModelTable>,
+    ) -> Result<Self> {
+        log::error!(\"[RUSTALL] blocks={:?}\", blocks);
+        log::error!(\"[RUSTALL] facts={} registry={} names={:?}\", facts.len(), registry.len(),
+            blocks.iter().copied().filter(|b| !facts.contains_key(*b)).collect::<Vec<_>>());
+        let mut choices = Vec::new();"""
 
 
 def main() -> None:
@@ -167,6 +170,16 @@ def main() -> None:
         print("catalog.rs: 模组方块 schema 已补")
     else:
         print("catalog.rs: schema 补丁已存在")
+
+    # 5) 诊断日志
+    text = cat.read_text(encoding="utf-8")
+    if DIAG_OLD not in text:
+        sys.exit("catalog.rs: 诊断锚点未找到")
+    if "[RUSTALL] blocks=" not in text:
+        cat.write_text(text.replace(DIAG_OLD, DIAG_NEW, 1), encoding="utf-8")
+        print("catalog.rs: 诊断日志已插入")
+    else:
+        print("catalog.rs: 诊断日志已存在")
 
 
 
