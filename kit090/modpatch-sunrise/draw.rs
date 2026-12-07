@@ -14,7 +14,8 @@ fn rustall_carve_draw(
     view: &mod_api::WorldRenderView<'_>,
     draw: &mut crate::world_geometry::WorldGeometry,
 ) {
-    use mod_api::{LightCoords, ModelInstance, Overlay, WorldDrawContext};
+    // RenderAssets 提供 block_state_model；少了它 game.block_state_model 会报 E0599。
+    use mod_api::{LightCoords, ModelInstance, Overlay, RenderAssets, WorldDrawContext};
     let _ = view;
 
     // 每个探针的缩放与兜底色，下标与 game.rustall_probe_ids() 逐位对应。
