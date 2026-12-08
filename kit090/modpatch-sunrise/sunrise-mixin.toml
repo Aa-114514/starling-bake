@@ -1,4 +1,4 @@
-# RUSTALL微雕 —— Sunrise 内核版 4.6.0
+# RUSTALL微雕 —— Sunrise 内核版 4.6.1
 #
 # 两条注入（都在标准模块，已实测可定位）：
 #   gate : has_world_render_hooks 恒真，创建世界几何驱动
@@ -9,7 +9,7 @@
 
 [mod]
 id = "rustall_carve"
-version = "4.6.0"
+version = "4.6.1"
 priority = 200
 
 [[injection]]
