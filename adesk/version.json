@@ -1,10 +1,10 @@
 {
-  "code": 234,
-  "name": "v11.34",
-  "size": 291749,
-  "sha256": "747b47348c44297c6be66be998c744adf0c9828324932559ca73e9b570d20faa",
+  "code": 235,
+  "name": "v11.35",
+  "size": 291930,
+  "sha256": "849452582e1ec11bf2f5cfd1fe06aa50bc445af479fe4ca839fb288dfc01ec32",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修复 HTTP 请求头结束判定（原先只等 \\n\\n，标准请求是 \\r\\n\\r\\n，导致连接永不响应、页面卡在正在加载）",
-  "at": "2026-12-09T23:04:59.001Z"
+  "notes": "网页端 world 快照补 sessions/sessionIds，侧栏可显示会话",
+  "at": "2026-12-09T23:14:41.635Z"
 }
