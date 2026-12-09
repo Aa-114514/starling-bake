@@ -1,0 +1,10 @@
+{
+  "code": 219,
+  "name": "v11.19",
+  "size": 284669,
+  "sha256": "0e6ea4f59be32e177a9058d05d0606d9d1721d60dd06907b1dc45d7599aac1ab",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
+  "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
+  "notes": "webapp bridge; js dex download; check-for-update",
+  "at": "2026-12-09T13:29:52.731Z"
+}
