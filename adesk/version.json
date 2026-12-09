@@ -1,10 +1,10 @@
 {
-  "code": 226,
-  "name": "v11.26",
-  "size": 286562,
-  "sha256": "5b41a0997aa4d85a91d062bdf6a72fcfbc3e3986e37fd0e4f871e720111989bd",
+  "code": 227,
+  "name": "v11.27",
+  "size": 288355,
+  "sha256": "bee9831e1fbbcc88324bb442e481ed036eef4b039b959e861f1beeb6bbb1dc48",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "工具目录扩到 5 个（+二维码/文本工具箱/滤镜实验室）；服务端内联 CSS/JS",
-  "at": "2026-12-09T16:19:00.227Z"
+  "notes": "工具页悬浮球 + AI 面板 + 产物导出到 /sdcard/MT2/CodexExport/",
+  "at": "2026-12-09T17:02:27.386Z"
 }
