@@ -1,15 +1,23 @@
-# RUSTALL微雕 —— Sunrise 内核版 4.6.1
+# RUSTALL微雕 —— Sunrise 内核版 4.6.2
 #
 # 两条注入（都在标准模块，已实测可定位）：
 #   gate : has_world_render_hooks 恒真，创建世界几何驱动
 #   draw : 每帧按方块坐标缩放着画真实模型
 #
-# 方块注册写进源码补丁（kit090/patch_world_geometry.py）：
-# Answered 是 #[non_exhaustive]，外部 crate 不能构造，只能在同一 crate 内写。
+# 4.6.2 的主修复不在这个 bundle 里，而在源码补丁
+# （kit090/patch_world_geometry.py）：
+#   4.6.1 的日志证明崩溃发生在加载界面、draw 钩子根本没跑过。真正的原因是
+#   6 个方块全部报
+#     blockstate definition assets/minecraft/blockstates/carve_1_16.json not loaded
+#   声明用的是裸名，catalog 按 minecraft: 命名空间取模型，而 load_conditions
+#   把 blockstate 复制到了 assets/rustall_carve/，两边对不上，方块全部没有
+#   模型，随后在物品渲染阶段崩掉。4.6.2 让裸名方块额外写一份到 minecraft
+#   命名空间，并给 catalog 的 by_name 查表加裸名回退；另外装了 panic 钩子，
+#   任何 panic 都会把文件和行号写进屏幕日志。
 
 [mod]
 id = "rustall_carve"
-version = "4.6.1"
+version = "4.6.2"
 priority = 200
 
 [[injection]]
