@@ -183,6 +183,93 @@ FACT_NEW = r'''            let synthesized: Value;
                 }
             };'''
 
+PANIC_HOOK = r'''        // RUSTALL 微雕：把 panic 原文和文件行号写进日志。
+        // 4.6.1 只挂了 catch_unwind，但崩溃发生在加载界面，钩子根本没跑；
+        // 没有这条，屏幕上只会看到一个没有原因的闪退。
+        {
+            use std::sync::Once;
+            static RUSTALL_HOOK: Once = Once::new();
+            RUSTALL_HOOK.call_once(|| {
+                let previous = std::panic::take_hook();
+                std::panic::set_hook(Box::new(move |info| {
+                    let location = info
+                        .location()
+                        .map(|l| format!("{}:{}", l.file(), l.line()))
+                        .unwrap_or_default();
+                    let message = info
+                        .payload()
+                        .downcast_ref::<&str>()
+                        .map(|s| (*s).to_string())
+                        .or_else(|| info.payload().downcast_ref::<String>().cloned())
+                        .unwrap_or_default();
+                    log::error!("[RUSTALL] panicked at {location}: {message}");
+                    previous(info);
+                }));
+            });
+        }
+        declared.refusals = mod_api::__private::take_declaration_refusals(&context);'''
+
+# --- 4.6.2 命名空间对齐 -------------------------------------------------
+# 日志证据：6 个方块全部报
+#   Sunrise: blockstate definition assets/minecraft/blockstates/carve_1_16.json not loaded
+# 说明 catalog 把裸名当 minecraft: 命名空间去取文件；而 load_conditions 按
+# mod id 写到了 assets/rustall_carve/blockstates/。两边对不上 -> 方块全没模型。
+LC_OLD = '''            let own = format!("assets/{ns}/blockstates/{path}.json");
+            if m.content.files.contains(&own) {
+                continue;
+            }
+            let template = block.template.trim_start_matches("minecraft:");
+            let vanilla = base.join(format!("assets/minecraft/blockstates/{template}.json"));
+            overlay.write(&own, &fs::read(&vanilla)?)?;'''
+
+LC_NEW = '''            let own = format!("assets/{ns}/blockstates/{path}.json");
+            if m.content.files.contains(&own) {
+                continue;
+            }
+            let template = block.template.trim_start_matches("minecraft:");
+            let vanilla = base.join(format!("assets/minecraft/blockstates/{template}.json"));
+            let bytes = fs::read(&vanilla)?;
+            overlay.write(&own, &bytes)?;
+            // RUSTALL 微雕：模型是按 registry 名去 assets/<ns>/blockstates/<名字>.json
+            // 取的。声明用裸名时 ns 落成 minecraft（日志里就是
+            // assets/minecraft/blockstates/carve_1_16.json not loaded），而这里
+            // 默认按 mod id 写进了 assets/rustall_carve/ —— 对不上，方块就没有
+            // 模型。裸名方块额外补一份到 minecraft 命名空间。
+            if !block.id.contains(':') && ns != "minecraft" {
+                overlay.write(&format!("assets/minecraft/blockstates/{path}.json"), &bytes)?;
+            }'''
+
+BYNAME_OLD = '''            let native_order: Vec<_> = by_name
+                .get(name.as_str())'''
+
+BYNAME_NEW = '''            let native_order: Vec<_> = by_name
+                .get(name.as_str())
+                .or_else(|| by_name.get(path))'''
+
+DECL_OLD2 = "        declared.refusals = mod_api::__private::take_declaration_refusals(&context);"
+
+
+def patch_log(path, anchor, lines, before=False):
+    """Insert Rust lines next to an anchor unique in the file.
+
+    before=True 插到锚点之前。锚点是闭包或函数的尾表达式时（例如
+    Ok((render, item_renderer, item_defaults))），插到它后面会把返回值
+    变成 ()，编译不过 —— 这个坑是本地 cargo check 抓出来的。
+    """
+    if not path.is_file():
+        sys.exit("log patch: 文件不存在 (%s)" % path)
+    text = path.read_text(encoding="utf-8")
+    marker = lines[0].strip()
+    if marker in text:
+        print("%s: 日志已打过（跳过）" % path.name)
+        return
+    if text.count(anchor) != 1:
+        sys.exit("%s: 日志锚点出现 %d 次，必须唯一" % (path.name, text.count(anchor)))
+    joined = "\n".join(lines)
+    block = (joined + "\n" + anchor) if before else (anchor + "\n" + joined)
+    path.write_text(text.replace(anchor, block, 1), encoding="utf-8")
+    print("%s: 日志已插入" % path.name)
+
 
 def patch_file(path, old, new, label, marker):
     if not path.is_file():
@@ -234,7 +321,37 @@ def main() -> None:
         src / "crates/sunrise-client-render/src/models.rs",
         CAT_OLD, CAT_NEW, "models.rs", "[RUSTALL] injecting schema",
     )
+    patch_file(
+        src / "crates/sunrise-client/src/mod_content/load_conditions.rs",
+        LC_OLD, LC_NEW, "load_conditions.rs 命名空间对齐", "RUSTALL 微雕：模型是按 registry 名",
+    )
     catalog = src / "crates/sunrise-client-render/src/models/catalog.rs"
+    patch_file(catalog, BYNAME_OLD, BYNAME_NEW, "catalog.rs 裸名回退", "by_name.get(path)")
+    patch_file(
+        src / "crates/sunrise-client/src/game/modding/mods/mod.rs",
+        DECL_OLD2, PANIC_HOOK, "mods/mod.rs panic hook", "static RUSTALL_HOOK",
+    )
+    patch_log(
+        src / "crates/sunrise-client/src/game/runtime/resource_load.rs",
+        "    let library = render.model_library.clone();",
+        ['    log::error!("[RUSTALL] stage: item renderer starting");'],
+    )
+    patch_log(
+        src / "crates/sunrise-client/src/game/runtime/resource_load.rs",
+        "                Ok((render, item_renderer, item_defaults))",
+        ['                log::error!("[RUSTALL] stage: item renderer ready");'],
+        before=True,
+    )
+    patch_log(
+        src / "crates/sunrise-client-render/src/assets.rs",
+        "        let generation = GENERATION.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;",
+        ['        log::error!("[RUSTALL] stage: sprites finished");'],
+    )
+    patch_log(
+        src / "crates/sunrise-client/src/item_render.rs",
+        "        let prototypes = Arc::clone(item_data.prototypes()?);",
+        ['        log::error!("[RUSTALL] stage: item prototypes");'],
+    )
     patch_file(catalog, DIAG_OLD, DIAG_NEW, "catalog.rs diag", "[RUSTALL] blocks=")
     patch_file(catalog, FACT_OLD, FACT_NEW, "catalog.rs fallback", "[RUSTALL] synthesized schema")
 
@@ -244,11 +361,17 @@ def main() -> None:
         (catalog, "[RUSTALL] blocks="),
         (catalog, "[RUSTALL] synthesized schema"),
         (src / "crates/sunrise-client/src/game.rs", "rustall_state_at"),
+        (src / "crates/sunrise-client/src/mod_content/load_conditions.rs", "assets/minecraft/blockstates/{path}.json"),
+        (src / "crates/sunrise-client-render/src/models/catalog.rs", "by_name.get(path)"),
+        (src / "crates/sunrise-client/src/game/modding/mods/mod.rs", "static RUSTALL_HOOK"),
+        (src / "crates/sunrise-client/src/game/runtime/resource_load.rs", "[RUSTALL] stage: item renderer ready"),
+        (src / "crates/sunrise-client-render/src/assets.rs", "[RUSTALL] stage: sprites finished"),
+        (src / "crates/sunrise-client/src/item_render.rs", "[RUSTALL] stage: item prototypes"),
     ]
     for path, marker in checks:
         if marker not in path.read_text(encoding="utf-8"):
             sys.exit("selfcheck failed: %s lacks %r" % (path.name, marker))
-    print("selfcheck: 5/5 OK")
+    print("selfcheck: 11/11 OK")
 
 
 if __name__ == "__main__":
