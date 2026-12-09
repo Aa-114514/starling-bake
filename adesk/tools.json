@@ -1,0 +1,22 @@
+[
+  {
+    "id": "imgtool",
+    "name": "图片缩放",
+    "desc": "本地缩放/压缩图片，不上传。输入框 #w #q，按钮 #go，画布 #cv",
+    "size": "2KB",
+    "ram": "极低",
+    "aiHint": "填 #w 目标宽度、#q 质量，点 #go，读 window.imgtool.info() 拿输出尺寸",
+    "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/imgtool.zip",
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/imgtool.zip"
+  },
+  {
+    "id": "jspaint",
+    "name": "JS Paint（网页版画图）",
+    "desc": "Windows 画图的网页复刻：画笔/填充/选区/文字/图层调色板，纯前端离线可用",
+    "size": "22MB",
+    "ram": "≥512MB",
+    "aiHint": "画布是 canvas.main-canvas；左侧工具栏按钮在 .tool-window；操作前先用 webapp_wait 等 .main-canvas 出现",
+    "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/jspaint.zip",
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/jspaint.zip"
+  }
+]
