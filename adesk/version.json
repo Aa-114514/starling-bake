@@ -1,10 +1,10 @@
 {
-  "code": 225,
-  "name": "v11.25",
-  "size": 286559,
-  "sha256": "3932d0a4f3d761b00a2b8de6d47c63d0f55977d39432d79ae6fc033ce8eec590",
+  "code": 226,
+  "name": "v11.26",
+  "size": 286562,
+  "sha256": "5b41a0997aa4d85a91d062bdf6a72fcfbc3e3986e37fd0e4f871e720111989bd",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "服务端内联 CSS/JS，整页单请求（浏览器不再发子资源时的兜底）",
-  "at": "2026-12-09T16:08:47.179Z"
+  "notes": "工具目录扩到 5 个（+二维码/文本工具箱/滤镜实验室）；服务端内联 CSS/JS",
+  "at": "2026-12-09T16:19:00.227Z"
 }
