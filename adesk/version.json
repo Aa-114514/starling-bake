@@ -1,10 +1,10 @@
 {
-  "code": 228,
-  "name": "v11.28",
-  "size": 288756,
-  "sha256": "9c11c88678fb146b44d4620687b47a97fceb7d6ab907d6218624c4167923cdcd",
+  "code": 229,
+  "name": "v11.29",
+  "size": 288758,
+  "sha256": "44f1a134556c25e8131d74b8299db3dea7413f0ae3dd8c0ef75371a11114188a",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "webapp_export 工具（AI 可直接导出页面产物到 /sdcard/MT2/CodexExport/）",
-  "at": "2026-12-09T17:44:02.024Z"
+  "notes": "工具目录 6 个（+手写板 notasvg）",
+  "at": "2026-12-09T18:28:27.226Z"
 }
