@@ -1,10 +1,10 @@
 {
-  "code": 236,
-  "name": "v11.36",
-  "size": 291984,
-  "sha256": "a2dc66b9699d101b7f04c1f7870e68e20bdcdec89ab2f2fbfcf1c02b474975df",
+  "code": 237,
+  "name": "v11.37",
+  "size": 292331,
+  "sha256": "a7615f6295243aef973953a09d527e293034cfc22cd29f19fde3c1fff9b07a05",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "会话行字段改为 sessionId（前端按此过滤，之前用 id 会被丢弃）",
-  "at": "2026-12-09T23:27:23.452Z"
+  "notes": "网页端会话列表改读 SessionStore（与原生同一份 index.json+txt）；去掉图片/附件/深度/生图入口；设置页精简",
+  "at": "2026-12-09T23:41:56.791Z"
 }
