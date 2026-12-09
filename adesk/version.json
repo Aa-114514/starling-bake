@@ -1,10 +1,10 @@
 {
-  "code": 224,
-  "name": "v11.24",
-  "size": 286184,
-  "sha256": "957961ed45a8528ff421a1a2e499965dd853315ab2aed79a6242dae6f0fbdc8d",
+  "code": 225,
+  "name": "v11.25",
+  "size": 286559,
+  "sha256": "3932d0a4f3d761b00a2b8de6d47c63d0f55977d39432d79ae6fc033ce8eec590",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修复关键问题：所有 HTTP 响应补 Content-Length（此前无长度导致浏览器永远等数据）；新增 /__adesk/selftest 自检页",
-  "at": "2026-12-09T16:02:06.276Z"
+  "notes": "服务端内联 CSS/JS，整页单请求（浏览器不再发子资源时的兜底）",
+  "at": "2026-12-09T16:08:47.179Z"
 }
