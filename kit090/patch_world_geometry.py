@@ -98,6 +98,8 @@ DECL_NEW = r'''        // RUSTALL 微雕：6 个探针方块。
 
 CAT_OLD = """    let blocks: Vec<&str> = facts\n        .keys()"""
 CAT_NEW = r'''        let mut facts = facts;
+        // 方块的 registry 名是裸名（日志 blocks_sample 里就是 carve_1_16），
+        // catalog 会拼成 minecraft:carve_1_16 去查，所以两种写法都灌一份。
         for (probe, template) in [
             ("carve_1_16", "minecraft:stone"),
             ("carve_8_16", "minecraft:stone"),
@@ -106,13 +108,14 @@ CAT_NEW = r'''        let mut facts = facts;
             ("carve_plank", "minecraft:oak_planks"),
             ("carve_flag_void", "minecraft:structure_void"),
         ] {
-            let key = format!("rustall_carve:{probe}");
-            if facts.contains_key(&key) { continue; }
-            if let Some(base) = facts.get(template).cloned() {
+            let Some(base) = facts.get(template).cloned() else {
+                log::error!("[RUSTALL] template {template} missing for {probe}");
+                continue;
+            };
+            for key in [probe.to_string(), format!("rustall_carve:{probe}")] {
+                if facts.contains_key(&key) { continue; }
                 log::error!("[RUSTALL] injecting schema for {key} from {template}");
-                facts.insert(key, base);
-            } else {
-                log::error!("[RUSTALL] template {template} missing for {key}");
+                facts.insert(key, base.clone());
             }
         }
     let blocks: Vec<&str> = facts
