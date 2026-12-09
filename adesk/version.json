@@ -1,10 +1,10 @@
 {
-  "code": 222,
-  "name": "v11.22",
-  "size": 285484,
-  "sha256": "3d09b995b92c7baa73e80a213d43b22bba6313a427e38c3cfbe0d6b812396f0c",
+  "code": 223,
+  "name": "v11.23",
+  "size": 285743,
+  "sha256": "9b7ce734e32ed7e35d3c494fa7650f7fc3c6a546b9da6b705b6c66e0aa186446",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "补齐 90 个字符串 key（设置页不再显示占位符）；网页端 8 秒兜底 + /__adesk/log 诊断",
-  "at": "2026-12-09T15:17:34.432Z"
+  "notes": "诊断增强：全部请求与 WS 生命周期、JS 错误、5 秒卡住探针",
+  "at": "2026-12-09T15:50:47.201Z"
 }
