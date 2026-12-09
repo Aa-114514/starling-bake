@@ -2,20 +2,50 @@
   {
     "id": "imgtool",
     "name": "图片缩放",
-    "desc": "本地缩放/压缩图片，不上传。输入框 #w #q，按钮 #go，画布 #cv",
+    "desc": "本地缩放/压缩图片，不上传",
     "size": "2KB",
     "ram": "极低",
-    "aiHint": "填 #w 目标宽度、#q 质量，点 #go，读 window.imgtool.info() 拿输出尺寸",
+    "aiHint": "填 #w 目标宽度、#q 质量，点 #go，读 window.imgtool.info() 拿尺寸",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/imgtool.zip",
     "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/imgtool.zip"
   },
   {
+    "id": "qrcode",
+    "name": "二维码",
+    "desc": "文本/网址转二维码，可导出 PNG",
+    "size": "13KB",
+    "ram": "极低",
+    "aiHint": "在 textarea#txt 写内容，点 #mk 生成，window.__adeskExport() 拿 PNG dataUrl",
+    "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/qrcode.zip",
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/qrcode.zip"
+  },
+  {
+    "id": "txttools",
+    "name": "文本工具箱",
+    "desc": "JSON 美化/Base64/URL/去重/排序/字数",
+    "size": "2KB",
+    "ram": "极低",
+    "aiHint": "在 textarea#in 输入，点带 data-ai 的按钮（jsonfmt/b64e/urle…），读 textarea#out",
+    "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/txttools.zip",
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/txttools.zip"
+  },
+  {
+    "id": "filterlab",
+    "name": "滤镜实验室",
+    "desc": "亮度/对比度/饱和度/模糊/复古，导出 PNG",
+    "size": "2KB",
+    "ram": "低",
+    "aiHint": "先点 #f 选图（需用户操作），再拖 #br #ct #sa，window.__adeskExport() 拿 PNG",
+    "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/filterlab.zip",
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/filterlab.zip"
+  },
+  {
     "id": "jspaint",
-    "name": "JS Paint（网页版画图）",
-    "desc": "Windows 画图的网页复刻：画笔/填充/选区/文字/图层调色板，纯前端离线可用",
-    "size": "22MB",
+    "name": "JS Paint",
+    "desc": "Windows 画图网页复刻，画笔/填充/文字，需 ≥512MB",
+    "size": "23MB",
     "ram": "≥512MB",
-    "aiHint": "画布是 canvas.main-canvas；左侧工具栏按钮在 .tool-window；操作前先用 webapp_wait 等 .main-canvas 出现",
+    "aiHint": "画布 .main-canvas；左侧工具栏 .tool-window；先 webapp_wait 等 .main-canvas",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/jspaint.zip",
     "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/jspaint.zip"
   }
