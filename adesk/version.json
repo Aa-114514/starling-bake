@@ -1,10 +1,10 @@
 {
-  "code": 232,
-  "name": "v11.32",
-  "size": 290565,
-  "sha256": "b9067f1b74c84f722c4b228f9923504cfacfaa5770681dd196ba8e8e00872f68",
+  "code": 233,
+  "name": "v11.33",
+  "size": 291631,
+  "sha256": "95c8bb26e9a26827ad7bb28af0c9b2644a3d83b12dfce9e24447f9d6d4085773",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "网页版聊天也可交给系统浏览器（内置浏览器打不开时的兜底）",
-  "at": "2026-12-09T20:43:19.816Z"
+  "notes": "设置页新增「本地服务自检」：Java 侧直连端口取 /__adesk/ping 与首页字节数",
+  "at": "2026-12-09T21:27:44.459Z"
 }
