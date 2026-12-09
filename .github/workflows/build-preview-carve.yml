@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'kit090/modpatch-sunrise/**'
+      - 'kit090/patch_world_geometry.py'
       - '.github/workflows/build-preview-carve.yml'
 
 permissions:
