@@ -1,10 +1,10 @@
 {
-  "code": 221,
-  "name": "v11.21",
-  "size": 282567,
-  "sha256": "121def4183c73c4b3a15bcd072d061f86b5912346ba03f2c9e4770ba4ae2869c",
+  "code": 222,
+  "name": "v11.22",
+  "size": 285484,
+  "sha256": "3d09b995b92c7baa73e80a213d43b22bba6313a427e38c3cfbe0d6b812396f0c",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "选择卡 / 网页工具动态目录 + AI 桥 / 工具包走 Release / unzip 修嵌套目录",
-  "at": "2026-12-09T14:28:23.212Z"
+  "notes": "补齐 90 个字符串 key（设置页不再显示占位符）；网页端 8 秒兜底 + /__adesk/log 诊断",
+  "at": "2026-12-09T15:17:34.432Z"
 }
