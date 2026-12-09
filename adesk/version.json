@@ -1,10 +1,10 @@
 {
-  "code": 231,
-  "name": "v11.31",
-  "size": 289940,
-  "sha256": "ca0499ec5d31756738b07535c11857018de9064d9a9b58cf8d17636fb0d0d2dd",
+  "code": 232,
+  "name": "v11.32",
+  "size": 290565,
+  "sha256": "b9067f1b74c84f722c4b228f9923504cfacfaa5770681dd196ba8e8e00872f68",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "每个工具新增「用系统浏览器打开」兜底",
-  "at": "2026-12-09T19:59:44.808Z"
+  "notes": "网页版聊天也可交给系统浏览器（内置浏览器打不开时的兜底）",
+  "at": "2026-12-09T20:43:19.816Z"
 }
