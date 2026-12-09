@@ -1,10 +1,10 @@
 {
-  "code": 237,
-  "name": "v11.37",
-  "size": 292331,
-  "sha256": "a7615f6295243aef973953a09d527e293034cfc22cd29f19fde3c1fff9b07a05",
+  "code": 238,
+  "name": "v11.38",
+  "size": 292519,
+  "sha256": "0c8f891a3f72fb3de5a6bbf01830d0f53c579977b2051170f1c41c0342b0cd6b",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "网页端会话列表改读 SessionStore（与原生同一份 index.json+txt）；去掉图片/附件/深度/生图入口；设置页精简",
-  "at": "2026-12-09T23:41:56.791Z"
+  "notes": "WS 首帧改为 hello（前端只认它，否则 8 秒看门狗断线重连）",
+  "at": "2026-12-09T23:58:28.598Z"
 }
