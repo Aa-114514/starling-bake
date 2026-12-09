@@ -1,10 +1,10 @@
 {
-  "code": 229,
-  "name": "v11.29",
-  "size": 288758,
-  "sha256": "44f1a134556c25e8131d74b8299db3dea7413f0ae3dd8c0ef75371a11114188a",
+  "code": 230,
+  "name": "v11.30",
+  "size": 289421,
+  "sha256": "01c6f72368bbd9959bf2e4a16c98c3f2de04e53212fffea702d72676d3b049ad",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "工具目录 6 个（+手写板 notasvg）",
-  "at": "2026-12-09T18:28:27.226Z"
+  "notes": "原生界面「＋ 更多」聚合菜单（插入图片/切换模型/新建会话/清空输入）",
+  "at": "2026-12-09T19:14:44.996Z"
 }
