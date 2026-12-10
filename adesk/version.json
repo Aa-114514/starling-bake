@@ -1,10 +1,10 @@
 {
-  "code": 293,
-  "name": "v11.93",
-  "size": 318259,
-  "sha256": "fff0ac9572f2e3da96f3bc563166b1e6574f40e67027221fa857e2dcc2ac0155",
+  "code": 294,
+  "name": "v11.94",
+  "size": 318937,
+  "sha256": "35ea7a7919565f30d1b5e9e80ba15982cc3154fa5549dd8118536d368e80a4b8",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "工具列表恢复「用第三方浏览器打开」；文件选择器新增「➕ 新建文件夹」（原生输入框命名）",
-  "at": "2026-12-10T13:31:52.670Z"
+  "notes": "网页工具页新增「检查工具更新」：安装时记录版本，与远端 tools.json 的 version 比对；tools.json 已补 version 字段",
+  "at": "2026-12-10T13:40:02.571Z"
 }
