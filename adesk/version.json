@@ -1,10 +1,10 @@
 {
-  "code": 253,
-  "name": "v11.53",
-  "size": 304294,
-  "sha256": "798006e746f9a3f6abcce960178e8316c4bb3e446565edf8a4afcc39f78360a1",
+  "code": 254,
+  "name": "v11.54",
+  "size": 304567,
+  "sha256": "3a2fe1ed048ebaacba3bf3302ca2b17e8ff5a0776cd91eeb916e79395bd46e59",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "页面控件注册成工具（webapp_controls/webapp_act）；操作类工具仅工具页打开时挂载；AI 笔迹逐点落笔",
-  "at": "2026-12-10T02:35:26.368Z"
+  "notes": "面板/注册表/绘图脚本注入所有 HTML 出口；ask 生命周期日志",
+  "at": "2026-12-10T02:43:06.638Z"
 }
