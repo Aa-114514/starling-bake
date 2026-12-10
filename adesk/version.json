@@ -1,10 +1,10 @@
 {
-  "code": 296,
-  "name": "v11.96",
-  "size": 321666,
-  "sha256": "669f93050d2e23da38ca29274a1b9c2e88f7e2f5fe71cf0f1ce43b7bb95d7731",
+  "code": 297,
+  "name": "v11.97",
+  "size": 321847,
+  "sha256": "e9183dafe423d4538d12c978daaa760a0468ac5cad78bc5129432198e7a27704",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "注入 localStorage 垫片（MT 内置浏览器 DOM Storage 关闭导致 localStorage 为 null，Blockbench 等前端崩溃）；新增 /__adesk/kv 持久化；工具菜单加「清空本地数据」",
-  "at": "2026-12-10T13:56:45.917Z"
+  "notes": "localStorage 垫片改为同步预加载（同步 XHR 拉 /__adesk/kv），页面首次读设置就能拿到，Blockbench 中文等设置不再丢；pagehide 同步落盘",
+  "at": "2026-12-10T14:59:59.716Z"
 }
