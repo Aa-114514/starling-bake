@@ -1,10 +1,10 @@
 {
-  "code": 301,
-  "name": "v11.101",
-  "size": 330332,
-  "sha256": "5486ae9a08937a07c97d77b459d3129a2ee02fb1f15f51431ab486884c52675b",
+  "code": 302,
+  "name": "v11.102",
+  "size": 330795,
+  "sha256": "c38573dd3bd649234f5eb26266d62d95f068ceca42f3bbfbb1f27d7f38fee620",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "非计划内中断（网络/服务端错误）自动重连并续跑，默认 3 次、退避 3/6/9 秒；手动点中断则不重连。设置项「断线自动重连次数」（0=关闭）",
-  "at": "2026-12-10T23:17:37.171Z"
+  "notes": "首次运行自动写入 5 条已知踩坑经验（blockbench init、localStorage 为 null、webapp_eval 传字符串等），模型开局就知道；blockbench 工具包已修 addCube 缺 init() 导致的 getSaveCopy 崩溃（工具版本 v2）",
+  "at": "2026-12-10T23:29:34.862Z"
 }
