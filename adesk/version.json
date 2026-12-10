@@ -1,10 +1,10 @@
 {
-  "code": 241,
-  "name": "v11.41",
-  "size": 293018,
-  "sha256": "c83459b2cdda18bf78d47f0309ca8ddd8bba539b5f047ab6e848889e90079f84",
+  "code": 242,
+  "name": "v11.42",
+  "size": 293352,
+  "sha256": "81dee8e97da1ddbf2566b57802266e6704584f65a5d59b5cf9b501a9b9f9f3c8",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "下行业务帧包成 {t:enc,p}，与前端 onWire 对齐；/nats 独立路由；空列表时建默认会话",
-  "at": "2026-12-10T00:26:16.827Z"
+  "notes": "turns 帧改为 {turn,user[],agent[]} 并按 sessionId 回传；单帧异常不再断连；pong 回包",
+  "at": "2026-12-10T00:32:44.230Z"
 }
