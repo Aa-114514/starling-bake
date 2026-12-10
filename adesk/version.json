@@ -1,10 +1,10 @@
 {
-  "code": 247,
-  "name": "v11.47",
-  "size": 296981,
-  "sha256": "410f7999dda1f78ec958ea1b90ff707e7ca384a2f566046bbad9c84239d8754a",
+  "code": 248,
+  "name": "v11.48",
+  "size": 297260,
+  "sha256": "c2e796fe404aa2d798c277aab85f2739bfb1d3756b07f940bde1bc74ea366fa7",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "turns 改发 user[{type:text}] 与 segments[{kind:text}]，对齐 renderTurn",
-  "at": "2026-12-10T01:21:52.249Z"
+  "notes": "检查更新加时间戳与 no-cache，新增 jsDelivr 源；结果显示本地与清单两个版本",
+  "at": "2026-12-10T01:28:09.845Z"
 }
