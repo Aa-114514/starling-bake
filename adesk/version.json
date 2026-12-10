@@ -1,10 +1,10 @@
 {
-  "code": 289,
-  "name": "v11.89",
-  "size": 313830,
-  "sha256": "c6b54d4e2bd00aa0d4af0d5db5842564e6411c8bb2e5ac63d66d536d6da992c5",
+  "code": 290,
+  "name": "v11.90",
+  "size": 314066,
+  "sha256": "ce36ea35434969b0e0a5f7be3d4578e0ac18489edaab8516579b2907b55536ba",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修复下载的工具无法卸载（remove 方法早已写好但从未接线）；工具列表已下载项改为「打开/卸载」菜单；会话页新增关键词搜索",
-  "at": "2026-12-10T12:55:03.787Z"
+  "notes": "悬浮球面板顶部显示快捷指令按钮（读 /__adesk/quick），点一下填进输入框；最多 8 个",
+  "at": "2026-12-10T13:07:33.655Z"
 }
