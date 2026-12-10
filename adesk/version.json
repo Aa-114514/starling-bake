@@ -1,10 +1,10 @@
 {
-  "code": 290,
-  "name": "v11.90",
-  "size": 314066,
-  "sha256": "ce36ea35434969b0e0a5f7be3d4578e0ac18489edaab8516579b2907b55536ba",
+  "code": 291,
+  "name": "v11.91",
+  "size": 314674,
+  "sha256": "3a601b3f46fc51692a5a1f69b70b083afe8d00c833394272b6899331c2fe2450",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "悬浮球面板顶部显示快捷指令按钮（读 /__adesk/quick），点一下填进输入框；最多 8 个",
-  "at": "2026-12-10T13:07:33.655Z"
+  "notes": "外观页新增「第三方会话界面」：填地址后开始对话直接打开它（可填 http 网址或本机工具端口），打不开自动回退内置",
+  "at": "2026-12-10T13:18:39.491Z"
 }
