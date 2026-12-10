@@ -97,5 +97,16 @@
     "source": "github.com/eze-paz/libreoffice-wasm (build-6) · 上游自述 Other（含 LibreOffice MPL-2.0 组件）",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/lowasm.zip",
     "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/lowasm.zip"
+  },
+  {
+    "id": "openshop",
+    "name": "Openshop 图像编辑器",
+    "desc": "分层/蒙版/PSD 交换/本地导出，单文件自包含，纯离线",
+    "size": "1.3MB",
+    "ram": "低",
+    "aiHint": "画布 canvas#main-canvas 或 canvas；工具条按钮见注册表；导出点对应菜单",
+    "source": "github.com/SysAdminDoc/Openshop · MIT",
+    "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/openshop.zip",
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/openshop.zip"
   }
 ]
