@@ -1,10 +1,10 @@
 {
-  "code": 260,
-  "name": "v11.60",
-  "size": 306024,
-  "sha256": "a68afda12bb62d5fe4f5d0a0b7cecb6e24e29b6b77a1f654af9759d7596dce6b",
+  "code": 261,
+  "name": "v11.61",
+  "size": 306387,
+  "sha256": "e67b98170da28d4a99965e04bbc02eace8c0655d2ff7713224f5aaa11510b149",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "网页工具列表显示来源与许可证；新增 PDF.js / SheetJS / LibreOffice-wasm",
-  "at": "2026-12-10T04:03:40.759Z"
+  "notes": "工具下载流式落盘（支持 578MB 上游直链）；清单新增 office-website",
+  "at": "2026-12-10T04:26:53.668Z"
 }
