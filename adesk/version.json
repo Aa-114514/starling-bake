@@ -1,10 +1,10 @@
 {
-  "code": 240,
-  "name": "v11.40",
-  "size": 292929,
-  "sha256": "e4845c58ff2ca3aa5e86ebaa5745c2b2dc62b34b9324a4045d8ca1fce38fc030",
+  "code": 241,
+  "name": "v11.41",
+  "size": 293018,
+  "sha256": "c83459b2cdda18bf78d47f0309ca8ddd8bba539b5f047ab6e848889e90079f84",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "自检结果弹窗加「复制」按钮，一键拷到剪贴板",
-  "at": "2026-12-10T00:18:24.128Z"
+  "notes": "下行业务帧包成 {t:enc,p}，与前端 onWire 对齐；/nats 独立路由；空列表时建默认会话",
+  "at": "2026-12-10T00:26:16.827Z"
 }
