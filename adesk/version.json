@@ -1,10 +1,10 @@
 {
-  "code": 284,
-  "name": "v11.84",
-  "size": 304986,
-  "sha256": "26e25e8c8759064a063b9bcccc5ebb61a8c30e7e81b3fe099eba999efe62f6d4",
+  "code": 285,
+  "name": "v11.85",
+  "size": 309259,
+  "sha256": "1e75bcfa57580d3cba2aa3c2c09dfa63ae8fbf55e0b372b66f9519bc3786d82f",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "内置唯一文件选择器 FilePicker：人设卡/插件目录/导入zip 三处改为浏览选择，保留手填兜底",
-  "at": "2026-12-10T12:04:29.500Z"
+  "notes": "文件选择器按后缀配图标：20 类文件 + 9 类目录；Minecraft/APK/MPT/PDF/TXT 各有专属图标",
+  "at": "2026-12-10T12:16:47.930Z"
 }
