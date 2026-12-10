@@ -1,10 +1,10 @@
 {
-  "code": 266,
-  "name": "v11.66",
-  "size": 307933,
-  "sha256": "657770f0ce21e5c01b194842df3357d5f813a05dc9002af46ec831708482a0ee",
+  "code": 267,
+  "name": "v11.67",
+  "size": 308329,
+  "sha256": "7247c745c04755438974dcbf7eb1c3aad57e8fc305d8a26e27770ebfed39e052",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "检查更新首选 api.github.com（不被 CDN 缓存）；工具页 ask 不再依赖 useAskSink 标志",
-  "at": "2026-12-10T07:23:19.777Z"
+  "notes": "工具页 AI 等待期每5秒心跳、180s 超时提示；修 watchdog 变量作用域",
+  "at": "2026-12-10T07:39:51.808Z"
 }
