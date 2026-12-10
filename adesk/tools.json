@@ -1,5 +1,6 @@
 [
   {
+    "version": "1",
     "id": "imgtool",
     "name": "图片缩放",
     "desc": "本地缩放/压缩图片，不上传",
@@ -12,6 +13,7 @@
     "category": "图片与绘图"
   },
   {
+    "version": "1",
     "id": "qrcode",
     "name": "二维码",
     "desc": "文本/网址转二维码，可导出 PNG",
@@ -24,6 +26,7 @@
     "category": "小工具"
   },
   {
+    "version": "1",
     "id": "txttools",
     "name": "文本工具箱",
     "desc": "JSON/Base64/URL/去重/排序/字数",
@@ -36,6 +39,7 @@
     "category": "小工具"
   },
   {
+    "version": "1",
     "id": "filterlab",
     "name": "滤镜实验室",
     "desc": "亮度/对比度/饱和度/模糊/复古",
@@ -48,6 +52,7 @@
     "category": "图片与绘图"
   },
   {
+    "version": "1",
     "id": "notasvg",
     "name": "手写板",
     "desc": "触屏涂鸦，四色可选，导出 PNG",
@@ -60,6 +65,7 @@
     "category": "图片与绘图"
   },
   {
+    "version": "1",
     "id": "jspaint",
     "name": "JS Paint",
     "desc": "Windows 画图网页复刻，需 ≥512MB",
@@ -72,6 +78,7 @@
     "category": "图片与绘图"
   },
   {
+    "version": "1",
     "id": "pdfjs",
     "name": "PDF 阅读器",
     "desc": "Mozilla PDF.js 官方阅读器：翻页/缩放/搜索/文字层",
@@ -84,6 +91,7 @@
     "category": "文档与办公"
   },
   {
+    "version": "1",
     "id": "sheet",
     "name": "表格查看器",
     "desc": "读 xlsx/xls/csv，表格预览，导出 JSON",
@@ -96,6 +104,7 @@
     "category": "文档与办公"
   },
   {
+    "version": "1",
     "id": "lowasm",
     "name": "LibreOffice 离线版（实验）",
     "desc": "真 LibreOffice（Writer/Calc/Impress）跑在 wasm 里，可转换 docx/xlsx/pptx → pdf 等；需 WebAssembly JSPI",
@@ -108,6 +117,7 @@
     "category": "文档与办公"
   },
   {
+    "version": "1",
     "id": "openshop",
     "name": "Openshop 图像编辑器",
     "desc": "分层/蒙版/PSD 交换/本地导出，单文件自包含，纯离线",
@@ -120,6 +130,7 @@
     "category": "图片与绘图"
   },
   {
+    "version": "1",
     "id": "officeweb",
     "name": "网页版 Office（office-website）",
     "desc": "Word/Excel/PPT 全本地 wasm，零上传；首次打开慢，需大内存",
@@ -132,6 +143,7 @@
     "category": "文档与办公"
   },
   {
+    "version": "1",
     "id": "blockbench",
     "name": "Blockbench 3D 建模",
     "desc": "低多边形 3D 模型编辑器：建面/挤出/贴图，导出 OBJ/GLTF/STL",
