@@ -1,10 +1,10 @@
 {
-  "code": 278,
-  "name": "v11.78",
-  "size": 318617,
-  "sha256": "b5587637c413e4946cb3a81db7925aed72b7c6db465083ff6a5752c516ee2c7a",
+  "code": 280,
+  "name": "v11.80",
+  "size": 297131,
+  "sha256": "26943ba5a404feed827b5ba657aa4f0fd0759d29531fc50dffa24bc388a7fb64",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修 ClassCastException（整数配置容错读取）；模型/生图/搜索三类 API 统一为「列表 + 子页」，填满自动多一行",
-  "at": "2026-12-10T11:10:55.324Z"
+  "notes": "ProGuard 由整包 keep 改为 -keepnames + 精确入口 keep；dex 735→671KB，字符串 5567→4577 条",
+  "at": "2026-12-10T11:28:43.412Z"
 }
