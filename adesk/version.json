@@ -1,10 +1,10 @@
 {
-  "code": 250,
-  "name": "v11.50",
-  "size": 298655,
-  "sha256": "2d44beabb5060526771c8a295672185c4f2cf9303f7fcbac9f29b014d4fc7a18",
+  "code": 251,
+  "name": "v11.51",
+  "size": 298867,
+  "sha256": "1c45b68422b7a88b5fc51d0d113db5a9d726ff1f008ab5b41865e817a233fe2e",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "工具页面板指令真正投给 AI；网页端模型下拉可用；检查更新移到底部",
-  "at": "2026-12-10T02:04:30.600Z"
+  "notes": "工具页面板指令按实例路由到 ASK，真正进入 AI 并落盘会话",
+  "at": "2026-12-10T02:17:01.287Z"
 }
