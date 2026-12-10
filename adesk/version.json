@@ -1,10 +1,10 @@
 {
-  "code": 245,
-  "name": "v11.45",
-  "size": 296339,
-  "sha256": "357774904e53246617facfdc3fea294fe030997e31c109f5af4a81775e5c7577",
+  "code": 246,
+  "name": "v11.46",
+  "size": 296837,
+  "sha256": "ecfce0e4230a144f793d6304841e50a9bfb7fd1c7408a5cb0d38d90d41c6b28b",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "turns 帧记录 raw/out/首行，便于定位消息区空白",
-  "at": "2026-12-10T01:04:30.397Z"
+  "notes": "进度弹窗改为主线程创建；更新包用 ACTION_VIEW 交给 MT 安装；会话从头读取 512KB",
+  "at": "2026-12-10T01:14:43.653Z"
 }
