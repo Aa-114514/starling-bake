@@ -1,10 +1,10 @@
 {
-  "code": 269,
-  "name": "v11.69",
-  "size": 308366,
-  "sha256": "107661f9b60b4e396b9aabda81acf69940e0a9cde4165050ddacd3b2d5d6cfbe",
+  "code": 270,
+  "name": "v11.70",
+  "size": 308354,
+  "sha256": "d9e7fdcc1980a2403f8c89eddd560c0e580d0716873c27601eb32b732379d851",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "注入不再依赖 useAskSink（面板脚本此前完全没注入）；面板固定在小球内，点开即拉全量事件",
-  "at": "2026-12-10T08:02:43.605Z"
+  "notes": "注入仅限工具页（聊天页不再被干扰）；面板固定在小球内",
+  "at": "2026-12-10T08:17:54.384Z"
 }
