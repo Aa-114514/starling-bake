@@ -1,10 +1,10 @@
 {
-  "code": 270,
-  "name": "v11.70",
-  "size": 308354,
-  "sha256": "d9e7fdcc1980a2403f8c89eddd560c0e580d0716873c27601eb32b732379d851",
+  "code": 271,
+  "name": "v11.71",
+  "size": 308897,
+  "sha256": "e13018807a70536448f8233da91fcf2deeba1177f752424d0fbcb9db9524ef72",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "注入仅限工具页（聊天页不再被干扰）；面板固定在小球内",
-  "at": "2026-12-10T08:17:54.384Z"
+  "notes": "悬浮球与面板可拖动（位置记忆）；Blockbench 包新增 __adeskAddMesh/__adeskAddCube/__adeskScene",
+  "at": "2026-12-10T09:32:05.142Z"
 }
