@@ -1,10 +1,10 @@
 {
-  "code": 291,
-  "name": "v11.91",
-  "size": 314674,
-  "sha256": "3a601b3f46fc51692a5a1f69b70b083afe8d00c833394272b6899331c2fe2450",
+  "code": 292,
+  "name": "v11.92",
+  "size": 316819,
+  "sha256": "94083957747299718d377381e7587857ccc52c4a0b5daa274d3bc94f277c666c",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "外观页新增「第三方会话界面」：填地址后开始对话直接打开它（可填 http 网址或本机工具端口），打不开自动回退内置",
-  "at": "2026-12-10T13:18:39.491Z"
+  "notes": "模型页新增「多模型对比」：同一句问题并行问最多 3 个运营商，结果显示各自耗时与前 800 字",
+  "at": "2026-12-10T13:23:34.878Z"
 }
