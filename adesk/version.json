@@ -1,10 +1,10 @@
 {
-  "code": 268,
-  "name": "v11.68",
-  "size": 308402,
-  "sha256": "240da6071559958aedfb961acb0b3466618e8c6310fce221ba866d8fb3f4d44e",
+  "code": 269,
+  "name": "v11.69",
+  "size": 308366,
+  "sha256": "107661f9b60b4e396b9aabda81acf69940e0a9cde4165050ddacd3b2d5d6cfbe",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "AI 一回复就自动展开悬浮球面板并显示摘要；事件到达即弹出",
-  "at": "2026-12-10T07:54:14.705Z"
+  "notes": "注入不再依赖 useAskSink（面板脚本此前完全没注入）；面板固定在小球内，点开即拉全量事件",
+  "at": "2026-12-10T08:02:43.605Z"
 }
