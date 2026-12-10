@@ -1,10 +1,10 @@
 {
-  "code": 238,
-  "name": "v11.38",
-  "size": 292519,
-  "sha256": "0c8f891a3f72fb3de5a6bbf01830d0f53c579977b2051170f1c41c0342b0cd6b",
+  "code": 239,
+  "name": "v11.39",
+  "size": 292601,
+  "sha256": "d9cdf835f4bbf6ff13a2c795f216f92cf52a409d2ff7bfda51fbe644276cd071",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "WS 首帧改为 hello（前端只认它，否则 8 秒看门狗断线重连）",
-  "at": "2026-12-09T23:58:28.598Z"
+  "notes": "补齐 hello→handshake→ready 三步握手；WS 收帧写入日志",
+  "at": "2026-12-10T00:07:18.733Z"
 }
