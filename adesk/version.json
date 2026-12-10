@@ -1,10 +1,10 @@
 {
-  "code": 254,
-  "name": "v11.54",
-  "size": 304567,
-  "sha256": "3a2fe1ed048ebaacba3bf3302ca2b17e8ff5a0776cd91eeb916e79395bd46e59",
+  "code": 255,
+  "name": "v11.55",
+  "size": 304554,
+  "sha256": "78a69172f6cb6ca5d4942acee1aa87d77719a7e1fb2cdd27ff3308fa5886d3be",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "面板/注册表/绘图脚本注入所有 HTML 出口；ask 生命周期日志",
-  "at": "2026-12-10T02:43:06.638Z"
+  "notes": "修 webapp_controls 空参数导致的 422（tools[].type 空串）",
+  "at": "2026-12-10T02:49:20.054Z"
 }
