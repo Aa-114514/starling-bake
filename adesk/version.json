@@ -1,10 +1,10 @@
 {
-  "code": 288,
-  "name": "v11.88",
-  "size": 312257,
-  "sha256": "05ea7534a8c28d40ae54a1c2012098c91702fd906425aaa8ded961814907e350",
+  "code": 289,
+  "name": "v11.89",
+  "size": 313830,
+  "sha256": "c6b54d4e2bd00aa0d4af0d5db5842564e6411c8bb2e5ac63d66d536d6da992c5",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "未捕获异常自动写 crash.log（保留原 handler，不影响 MT 自己的崩框）；系统与诊断页可查看全文、清空",
-  "at": "2026-12-10T12:42:43.251Z"
+  "notes": "修复下载的工具无法卸载（remove 方法早已写好但从未接线）；工具列表已下载项改为「打开/卸载」菜单；会话页新增关键词搜索",
+  "at": "2026-12-10T12:55:03.787Z"
 }
