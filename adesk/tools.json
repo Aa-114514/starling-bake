@@ -119,5 +119,16 @@
     "source": "github.com/baotlake/office-website (v9.3.0.24) · AGPL-3.0",
     "zip": "https://gh-proxy.com/https://github.com/baotlake/office-website/releases/download/v9.3.0.24/public-260304.zip",
     "zipMirror": "https://github.com/baotlake/office-website/releases/download/v9.3.0.24/public-260304.zip"
+  },
+  {
+    "id": "blockbench",
+    "name": "Blockbench 3D 建模",
+    "desc": "低多边形 3D 模型编辑器：建面/挤出/贴图，导出 OBJ/GLTF/STL",
+    "size": "6.5MB",
+    "ram": "低",
+    "aiHint": "3D 视口是 canvas，工具按钮在工具栏；先 webapp_controls 找「添加立方体」之类",
+    "source": "github.com/JannisX11/blockbench (master) · GPL-3.0",
+    "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/blockbench.zip",
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/blockbench.zip"
   }
 ]
