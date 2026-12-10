@@ -1,10 +1,10 @@
 {
-  "code": 239,
-  "name": "v11.39",
-  "size": 292601,
-  "sha256": "d9cdf835f4bbf6ff13a2c795f216f92cf52a409d2ff7bfda51fbe644276cd071",
+  "code": 240,
+  "name": "v11.40",
+  "size": 292929,
+  "sha256": "e4845c58ff2ca3aa5e86ebaa5745c2b2dc62b34b9324a4045d8ca1fce38fc030",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "补齐 hello→handshake→ready 三步握手；WS 收帧写入日志",
-  "at": "2026-12-10T00:07:18.733Z"
+  "notes": "自检结果弹窗加「复制」按钮，一键拷到剪贴板",
+  "at": "2026-12-10T00:18:24.128Z"
 }
