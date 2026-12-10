@@ -1,10 +1,10 @@
 {
-  "code": 265,
-  "name": "v11.65",
-  "size": 307601,
-  "sha256": "88cb3833298131dc5f85288e42372c4e5390497e22d4bafaf6311167393e86cb",
+  "code": 266,
+  "name": "v11.66",
+  "size": 307933,
+  "sha256": "657770f0ce21e5c01b194842df3357d5f813a05dc9002af46ec831708482a0ee",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "去掉界面自我重开（返回一次回主页）；工具页 AI 通道加诊断（配置检查/启动提示/无回复提示/Looper 保护）",
-  "at": "2026-12-10T07:09:29.326Z"
+  "notes": "检查更新首选 api.github.com（不被 CDN 缓存）；工具页 ask 不再依赖 useAskSink 标志",
+  "at": "2026-12-10T07:23:19.777Z"
 }
