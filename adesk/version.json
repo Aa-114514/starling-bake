@@ -1,10 +1,10 @@
 {
-  "code": 297,
-  "name": "v11.97",
-  "size": 321847,
-  "sha256": "e9183dafe423d4538d12c978daaa760a0468ac5cad78bc5129432198e7a27704",
+  "code": 298,
+  "name": "v11.98",
+  "size": 321891,
+  "sha256": "31364fcdf214e5b8b5147d443b25bf45941965e909a12a20808b974d33464b2c",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "localStorage 垫片改为同步预加载（同步 XHR 拉 /__adesk/kv），页面首次读设置就能拿到，Blockbench 中文等设置不再丢；pagehide 同步落盘",
-  "at": "2026-12-10T14:59:59.716Z"
+  "notes": "工具页 watchdog 只要收到任何输出（AI 说话/调工具/报错）就停止刷「等待」，不再混在真实日志里",
+  "at": "2026-12-10T15:34:39.673Z"
 }
