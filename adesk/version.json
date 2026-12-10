@@ -1,10 +1,10 @@
 {
-  "code": 302,
-  "name": "v11.102",
-  "size": 330795,
-  "sha256": "c38573dd3bd649234f5eb26266d62d95f068ceca42f3bbfbb1f27d7f38fee620",
+  "code": 303,
+  "name": "v11.103",
+  "size": 339519,
+  "sha256": "9798f19d5b2bf93c3b6d5b5059482a778b09cc7677525adb6e5baec3e86a838d",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "首次运行自动写入 5 条已知踩坑经验（blockbench init、localStorage 为 null、webapp_eval 传字符串等），模型开局就知道；blockbench 工具包已修 addCube 缺 init() 导致的 getSaveCopy 崩溃（工具版本 v2）",
-  "at": "2026-12-10T23:29:34.862Z"
+  "notes": "新增扩展体系：工具页「插件」分区；AI 可用 ext_create 建一个带配置项的子插件（首行开关、动态配置、HTTP 模板工具），ext_list 查看、ext_delete 删除；扩展可注入提示词到 system",
+  "at": "2026-12-10T23:51:34.203Z"
 }
