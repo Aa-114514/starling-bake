@@ -1,10 +1,10 @@
 {
-  "code": 274,
-  "name": "v11.74",
-  "size": 313438,
-  "sha256": "89e7689c04eee9728d8423dab350a3ae512cd4ee73cfca17bac19bfb7577c359",
+  "code": 275,
+  "name": "v11.75",
+  "size": 314988,
+  "sha256": "df7ebcd0df5d8e96267c580ba077770de353c0f04d39ecd2379d72c6931b96f3",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "主界面 13 项收成 7 项；高级功能页拆除，子智能体/工具/诊断各归其位",
-  "at": "2026-12-10T10:47:33.428Z"
+  "notes": "模型组按已填数量渐进展开；拉取模型按接口地址分组，点选即写入并切换",
+  "at": "2026-12-10T10:56:09.665Z"
 }
