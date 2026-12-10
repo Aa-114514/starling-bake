@@ -1,10 +1,10 @@
 {
-  "code": 242,
-  "name": "v11.42",
-  "size": 293352,
-  "sha256": "81dee8e97da1ddbf2566b57802266e6704584f65a5d59b5cf9b501a9b9f9f3c8",
+  "code": 243,
+  "name": "v11.43",
+  "size": 293505,
+  "sha256": "0db03467ff2ed56975c62366fc6f182b9582fcae5e3afbf6b9b93fec66f04058",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "turns 帧改为 {turn,user[],agent[]} 并按 sessionId 回传；单帧异常不再断连；pong 回包",
-  "at": "2026-12-10T00:32:44.230Z"
+  "notes": "按 [时间] 角色: 内容 解析会话行，正确分轮并剥离时间戳",
+  "at": "2026-12-10T00:49:49.266Z"
 }
