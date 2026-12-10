@@ -1,10 +1,10 @@
 {
-  "code": 276,
-  "name": "v11.76",
-  "size": 316337,
-  "sha256": "bd33ed82a630f63952ad1da47d38536c33817c2ecaf4a7c399b26d93c102b593",
+  "code": 278,
+  "name": "v11.78",
+  "size": 318617,
+  "sha256": "b5587637c413e4946cb3a81db7925aed72b7c6db465083ff6a5752c516ee2c7a",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "每个运营商单独一个子页，填满自动多出下一个（最多 20）；网页工具按分类进入，不再一屏几十条",
-  "at": "2026-12-10T11:00:39.911Z"
+  "notes": "修 ClassCastException（整数配置容错读取）；模型/生图/搜索三类 API 统一为「列表 + 子页」，填满自动多一行",
+  "at": "2026-12-10T11:10:55.324Z"
 }
