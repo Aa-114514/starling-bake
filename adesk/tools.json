@@ -7,7 +7,8 @@
     "ram": "极低",
     "aiHint": "填 #w 目标宽度、#q 质量，点 #go",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/imgtool.zip",
-    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/imgtool.zip"
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/imgtool.zip",
+    "source": "自研（本插件内置）"
   },
   {
     "id": "qrcode",
@@ -17,7 +18,8 @@
     "ram": "极低",
     "aiHint": "在 #txt 写内容，点 #mk，window.__adeskExport() 拿 PNG",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/qrcode.zip",
-    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/qrcode.zip"
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/qrcode.zip",
+    "source": "自研（本插件内置）"
   },
   {
     "id": "txttools",
@@ -27,7 +29,8 @@
     "ram": "极低",
     "aiHint": "在 #in 输入，点 data-ai 按钮，读 #out",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/txttools.zip",
-    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/txttools.zip"
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/txttools.zip",
+    "source": "自研（本插件内置）"
   },
   {
     "id": "filterlab",
@@ -37,7 +40,8 @@
     "ram": "低",
     "aiHint": "点 #f 选图，拖 #br #ct #sa，#__adeskExport 拿 PNG",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/filterlab.zip",
-    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/filterlab.zip"
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/filterlab.zip",
+    "source": "自研（本插件内置）"
   },
   {
     "id": "notasvg",
@@ -47,7 +51,8 @@
     "ram": "极低",
     "aiHint": "画布 #cv，换色点 data-ai=color-*，导出 window.__adeskExport()",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/notasvg.zip",
-    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/notasvg.zip"
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/notasvg.zip",
+    "source": "自研（本插件内置）"
   },
   {
     "id": "jspaint",
@@ -57,7 +62,8 @@
     "ram": "≥512MB",
     "aiHint": "画布 .main-canvas；工具栏 .tool-window；先等 .main-canvas",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/jspaint.zip",
-    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/jspaint.zip"
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/jspaint.zip",
+    "source": "github.com/1j01/jspaint · MIT"
   },
   {
     "id": "pdfjs",
@@ -67,7 +73,8 @@
     "ram": "中",
     "aiHint": "页面内 #viewer；翻页用 PDFViewerApplication.page=N（webapp_eval）",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/pdfjs.zip",
-    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/pdfjs.zip"
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/pdfjs.zip",
+    "source": "github.com/mozilla/pdf.js · Apache-2.0"
   },
   {
     "id": "sheet",
@@ -77,6 +84,18 @@
     "ram": "低",
     "aiHint": "先 webapp_act #f 选择文件；表格在 #box；导出点「导出 JSON」",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/sheet.zip",
-    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/sheet.zip"
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/sheet.zip",
+    "source": "github.com/SheetJS/sheetjs (CE 0.18.5) · Apache-2.0"
+  },
+  {
+    "id": "lowasm",
+    "name": "LibreOffice 离线版（实验）",
+    "desc": "真 LibreOffice（Writer/Calc/Impress）跑在 wasm 里，可转换 docx/xlsx/pptx → pdf 等；需 WebAssembly JSPI",
+    "size": "72.7MB",
+    "ram": "≥1GB（运行时约 1GB wasm 内存）",
+    "aiHint": "先 webapp_eval 查 typeof WebAssembly.Suspending；选文件后点 #go，结果在 #out",
+    "source": "github.com/eze-paz/libreoffice-wasm (build-6) · 上游自述 Other（含 LibreOffice MPL-2.0 组件）",
+    "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/lowasm.zip",
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/lowasm.zip"
   }
 ]
