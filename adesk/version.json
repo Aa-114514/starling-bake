@@ -1,10 +1,10 @@
 {
-  "code": 280,
-  "name": "v11.80",
-  "size": 297131,
-  "sha256": "26943ba5a404feed827b5ba657aa4f0fd0759d29531fc50dffa24bc388a7fb64",
+  "code": 281,
+  "name": "v11.81",
+  "size": 297433,
+  "sha256": "1a67eabc0cc1b4630883f2e63e4aeedabdf023593c2c171148e8b5b637bbbf96",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "ProGuard 由整包 keep 改为 -keepnames + 精确入口 keep；dex 735→671KB，字符串 5567→4577 条",
-  "at": "2026-12-10T11:28:43.412Z"
+  "notes": "搜索后端与联网组合并成一个「搜索引擎」下拉（消除两套重复机制）；模型页补「当前使用的运营商」下拉",
+  "at": "2026-12-10T11:35:49.853Z"
 }
