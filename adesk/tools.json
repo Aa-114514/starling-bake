@@ -143,10 +143,10 @@
     "category": "文档与办公"
   },
   {
-    "version": "1",
+    "version": "2",
     "id": "blockbench",
     "name": "Blockbench 3D 建模",
-    "desc": "低多边形 3D 模型编辑器：建面/挤出/贴图，导出 OBJ/GLTF/STL",
+    "desc": "Blockbench 3D 建模；已修 addCube 缺 init() 导致备份失败的问题",
     "size": "6.5MB",
     "ram": "低",
     "aiHint": "3D 视口是 canvas，工具按钮在工具栏；先 webapp_controls 找「添加立方体」之类",
