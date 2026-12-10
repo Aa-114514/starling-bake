@@ -1,10 +1,10 @@
 {
-  "code": 281,
-  "name": "v11.81",
-  "size": 297433,
-  "sha256": "1a67eabc0cc1b4630883f2e63e4aeedabdf023593c2c171148e8b5b637bbbf96",
+  "code": 282,
+  "name": "v11.82",
+  "size": 301599,
+  "sha256": "c61c8a6cbc05fc08917ff12ddefb06f912126fd8f05cad0157ce40019b11c1ba",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "搜索后端与联网组合并成一个「搜索引擎」下拉（消除两套重复机制）；模型页补「当前使用的运营商」下拉",
-  "at": "2026-12-10T11:35:49.853Z"
+  "notes": "网页工具支持从网址/本地 zip 导入第三方工具（写入 tools.local.json，刷新不丢）；新增接口文档页（工具与第三方会话界面接入说明）",
+  "at": "2026-12-10T11:45:26.124Z"
 }
