@@ -1,10 +1,10 @@
 {
-  "code": 257,
-  "name": "v11.57",
-  "size": 305590,
-  "sha256": "fc1cc5766a0da5917a5f831200262ba6f8607f88386d5dddbcb1e85d829af1cf",
+  "code": 258,
+  "name": "v11.58",
+  "size": 305837,
+  "sha256": "feaaf5927d8cdfcfc96cfd134f66630718b1c4cd2e30b84d3271d1e166fd55b3",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "新增 webapp_look：截取画布作为图片消息给模型；页面已打开时不再挂 webapp_open",
-  "at": "2026-12-10T03:14:18.415Z"
+  "notes": "所有工具页通用：canvas 直取 + SVG 转图缓存，AI 可看图与按控件操作",
+  "at": "2026-12-10T03:17:58.613Z"
 }
