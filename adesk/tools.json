@@ -58,5 +58,25 @@
     "aiHint": "画布 .main-canvas；工具栏 .tool-window；先等 .main-canvas",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/jspaint.zip",
     "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/jspaint.zip"
+  },
+  {
+    "id": "pdfjs",
+    "name": "PDF 阅读器",
+    "desc": "Mozilla PDF.js 官方阅读器：翻页/缩放/搜索/文字层",
+    "size": "5.7MB",
+    "ram": "中",
+    "aiHint": "页面内 #viewer；翻页用 PDFViewerApplication.page=N（webapp_eval）",
+    "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/pdfjs.zip",
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/pdfjs.zip"
+  },
+  {
+    "id": "sheet",
+    "name": "表格查看器",
+    "desc": "读 xlsx/xls/csv，表格预览，导出 JSON",
+    "size": "311KB",
+    "ram": "低",
+    "aiHint": "先 webapp_act #f 选择文件；表格在 #box；导出点「导出 JSON」",
+    "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/sheet.zip",
+    "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/sheet.zip"
   }
 ]
