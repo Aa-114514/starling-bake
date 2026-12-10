@@ -1,10 +1,10 @@
 {
-  "code": 262,
-  "name": "v11.62",
-  "size": 307342,
-  "sha256": "c974c050f605479e7b596ee6383977f2635d3f44bb5e3b35a4e7b7276594720f",
+  "code": 263,
+  "name": "v11.63",
+  "size": 307374,
+  "sha256": "feb442161bad31d71d46a089c149e747bcef1e9be25e5a3ce416e2297a78e6b2",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "新增只读文件接口 /__adesk/file 与 /__adesk/ls；工具页自身带路径框",
-  "at": "2026-12-10T06:25:09.804Z"
+  "notes": "修复工具列表来源重复显示；工具包侧新增路径栏（openshop/blockbench/lowasm）",
+  "at": "2026-12-10T06:35:09.941Z"
 }
