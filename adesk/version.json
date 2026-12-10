@@ -1,10 +1,10 @@
 {
-  "code": 299,
-  "name": "v11.99",
-  "size": 329525,
-  "sha256": "26b6947b15dea96269bc02169743b86a0258050d8bf1fd8cf243843ca6ee519e",
+  "code": 300,
+  "name": "v11.100",
+  "size": 329764,
+  "sha256": "21ff8f2e2ef86c41cf930f704493950b3124d7a44205685da5556f259994f5a4",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "新增「云同步」（会话+运营商配置，Key 用口令 AES 加密；手动/打开时/定时三种时机；按地址去重、空槽位自动补）与「长期记忆」（memory_note 工具让模型自己记踩坑经验，每轮注入）",
-  "at": "2026-12-10T16:54:00.844Z"
+  "notes": "修：运营商槽位上限 3→24；切模型写回该运营商；中断真正断 HTTP；+ 菜单加「中断当前轮」",
+  "at": "2026-12-10T23:13:00.956Z"
 }
