@@ -1,10 +1,10 @@
 {
-  "code": 282,
-  "name": "v11.82",
-  "size": 301599,
-  "sha256": "c61c8a6cbc05fc08917ff12ddefb06f912126fd8f05cad0157ce40019b11c1ba",
+  "code": 283,
+  "name": "v11.83",
+  "size": 302872,
+  "sha256": "bdb9a49a053f7c096bf13292da963f911d19cbe7783caf760f1aef4f60f504c5",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "网页工具支持从网址/本地 zip 导入第三方工具（写入 tools.local.json，刷新不丢）；新增接口文档页（工具与第三方会话界面接入说明）",
-  "at": "2026-12-10T11:45:26.124Z"
+  "notes": "气泡配色主题预设（蓝/微信绿/夜间/纸张）；快捷指令 JSON 导入含格式校验；悬浮球面板按钮可关（日志/快照/清空）",
+  "at": "2026-12-10T11:52:53.598Z"
 }
