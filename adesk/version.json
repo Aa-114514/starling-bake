@@ -1,10 +1,10 @@
 {
-  "code": 295,
-  "name": "v11.95",
-  "size": 320811,
-  "sha256": "6e72ab2405353f91714ea4db4386f33a8b3a81f4c5b16c77cb5cfa71c93cf1d0",
+  "code": 296,
+  "name": "v11.96",
+  "size": 321666,
+  "sha256": "669f93050d2e23da38ca29274a1b9c2e88f7e2f5fe71cf0f1ce43b7bb95d7731",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "助手与智能体新增「定时任务」：每天定时自动发一条；含立即执行测试；插件进程被杀即停（已注明）",
-  "at": "2026-12-10T13:44:17.855Z"
+  "notes": "注入 localStorage 垫片（MT 内置浏览器 DOM Storage 关闭导致 localStorage 为 null，Blockbench 等前端崩溃）；新增 /__adesk/kv 持久化；工具菜单加「清空本地数据」",
+  "at": "2026-12-10T13:56:45.917Z"
 }
