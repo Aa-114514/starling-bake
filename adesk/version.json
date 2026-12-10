@@ -1,10 +1,10 @@
 {
-  "code": 292,
-  "name": "v11.92",
-  "size": 316819,
-  "sha256": "94083957747299718d377381e7587857ccc52c4a0b5daa274d3bc94f277c666c",
+  "code": 293,
+  "name": "v11.93",
+  "size": 318259,
+  "sha256": "fff0ac9572f2e3da96f3bc563166b1e6574f40e67027221fa857e2dcc2ac0155",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "模型页新增「多模型对比」：同一句问题并行问最多 3 个运营商，结果显示各自耗时与前 800 字",
-  "at": "2026-12-10T13:23:34.878Z"
+  "notes": "工具列表恢复「用第三方浏览器打开」；文件选择器新增「➕ 新建文件夹」（原生输入框命名）",
+  "at": "2026-12-10T13:31:52.670Z"
 }
