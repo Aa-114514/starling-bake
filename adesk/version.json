@@ -1,10 +1,10 @@
 {
-  "code": 286,
-  "name": "v11.86",
-  "size": 309631,
-  "sha256": "1387f865ec66540faa3ed3a92a824494d23491dbdf495043f7006352ac262d25",
+  "code": 287,
+  "name": "v11.87",
+  "size": 311212,
+  "sha256": "e275cb845c43c7c1ccbbf6e6d256da48ea03dbd7729b3e126285f9d58444ebfe",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "执行页「工作目录」与提示词目录也接上同一个文件选择器；至此全部路径输入均可浏览选择",
-  "at": "2026-12-10T12:25:01.797Z"
+  "notes": "会话与数据新增「管理会话」（切换/删除）与「重命名当前会话」；聊天“+ → 插入图片路径”改为文件选择器挑图",
+  "at": "2026-12-10T12:38:02.438Z"
 }
