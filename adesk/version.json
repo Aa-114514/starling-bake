@@ -1,10 +1,10 @@
 {
-  "code": 271,
-  "name": "v11.71",
-  "size": 308897,
-  "sha256": "e13018807a70536448f8233da91fcf2deeba1177f752424d0fbcb9db9524ef72",
+  "code": 272,
+  "name": "v11.72",
+  "size": 309702,
+  "sha256": "85d4a58cf9325b0a01f176c23a8066f6972cc2871756e06f856f936341d95f82",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "悬浮球与面板可拖动（位置记忆）；Blockbench 包新增 __adeskAddMesh/__adeskAddCube/__adeskScene",
-  "at": "2026-12-10T09:32:05.142Z"
+  "notes": "工具页事件落盘（<files>/web/log/<toolId>.jsonl）+ /__adesk/history 回填，关掉再打开能看到之前的记录",
+  "at": "2026-12-10T09:39:15.139Z"
 }
