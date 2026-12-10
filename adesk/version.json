@@ -1,10 +1,10 @@
 {
-  "code": 262,
-  "name": "v11.62",
-  "size": 308265,
-  "sha256": "f58846653024df701557848d7829ccf37b2677f5c86249ac8de3823647f17d50",
+  "code": 261,
+  "name": "v11.61",
+  "size": 306387,
+  "sha256": "0f9343dbf2a1916718b11c64e2119c2248c1d04e19767886f923833ee2095ce1",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "工具页新增本地文件路径输入（/__adesk/file）+ 中文强制层（navigator.language=zh-CN）",
-  "at": "2026-12-10T06:15:59.423Z"
+  "notes": "回退：移除 v11.62 的中文注入层与路径路由，汉化改由各工具包自身完成",
+  "at": "2026-12-10T06:20:33.344Z"
 }
