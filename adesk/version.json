@@ -1,10 +1,10 @@
 {
-  "code": 261,
-  "name": "v11.61",
-  "size": 306387,
-  "sha256": "e67b98170da28d4a99965e04bbc02eace8c0655d2ff7713224f5aaa11510b149",
+  "code": 262,
+  "name": "v11.62",
+  "size": 308265,
+  "sha256": "f58846653024df701557848d7829ccf37b2677f5c86249ac8de3823647f17d50",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "工具下载流式落盘（支持 578MB 上游直链）；清单新增 office-website",
-  "at": "2026-12-10T04:26:53.668Z"
+  "notes": "工具页新增本地文件路径输入（/__adesk/file）+ 中文强制层（navigator.language=zh-CN）",
+  "at": "2026-12-10T06:15:59.423Z"
 }
