@@ -72,13 +72,17 @@ DECL_OLD = "        declared.refusals = mod_api::__private::take_declaration_ref
 DECL_NEW = r'''        // RUSTALL 微雕：6 个探针方块。
         {
             use mod_api::RenderShape;
+            // 必须带命名空间。裸名方块在 registry 里就是裸名，catalog 会把它
+            // 当成 minecraft: 命名空间去 assets/minecraft/blockstates/ 找模型，
+            // 而 load_conditions 按 mod id 写进了 assets/rustall_carve/，两边
+            // 对不上，方块就永远没有模型（4.6.2 日志里的 6 行 not loaded）。
             let table: [(&str, &str, Option<RenderShape>); 6] = [
-                ("carve_1_16",       "minecraft:stone",          Some(RenderShape::Invisible)),
-                ("carve_8_16",       "minecraft:stone",          Some(RenderShape::Invisible)),
-                ("carve_flag_solid", "minecraft:stone",          Some(RenderShape::Invisible)),
-                ("carve_flag_model", "minecraft:stone",          Some(RenderShape::Model)),
-                ("carve_flag_void",  "minecraft:structure_void", None),
-                ("carve_plank",      "minecraft:oak_planks",     Some(RenderShape::Invisible)),
+                ("rustall_carve:carve_1_16",       "minecraft:stone",          Some(RenderShape::Invisible)),
+                ("rustall_carve:carve_8_16",       "minecraft:stone",          Some(RenderShape::Invisible)),
+                ("rustall_carve:carve_flag_solid", "minecraft:stone",          Some(RenderShape::Invisible)),
+                ("rustall_carve:carve_flag_model", "minecraft:stone",          Some(RenderShape::Model)),
+                ("rustall_carve:carve_flag_void",  "minecraft:structure_void", None),
+                ("rustall_carve:carve_plank",      "minecraft:oak_planks",     Some(RenderShape::Invisible)),
             ];
             for (id, template, shape) in table {
                 let mut decl = mod_api::Block::new(id, template);
@@ -318,7 +322,7 @@ def main() -> None:
 
     patch_file(
         src / "crates/sunrise-client/src/game/modding/mods/mod.rs",
-        DECL_OLD, DECL_NEW, "mods/mod.rs", "carve_1_16",
+        DECL_OLD, DECL_NEW, "mods/mod.rs", "rustall_carve:carve_1_16",
     )
     patch_file(
         src / "crates/sunrise-client-render/src/models.rs",
@@ -354,6 +358,28 @@ def main() -> None:
         src / "crates/sunrise-client/src/item_render.rs",
         "        let prototypes = Arc::clone(item_data.prototypes()?);",
         ['        log::error!("[RUSTALL] stage: item prototypes");'],
+    )
+    patch_log(
+        src / "crates/sunrise-client/src/game/runtime/resource_load.rs",
+        '    log::info!("load core tables: {:.2}s", started.elapsed().as_secs_f32());',
+        ['    log::error!("[RUSTALL] stage: core tables done");'],
+    )
+    patch_log(
+        src / "crates/sunrise-client/src/game/runtime/resource_load.rs",
+        '    let tables = Arc::new(startup::time("pack.mesh_tables", || {',
+        ['    log::error!("[RUSTALL] stage: mesh tables next");'],
+        before=True,
+    )
+    patch_log(
+        src / "crates/sunrise-client/src/game/runtime/resource_load.rs",
+        "    let mut pack = PackResources::assemble(",
+        ['    log::error!("[RUSTALL] stage: pack assemble next");'],
+        before=True,
+    )
+    patch_log(
+        src / "crates/sunrise-client/src/game/runtime/resource_load.rs",
+        '    log::info!("load pack tables: {:.2}s", started.elapsed().as_secs_f32());',
+        ['    log::error!("[RUSTALL] stage: pack tables done");'],
     )
     patch_file(catalog, DIAG_OLD, DIAG_NEW, "catalog.rs diag", "[RUSTALL] blocks=")
     patch_file(catalog, FACT_OLD, FACT_NEW, "catalog.rs fallback", "[RUSTALL] synthesized schema")
