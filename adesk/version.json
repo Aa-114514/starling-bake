@@ -1,10 +1,10 @@
 {
-  "code": 249,
-  "name": "v11.49",
-  "size": 297760,
-  "sha256": "51cc035bc2c03f1019342101f783076c9c489e1e963916a736bd733d3a72ee79",
+  "code": 250,
+  "name": "v11.50",
+  "size": 298655,
+  "sha256": "2d44beabb5060526771c8a295672185c4f2cf9303f7fcbac9f29b014d4fc7a18",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "隐藏无关菜单；工具行发 tool 段自动折叠；打开方式合并为一项+列表切换",
-  "at": "2026-12-10T01:40:50.572Z"
+  "notes": "工具页面板指令真正投给 AI；网页端模型下拉可用；检查更新移到底部",
+  "at": "2026-12-10T02:04:30.600Z"
 }
