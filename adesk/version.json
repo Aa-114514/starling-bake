@@ -1,10 +1,10 @@
 {
-  "code": 256,
-  "name": "v11.56",
-  "size": 304839,
-  "sha256": "a8f214faae73c03cb456619f5484fc992c3c0472d80088795f0f32d9b779fe47",
+  "code": 257,
+  "name": "v11.57",
+  "size": 305590,
+  "sha256": "fc1cc5766a0da5917a5f831200262ba6f8607f88386d5dddbcb1e85d829af1cf",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "drawTool 补 type:function 包装；发出前校验并剔除坏工具",
-  "at": "2026-12-10T03:01:35.326Z"
+  "notes": "新增 webapp_look：截取画布作为图片消息给模型；页面已打开时不再挂 webapp_open",
+  "at": "2026-12-10T03:14:18.415Z"
 }
