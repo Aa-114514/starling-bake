@@ -1,10 +1,10 @@
 {
-  "code": 267,
-  "name": "v11.67",
-  "size": 308329,
-  "sha256": "7247c745c04755438974dcbf7eb1c3aad57e8fc305d8a26e27770ebfed39e052",
+  "code": 268,
+  "name": "v11.68",
+  "size": 308402,
+  "sha256": "240da6071559958aedfb961acb0b3466618e8c6310fce221ba866d8fb3f4d44e",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "工具页 AI 等待期每5秒心跳、180s 超时提示；修 watchdog 变量作用域",
-  "at": "2026-12-10T07:39:51.808Z"
+  "notes": "AI 一回复就自动展开悬浮球面板并显示摘要；事件到达即弹出",
+  "at": "2026-12-10T07:54:14.705Z"
 }
