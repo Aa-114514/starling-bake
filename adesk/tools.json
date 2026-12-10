@@ -108,5 +108,16 @@
     "source": "github.com/SysAdminDoc/Openshop · MIT",
     "zip": "https://gh-proxy.com/https://github.com/Aa-114514/starling-bake/releases/download/tools/openshop.zip",
     "zipMirror": "https://github.com/Aa-114514/starling-bake/releases/download/tools/openshop.zip"
+  },
+  {
+    "id": "officeweb",
+    "name": "网页版 Office（office-website）",
+    "desc": "Word/Excel/PPT 全本地 wasm，零上传；首次打开慢，需大内存",
+    "size": "578MB",
+    "ram": "≥1.5GB（wasm 运行时吃内存）",
+    "aiHint": "桌面式界面；标尺/菜单为 DOM 元素，可 webapp_controls 列举后点击",
+    "source": "github.com/baotlake/office-website (v9.3.0.24) · AGPL-3.0",
+    "zip": "https://gh-proxy.com/https://github.com/baotlake/office-website/releases/download/v9.3.0.24/public-260304.zip",
+    "zipMirror": "https://github.com/baotlake/office-website/releases/download/v9.3.0.24/public-260304.zip"
   }
 ]
