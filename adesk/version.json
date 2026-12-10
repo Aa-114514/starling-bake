@@ -1,10 +1,10 @@
 {
-  "code": 294,
-  "name": "v11.94",
-  "size": 318937,
-  "sha256": "35ea7a7919565f30d1b5e9e80ba15982cc3154fa5549dd8118536d368e80a4b8",
+  "code": 295,
+  "name": "v11.95",
+  "size": 320811,
+  "sha256": "6e72ab2405353f91714ea4db4386f33a8b3a81f4c5b16c77cb5cfa71c93cf1d0",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "网页工具页新增「检查工具更新」：安装时记录版本，与远端 tools.json 的 version 比对；tools.json 已补 version 字段",
-  "at": "2026-12-10T13:40:02.571Z"
+  "notes": "助手与智能体新增「定时任务」：每天定时自动发一条；含立即执行测试；插件进程被杀即停（已注明）",
+  "at": "2026-12-10T13:44:17.855Z"
 }
