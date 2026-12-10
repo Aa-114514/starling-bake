@@ -1,10 +1,10 @@
 {
-  "code": 243,
-  "name": "v11.43",
-  "size": 293505,
-  "sha256": "0db03467ff2ed56975c62366fc6f182b9582fcae5e3afbf6b9b93fec66f04058",
+  "code": 244,
+  "name": "v11.44",
+  "size": 296268,
+  "sha256": "5cebd66d8a270acca2990235bdd589ec3e858732a6e61a08239d308df124297e",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "按 [时间] 角色: 内容 解析会话行，正确分轮并剥离时间戳",
-  "at": "2026-12-10T00:49:49.266Z"
+  "notes": "下载弹窗字符进度条（可后台/取消）；更新包下载完自动打开",
+  "at": "2026-12-10T01:00:17.170Z"
 }
