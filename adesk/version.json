@@ -1,10 +1,10 @@
 {
-  "code": 255,
-  "name": "v11.55",
-  "size": 304554,
-  "sha256": "78a69172f6cb6ca5d4942acee1aa87d77719a7e1fb2cdd27ff3308fa5886d3be",
+  "code": 256,
+  "name": "v11.56",
+  "size": 304839,
+  "sha256": "a8f214faae73c03cb456619f5484fc992c3c0472d80088795f0f32d9b779fe47",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修 webapp_controls 空参数导致的 422（tools[].type 空串）",
-  "at": "2026-12-10T02:49:20.054Z"
+  "notes": "drawTool 补 type:function 包装；发出前校验并剔除坏工具",
+  "at": "2026-12-10T03:01:35.326Z"
 }
