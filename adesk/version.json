@@ -1,10 +1,10 @@
 {
-  "code": 312,
-  "name": "v11.112",
-  "size": 344741,
-  "sha256": "1147bb2629f1cedf4205e4e98a256d95b7293e231380c250edca36bc1e3f15e3",
+  "code": 313,
+  "name": "v11.113",
+  "size": 347737,
+  "sha256": "44503d770c6fb2f7d3caf713352cfc6f3d3ae67ff250bf65e4244b7f68ff7799",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "新增「存储占用」页：分项显示会话/网页工具/扩展/记忆/日志/快照/崩溃日志的体积，可单独清、可一键清、会话按 MB 上限自动裁剪（删最旧）；同时启用 R8 混淆（dex 798→788KB）",
-  "at": "2026-12-11T01:41:04.917Z"
+  "notes": "云同步扩到七类（运营商/会话/生图渠道/搜索渠道/人设卡路径/提示词目录/扩展定义，Key 与扩展 secret 均加密）；扩展页新增「导出这个扩展」，生成不含 Key 的 JSON 可直接发给别人导入",
+  "at": "2026-12-11T01:59:18.768Z"
 }
