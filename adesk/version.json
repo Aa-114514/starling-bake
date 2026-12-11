@@ -1,10 +1,10 @@
 {
-  "code": 309,
-  "name": "v11.109",
-  "size": 352688,
-  "sha256": "64429c86400cef6b30ba09b58c1abc775d595e8f37a44a6da32bb0b0eb8b24ab",
+  "code": 310,
+  "name": "v11.110",
+  "size": 353102,
+  "sha256": "b8178650fee9357e893265b01d25dfb1fd21342347202844c100af9c5659d006",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修 ext_create 一直报「至少要有一项内容」：四个扩展工具从假单参数 args 改成真正的多参数 schema，不再有内层 JSON 字符串；同时保留 unwrap 兼容旧写法；tools 允许对象、prompts 允许字符串数组；轮次用完会明确提示而不是静默结束",
-  "at": "2026-12-11T01:08:10.367Z"
+  "notes": "扩展自己暴露的工具也改成按 params 生成多参数 schema（AI 调 gh_push 直接传 path/content/message，不用再嵌 JSON）；params 支持 \"name: 说明\" 与 {name,desc} 两种写法；ext_* 不再误触发文件快照",
+  "at": "2026-12-11T01:30:47.998Z"
 }
