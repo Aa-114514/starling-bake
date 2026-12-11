@@ -1,10 +1,10 @@
 {
-  "code": 310,
-  "name": "v11.110",
-  "size": 353102,
-  "sha256": "b8178650fee9357e893265b01d25dfb1fd21342347202844c100af9c5659d006",
+  "code": 312,
+  "name": "v11.112",
+  "size": 344741,
+  "sha256": "1147bb2629f1cedf4205e4e98a256d95b7293e231380c250edca36bc1e3f15e3",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "扩展自己暴露的工具也改成按 params 生成多参数 schema（AI 调 gh_push 直接传 path/content/message，不用再嵌 JSON）；params 支持 \"name: 说明\" 与 {name,desc} 两种写法；ext_* 不再误触发文件快照",
-  "at": "2026-12-11T01:30:47.998Z"
+  "notes": "新增「存储占用」页：分项显示会话/网页工具/扩展/记忆/日志/快照/崩溃日志的体积，可单独清、可一键清、会话按 MB 上限自动裁剪（删最旧）；同时启用 R8 混淆（dex 798→788KB）",
+  "at": "2026-12-11T01:41:04.917Z"
 }
