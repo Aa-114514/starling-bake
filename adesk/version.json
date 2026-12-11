@@ -1,10 +1,10 @@
 {
-  "code": 318,
-  "name": "v11.118",
-  "size": 351501,
-  "sha256": "b680c373c6f1e6334feefcbb209052724f181e67b65ac642b5fd172f79fa97bd",
+  "code": 320,
+  "name": "v11.120",
+  "size": 355193,
+  "sha256": "ff6e350cdaf3c231ba9699d71553bb7a213ca182aae4ab61c8cd020e47b41e9a",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "底栏新增「历史」按钮：最近 20 条发过的消息可一键填回输入框（本地 / 命令不入历史）；新增「工具执行超时」设置（5-120 秒，默认 20）",
-  "at": "2026-12-11T02:18:42.994Z"
+  "notes": "修「切换模型」无反应（它去点一个从未创建的视图，现在改成真正的模型选择对话框）；加号里新增「切换会话」「历史消息」；底栏新增 ⌘ 快捷指令与 🌐 内置网页按钮（快捷指令此前只是占位，现已做成可增删改的管理页 + 底栏弹窗）；气泡模式底栏同样加了 ⌘ 🌐 ＋",
+  "at": "2026-12-11T03:06:58.148Z"
 }
