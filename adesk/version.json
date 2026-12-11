@@ -1,10 +1,10 @@
 {
-  "code": 303,
-  "name": "v11.103",
-  "size": 339519,
-  "sha256": "9798f19d5b2bf93c3b6d5b5059482a778b09cc7677525adb6e5baec3e86a838d",
+  "code": 304,
+  "name": "v11.104",
+  "size": 340746,
+  "sha256": "9f5db5a88efdfb9c62070414a6f7ee109c9ac08eb79c3cf9eff5e8dfbce3df55",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "新增扩展体系：工具页「插件」分区；AI 可用 ext_create 建一个带配置项的子插件（首行开关、动态配置、HTTP 模板工具），ext_list 查看、ext_delete 删除；扩展可注入提示词到 system",
-  "at": "2026-12-10T23:51:34.203Z"
+  "notes": "扩展补齐四类能力：别名转调 + 工具前后置 HTTP 钩子（body 可用 {result}）；「＋」菜单注入扩展按钮（send/fill/url）；扩展自带网页可直接打开（复用本地端口，带 localStorage 垫片）",
+  "at": "2026-12-11T00:01:02.827Z"
 }
