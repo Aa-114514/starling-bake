@@ -1,10 +1,10 @@
 {
-  "code": 313,
-  "name": "v11.113",
-  "size": 347737,
-  "sha256": "44503d770c6fb2f7d3caf713352cfc6f3d3ae67ff250bf65e4244b7f68ff7799",
+  "code": 314,
+  "name": "v11.114",
+  "size": 348365,
+  "sha256": "cf9b29b656982636e20867156e906ec455276339fbd87d0a62ac80f07dc437c3",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "云同步扩到七类（运营商/会话/生图渠道/搜索渠道/人设卡路径/提示词目录/扩展定义，Key 与扩展 secret 均加密）；扩展页新增「导出这个扩展」，生成不含 Key 的 JSON 可直接发给别人导入",
-  "at": "2026-12-11T01:59:18.768Z"
+  "notes": "上下文压缩改按估算 token 触发（默认 48000，可配），长工具返回也能触发；切割点固定在 user 之前避免孤儿 tool 消息；摘要保留用户要求主干；压缩时在对话里提示压缩了几条",
+  "at": "2026-12-11T02:03:35.610Z"
 }
