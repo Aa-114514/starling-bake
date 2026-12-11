@@ -1,10 +1,10 @@
 {
-  "code": 317,
-  "name": "v11.117",
-  "size": 350783,
-  "sha256": "8a61df2266c873329fbf4092a592e3ccbaff65472d41d59d528a4934fa7ef486",
+  "code": 318,
+  "name": "v11.118",
+  "size": 351501,
+  "sha256": "b680c373c6f1e6334feefcbb209052724f181e67b65ac642b5fd172f79fa97bd",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "新增「发送时内联本地图片」开关（默认关）：打开后消息里的本地图片路径会被读取、压到 1024px、转 base64 发成真正的图片内容，最多 2 张，模型能真看图",
-  "at": "2026-12-11T02:15:29.127Z"
+  "notes": "底栏新增「历史」按钮：最近 20 条发过的消息可一键填回输入框（本地 / 命令不入历史）；新增「工具执行超时」设置（5-120 秒，默认 20）",
+  "at": "2026-12-11T02:18:42.994Z"
 }
