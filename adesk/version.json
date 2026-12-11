@@ -1,10 +1,10 @@
 {
-  "code": 305,
-  "name": "v11.105",
-  "size": 342157,
-  "sha256": "146644cdca531e9342503cc2aca3eca962dc053334abcb44d1264bd561550e76",
+  "code": 306,
+  "name": "v11.106",
+  "size": 343757,
+  "sha256": "935374dfc0e30bdf20f543db9b80fe74038dbd4590f90bcbf68aa9d1ecba7cbd",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "扩展补齐：menu:false 的按钮进底栏（最多3个）；接口文档加「扩展模板」整节（结构示例/占位符/按钮动作）；种子记忆加扩展用法",
-  "at": "2026-12-11T00:06:05.544Z"
+  "notes": "AI 现在能给扩展写网页：ext_write（只写扩展目录内相对路径，单文件 512KB / 每扩展 4MB）、ext_files 列文件；插件页显示已有文件；文档与种子记忆同步",
+  "at": "2026-12-11T00:10:45.686Z"
 }
