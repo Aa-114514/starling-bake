@@ -1,10 +1,10 @@
 {
-  "code": 315,
-  "name": "v11.115",
-  "size": 348945,
-  "sha256": "3468088faffe8fe09a409647452c979225646d1f07ab59dcd6ad11f2d18f469f",
+  "code": 316,
+  "name": "v11.116",
+  "size": 349671,
+  "sha256": "2520ee408aae29dcb42cc94162a04a7b8d98ea66f3a40890de7cc2827974135e",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "扩展工具支持 pick 字段：只回传指定 JSON 路径（如 content.path / commit.sha），省 token；不填照旧返回整段响应；文档已补说明",
-  "at": "2026-12-11T02:07:49.641Z"
+  "notes": "扩展里 secret:true 的配置项改为 AES-256-CBC 加密落盘（密钥由设备私有目录派生），调用工具时自动解密；云同步仍是先解密再用同步口令加密，跨设备可恢复；老明文值兼容",
+  "at": "2026-12-11T02:11:18.510Z"
 }
