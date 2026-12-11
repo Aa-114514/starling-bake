@@ -1,10 +1,10 @@
 {
-  "code": 316,
-  "name": "v11.116",
-  "size": 349671,
-  "sha256": "2520ee408aae29dcb42cc94162a04a7b8d98ea66f3a40890de7cc2827974135e",
+  "code": 317,
+  "name": "v11.117",
+  "size": 350783,
+  "sha256": "8a61df2266c873329fbf4092a592e3ccbaff65472d41d59d528a4934fa7ef486",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "扩展里 secret:true 的配置项改为 AES-256-CBC 加密落盘（密钥由设备私有目录派生），调用工具时自动解密；云同步仍是先解密再用同步口令加密，跨设备可恢复；老明文值兼容",
-  "at": "2026-12-11T02:11:18.510Z"
+  "notes": "新增「发送时内联本地图片」开关（默认关）：打开后消息里的本地图片路径会被读取、压到 1024px、转 base64 发成真正的图片内容，最多 2 张，模型能真看图",
+  "at": "2026-12-11T02:15:29.127Z"
 }
