@@ -1,10 +1,10 @@
 {
-  "code": 308,
-  "name": "v11.108",
-  "size": 351591,
-  "sha256": "13664906d414ff90312608655e0dd929249e32df211746450c3f9311cd5b8b6a",
+  "code": 309,
+  "name": "v11.109",
+  "size": 352688,
+  "sha256": "64429c86400cef6b30ba09b58c1abc775d595e8f37a44a6da32bb0b0eb8b24ab",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修：搜索结果点击无反应（原用 Android AlertDialog 拿不到窗口，现改为 MT 原生跳转到该设置页）；13 个占位符标签换成中文，含「每轮最多调用工具次数（1-40，默认12）」",
-  "at": "2026-12-11T00:51:09.208Z"
+  "notes": "修 ext_create 一直报「至少要有一项内容」：四个扩展工具从假单参数 args 改成真正的多参数 schema，不再有内层 JSON 字符串；同时保留 unwrap 兼容旧写法；tools 允许对象、prompts 允许字符串数组；轮次用完会明确提示而不是静默结束",
+  "at": "2026-12-11T01:08:10.367Z"
 }
