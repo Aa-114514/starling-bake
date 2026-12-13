@@ -1,10 +1,10 @@
 {
-  "code": 324,
-  "name": "v11.124",
-  "size": 357539,
-  "sha256": "002b693712b04d74d448608d309908e0f2268c4443ddb181e4783c26c2645349",
+  "code": 325,
+  "name": "v11.125",
+  "size": 357896,
+  "sha256": "c1b94d377b1f5d075288eae5e5bda5e1210e67296ca1a7a2ef8a1236ca865be4",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "工具调用上限加回来并写清：新增「无限调用工具」开关（打开后忽略次数上限，不再按轮次截断），上限项改名为「工具调用次数上限（1-40，默认12；无限开关打开时不生效）」；两项都可搜索。另修模型列表按运营商隔离（此前切运营商会看到别人的模型），模型切换后回读校验并提示未填地址。",
-  "at": "2026-12-13T12:25:33.403Z"
+  "notes": "计划 1.4/1.5：新建会话此前只清运行时、不建会话文件，导致继续写进旧 txt；现改为真正创建新会话文件并设为当前（文本与气泡两种界面都修）。存储管理补上「网页存档」「提示词」两类，且清空会话时跳过当前正在用的会话与索引，不再误删。",
+  "at": "2026-12-13T12:31:52.189Z"
 }
