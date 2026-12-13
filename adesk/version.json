@@ -1,10 +1,10 @@
 {
-  "code": 331,
-  "name": "v11.131",
-  "size": 359022,
-  "sha256": "b12102210ef87c9b61c6e2a5e1f2a53d9d9084869e27da9f7a8dc49511940641",
+  "code": 332,
+  "name": "v11.132",
+  "size": 359114,
+  "sha256": "72fc1a28916e4c6aa97de5eee4add04f971abb463074ec803310f2d8adb32aed",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 2.5：底栏 🌐 此前只认第三方界面地址，没配就报错——那不是「内置网页」。现在优先启动插件自带的本地网页服务（ChatLauncher），失败才回退到第三方地址，两者都不行才说明原因。S2 五项到此完成。",
-  "at": "2026-12-13T12:52:55.470Z"
+  "notes": "计划 3.1：逐项对比两种原生界面，只有「插入图片路径」是气泡模式缺的，现补上——＋ 菜单里多了这一项，选完图会把绝对路径追加进输入框。其余五项（模型切换、会话切换、历史、快捷指令、内置网页）两边都已对齐。",
+  "at": "2026-12-13T12:55:42.353Z"
 }
