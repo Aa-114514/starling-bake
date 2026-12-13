@@ -1,10 +1,10 @@
 {
-  "code": 329,
-  "name": "v11.129",
-  "size": 358625,
-  "sha256": "60557d0d9a7cec2e5becce9b59a8322efe7f93049896a37c4f24711c540edf1b",
+  "code": 330,
+  "name": "v11.130",
+  "size": 358956,
+  "sha256": "522dad75df9c120aab68856d88296db183700c8eb9ce480366fef809306c84f2",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 2.3：搜索此前用 getDeclaredFields() 触发各页静态注册，但反射不会触发类初始化，首次直接打开搜索页可能一条都搜不到；现改为调用各页 init() 静态方法真正触发。同义词也从「追加后要求全部命中」改成「等价词任一命中」，搜 key 能找到令牌。",
-  "at": "2026-12-13T12:46:02.799Z"
+  "notes": "计划 2.4：气泡模式发消息此前不记输入历史，现补上，两种界面共用同一份历史。快捷指令的新增/编辑原先依赖 Android 弹窗（可能拿不到窗口点不动），现改为独立的 MT 原生编辑页，用输入框填名称与内容后点保存。",
+  "at": "2026-12-13T12:49:46.246Z"
 }
