@@ -1,10 +1,10 @@
 {
-  "code": 327,
-  "name": "v11.127",
-  "size": 358593,
-  "sha256": "315126b57fb8a2500b8b85323e1f9edb98f96ad63b8d76ffd13ff895c7c8bf2a",
+  "code": 328,
+  "name": "v11.128",
+  "size": 358613,
+  "sha256": "b2c814ffe97107df79a6a88b040c2e2fd610600f166ca7b53ede26639ee254eb",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 2.1：「工具执行超时」设置此前全程零引用——扩展工具硬编码 20 秒、钩子 8 秒、ADB 20 秒。现全部改读配置（5-120 秒），钩子取主超时的三分之一且不低于 3 秒。JS 执行仍保留 30 秒上限，因为脚本时长不该被工具超时限制。",
-  "at": "2026-12-13T12:39:59.565Z"
+  "notes": "计划 2.2：中断提示此前统一显示「已中断」，分不清是你点的、网络失败还是到上限。现在分别说明：你点中断 / 重试中中断 / 已被取消；工具上限提示带上「停在第几轮」并直接指向「无限调用工具」开关。",
+  "at": "2026-12-13T12:42:48.367Z"
 }
