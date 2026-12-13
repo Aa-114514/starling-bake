@@ -1,10 +1,10 @@
 {
-  "code": 323,
-  "name": "v11.123",
-  "size": 357377,
-  "sha256": "99d078b15fb99ab4cd98938567bb7f3d7cbc56c0bd35347e18409245fac6990f",
+  "code": 324,
+  "name": "v11.124",
+  "size": 357539,
+  "sha256": "002b693712b04d74d448608d309908e0f2268c4443ddb181e4783c26c2645349",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划第 1.2 项：查出导出补丁此前只拼进了 /__adesk/selftest 自检页，工具页的静态资源分支根本没注入，所以 Blockbench 里 window.saveAs 从未被覆盖；现改为在工具页 HTML 返回时注入。同时加固落盘：重名自动加序号不覆盖、先写 .part 临时文件再改名、成功后弹窗显示完整路径并可复制。",
-  "at": "2026-12-13T12:21:42.722Z"
+  "notes": "工具调用上限加回来并写清：新增「无限调用工具」开关（打开后忽略次数上限，不再按轮次截断），上限项改名为「工具调用次数上限（1-40，默认12；无限开关打开时不生效）」；两项都可搜索。另修模型列表按运营商隔离（此前切运营商会看到别人的模型），模型切换后回读校验并提示未填地址。",
+  "at": "2026-12-13T12:25:33.403Z"
 }
