@@ -1,10 +1,10 @@
 {
-  "code": 340,
-  "name": "v11.140",
-  "size": 363334,
-  "sha256": "8ae9b99703142b16498d77fd719efa2e61bd21416dae70d9fda5fd6739d1ab5e",
+  "code": 341,
+  "name": "v11.141",
+  "size": 363620,
+  "sha256": "74b509e0feb3107ce9ac7bb9ea8c5e832429a1f3adb88fe6a5d3dacbe0c23635",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 4.3：会话管理此前只能切换和删除，改名与导出虽有底层方法却没有入口。点会话条目的菜单现在有四项：设为当前 / 重命名 / 导出这个会话 / 删除。选重命名会回到页面顶部出现输入框，保存后写回索引；导出会把整个会话的文本复制到剪贴板。",
-  "at": "2026-12-13T13:31:00.779Z"
+  "notes": "计划 4.4：顶部状态行此前只在打开页面时算一次，运行中一直不动。现在每次事件都更新——调工具时显示「正在调用 xxx」，返回后显示「工具已返回，继续」，出错显示「出错」，结束回「空闲」。不用翻日志就能知道 AI 卡在哪一步。",
+  "at": "2026-12-13T13:34:36.109Z"
 }
