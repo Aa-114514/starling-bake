@@ -1,10 +1,10 @@
 {
-  "code": 337,
-  "name": "v11.137",
-  "size": 361781,
-  "sha256": "e537a0baf53efa62c7bb2265ee4aed7d732ddfb2bbc5144d926abc1556e27a1b",
+  "code": 338,
+  "name": "v11.138",
+  "size": 362477,
+  "sha256": "32f12eb47276ebea2a005b720e11113e480b01f2f62cbd5620021b0cc83799be",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 3.6：更新流程此前下载完直接安装，不验大小、不验 SHA256、不留旧包。现在先对 size 与 sha256（清单里有才对），不符直接拒绝并说明差在哪；写入改成先落 .part 再改名；覆盖前把上一版存成 bin.mt.plugin.adesk-prev.mtp，装坏了可以退回去。S3 六项到此完成。",
-  "at": "2026-12-13T13:20:24.831Z"
+  "notes": "计划 4.1：扩展导出此前完全没有界面入口（exportJson/exportAll 是死代码）。现在每个扩展多一行「导出「名字」」，另有「导出全部扩展」，都复制 JSON 到剪贴板且不含配置值。导入改成检测同 ID：已存在就另存为 id_2（名字加「副本」），不再静默覆盖。",
+  "at": "2026-12-13T13:24:12.867Z"
 }
