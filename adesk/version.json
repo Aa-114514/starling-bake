@@ -1,10 +1,10 @@
 {
-  "code": 328,
-  "name": "v11.128",
-  "size": 358613,
-  "sha256": "b2c814ffe97107df79a6a88b040c2e2fd610600f166ca7b53ede26639ee254eb",
+  "code": 329,
+  "name": "v11.129",
+  "size": 358625,
+  "sha256": "60557d0d9a7cec2e5becce9b59a8322efe7f93049896a37c4f24711c540edf1b",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 2.2：中断提示此前统一显示「已中断」，分不清是你点的、网络失败还是到上限。现在分别说明：你点中断 / 重试中中断 / 已被取消；工具上限提示带上「停在第几轮」并直接指向「无限调用工具」开关。",
-  "at": "2026-12-13T12:42:48.367Z"
+  "notes": "计划 2.3：搜索此前用 getDeclaredFields() 触发各页静态注册，但反射不会触发类初始化，首次直接打开搜索页可能一条都搜不到；现改为调用各页 init() 静态方法真正触发。同义词也从「追加后要求全部命中」改成「等价词任一命中」，搜 key 能找到令牌。",
+  "at": "2026-12-13T12:46:02.799Z"
 }
