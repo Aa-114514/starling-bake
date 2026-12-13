@@ -1,10 +1,10 @@
 {
-  "code": 335,
-  "name": "v11.135",
-  "size": 359333,
-  "sha256": "59dff66f65db38d90bfe86b6cc07f85dbc1d973a7a872e1433c49d80d47caf96",
+  "code": 336,
+  "name": "v11.136",
+  "size": 361415,
+  "sha256": "963d033f39a0c9922cdc250d90a8fe3f338ab965b9d6f1231c1a919db4bf0541",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 3.4：查出 8 个设置项被两个页面重复注册（plugin_dir、borrow_plugins、sub_agents、keep_running、send_while_running、history_lines、dev_mode、quick_msgs），搜索里会出双份；现每个只归一处。分组从 22 个合并到 14 个，同类项不再散在「会话管理/存储」「插件/联网与搜索」等重复目录下。",
-  "at": "2026-12-13T13:05:43.246Z"
+  "notes": "计划 3.5：诊断页新增「生成诊断报告」——一键汇总版本/机型/连接配置（Key 只显示位数，地址去掉路径）/会话数与行数/各目录占用/扩展数/超时与上限/最近事件/崩溃尾部，并复制到剪贴板。以后排查不用来回问，贴一段就够。",
+  "at": "2026-12-13T13:13:14.299Z"
 }
