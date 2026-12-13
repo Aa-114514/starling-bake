@@ -1,10 +1,10 @@
 {
-  "code": 341,
-  "name": "v11.141",
-  "size": 363620,
-  "sha256": "74b509e0feb3107ce9ac7bb9ea8c5e832429a1f3adb88fe6a5d3dacbe0c23635",
+  "code": 342,
+  "name": "v11.142",
+  "size": 364103,
+  "sha256": "ac013972e88f45a42958439bbc53a79018d8f3ae4cb913c2663f446390b4f166",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 4.4：顶部状态行此前只在打开页面时算一次，运行中一直不动。现在每次事件都更新——调工具时显示「正在调用 xxx」，返回后显示「工具已返回，继续」，出错显示「出错」，结束回「空闲」。不用翻日志就能知道 AI 卡在哪一步。",
-  "at": "2026-12-13T13:34:36.109Z"
+  "notes": "计划 4.5：记忆此前只进不出——同一件事反复记会堆积，越攒越占提示词，只能整个清空。现在写入前比对最近 40 行，同内容跳过；记忆页新增「导出全部记忆」（复制）和「删掉最后一条」，记错了不用清空全部。",
+  "at": "2026-12-13T13:38:27.277Z"
 }
