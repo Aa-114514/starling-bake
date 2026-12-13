@@ -1,10 +1,10 @@
 {
-  "code": 343,
-  "name": "v11.143",
-  "size": 364594,
-  "sha256": "d369005b68d8e51b22ff8d6e52b9cd4bbc13d7bb8fb25db694e7a896e35bfdac",
+  "code": 344,
+  "name": "v11.144",
+  "size": 365074,
+  "sha256": "2110fc7a46f9a866c0e2323ea166f603cce697ae357e96bb59e9208e76880151",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 4.7：定时任务原来只能「每天 HH:mm」。现在多了两种：填「只在星期几跑」（1=周一…7=周日，逗号分隔）就按周重复；填「每几小时跑一次」就忽略时间改成间隔触发，并记录上次执行时刻避免重启后立刻重跑。老任务不受影响。",
-  "at": "2026-12-13T13:42:23.339Z"
+  "notes": "计划 4.6：快照与还原（/snap、/undo）其实早就实现了，但只有命令行入口，界面上找不到。现在 ＋ 菜单多一项「撤销文件写入」，点开列出最近 10 份快照（显示文件名+时间），选一份直接还原。",
+  "at": "2026-12-13T13:47:35.405Z"
 }
