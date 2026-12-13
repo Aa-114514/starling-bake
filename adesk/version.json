@@ -1,10 +1,10 @@
 {
-  "code": 330,
-  "name": "v11.130",
-  "size": 358956,
-  "sha256": "522dad75df9c120aab68856d88296db183700c8eb9ce480366fef809306c84f2",
+  "code": 331,
+  "name": "v11.131",
+  "size": 359022,
+  "sha256": "b12102210ef87c9b61c6e2a5e1f2a53d9d9084869e27da9f7a8dc49511940641",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 2.4：气泡模式发消息此前不记输入历史，现补上，两种界面共用同一份历史。快捷指令的新增/编辑原先依赖 Android 弹窗（可能拿不到窗口点不动），现改为独立的 MT 原生编辑页，用输入框填名称与内容后点保存。",
-  "at": "2026-12-13T12:49:46.246Z"
+  "notes": "计划 2.5：底栏 🌐 此前只认第三方界面地址，没配就报错——那不是「内置网页」。现在优先启动插件自带的本地网页服务（ChatLauncher），失败才回退到第三方地址，两者都不行才说明原因。S2 五项到此完成。",
+  "at": "2026-12-13T12:52:55.470Z"
 }
