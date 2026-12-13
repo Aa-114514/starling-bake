@@ -1,10 +1,10 @@
 {
-  "code": 338,
-  "name": "v11.138",
-  "size": 362477,
-  "sha256": "32f12eb47276ebea2a005b720e11113e480b01f2f62cbd5620021b0cc83799be",
+  "code": 339,
+  "name": "v11.139",
+  "size": 362851,
+  "sha256": "59fc198bd2f7670a48122b100eedd2b5c541b60b869e382f304943a205d357c1",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 4.1：扩展导出此前完全没有界面入口（exportJson/exportAll 是死代码）。现在每个扩展多一行「导出「名字」」，另有「导出全部扩展」，都复制 JSON 到剪贴板且不含配置值。导入改成检测同 ID：已存在就另存为 id_2（名字加「副本」），不再静默覆盖。",
-  "at": "2026-12-13T13:24:12.867Z"
+  "notes": "计划 4.2：修两个真问题——① 图片 base64 一律标成 image/jpeg，PNG 会被服务端解码失败；现按内容判 MIME。② 带透明通道的图被压成 JPEG，透明区变黑；现改 PNG，只在其过大时回退 JPEG。另外图片读不出或太大时会明确说「哪张、为什么」，不再静默跳过。",
+  "at": "2026-12-13T13:27:34.198Z"
 }
