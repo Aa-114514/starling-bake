@@ -1,10 +1,10 @@
 {
-  "code": 334,
-  "name": "v11.134",
-  "size": 359483,
-  "sha256": "6a0957e7acb52b0b7512aee14bdbf08b4805c6d314c137da0fa0f63be7216920",
+  "code": 335,
+  "name": "v11.135",
+  "size": 359333,
+  "sha256": "59dff66f65db38d90bfe86b6cc07f85dbc1d973a7a872e1433c49d80d47caf96",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 3.3：顶部状态行原来只有模型名。现在显示「运营商 · 模型 · 会话后六位 · 运行中/空闲」，不用点菜单就能确认当前用的是哪套配置、在哪个会话、是否正在跑。",
-  "at": "2026-12-13T13:02:14.049Z"
+  "notes": "计划 3.4：查出 8 个设置项被两个页面重复注册（plugin_dir、borrow_plugins、sub_agents、keep_running、send_while_running、history_lines、dev_mode、quick_msgs），搜索里会出双份；现每个只归一处。分组从 22 个合并到 14 个，同类项不再散在「会话管理/存储」「插件/联网与搜索」等重复目录下。",
+  "at": "2026-12-13T13:05:43.246Z"
 }
