@@ -1,10 +1,10 @@
 {
-  "code": 321,
-  "name": "v11.121",
-  "size": 356498,
-  "sha256": "160bdbd113b802fcc0d02ed7ee7ca388bd5770093b87d9806af5e3193cf84a84",
+  "code": 322,
+  "name": "v11.122",
+  "size": 356989,
+  "sha256": "1f5a58d5bab50b6521308299aee29310842b6cb4287130c10872d2639227741c",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修：网页发消息模型收不到（/api/send 只认 handler，工具页 server 的 handler 是空实现，消息被静默丢弃却仍回 ok:true；现在 handler 为空时退到全局 AI 通道，且真的投递后才回成功）；修：3D 建模网站无法导出（内置浏览器不支持 a[download]，新增 POST /__adesk/upload 把 blob 落盘到 Download/adesk，并注入覆盖 saveAs 与拦截下载链接）",
-  "at": "2026-12-13T11:04:48.303Z"
+  "notes": "计划第 1.1 项：修网页消息投递三段断裂——① /api/send 之前只认 handler，而工具页/扩展页的 handler 是空实现对象（非 null），消息被丢弃；现改为 useAskSink 优先，与 /__adesk/ask 一致。② 页面订阅的 /api/events 后端从未实现；现新增增量快照端点。③ 事件名不匹配（后端 text/result/tool，页面 assistant/info/tool_result），现做统一映射，且改用轮询以适配 MT 内置浏览器不支持无长度流。发送失败会显示真实原因而不是假成功。",
+  "at": "2026-12-13T12:15:51.227Z"
 }
