@@ -1,10 +1,10 @@
 {
-  "code": 339,
-  "name": "v11.139",
-  "size": 362851,
-  "sha256": "59fc198bd2f7670a48122b100eedd2b5c541b60b869e382f304943a205d357c1",
+  "code": 340,
+  "name": "v11.140",
+  "size": 363334,
+  "sha256": "8ae9b99703142b16498d77fd719efa2e61bd21416dae70d9fda5fd6739d1ab5e",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 4.2：修两个真问题——① 图片 base64 一律标成 image/jpeg，PNG 会被服务端解码失败；现按内容判 MIME。② 带透明通道的图被压成 JPEG，透明区变黑；现改 PNG，只在其过大时回退 JPEG。另外图片读不出或太大时会明确说「哪张、为什么」，不再静默跳过。",
-  "at": "2026-12-13T13:27:34.198Z"
+  "notes": "计划 4.3：会话管理此前只能切换和删除，改名与导出虽有底层方法却没有入口。点会话条目的菜单现在有四项：设为当前 / 重命名 / 导出这个会话 / 删除。选重命名会回到页面顶部出现输入框，保存后写回索引；导出会把整个会话的文本复制到剪贴板。",
+  "at": "2026-12-13T13:31:00.779Z"
 }
