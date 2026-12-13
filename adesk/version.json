@@ -1,10 +1,10 @@
 {
-  "code": 332,
-  "name": "v11.132",
-  "size": 359114,
-  "sha256": "72fc1a28916e4c6aa97de5eee4add04f971abb463074ec803310f2d8adb32aed",
+  "code": 333,
+  "name": "v11.133",
+  "size": 359305,
+  "sha256": "d3f2040d63ebe316cf7c8e52808a1bc0fb7bf56117a896b5e7dd1c9688ba27c6",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 3.1：逐项对比两种原生界面，只有「插入图片路径」是气泡模式缺的，现补上——＋ 菜单里多了这一项，选完图会把绝对路径追加进输入框。其余五项（模型切换、会话切换、历史、快捷指令、内置网页）两边都已对齐。",
-  "at": "2026-12-13T12:55:42.353Z"
+  "notes": "计划 3.2：底栏在小屏（<380dp）上只留 1 个扩展按钮且宽度收到 44dp，不再按 2×64dp 硬占；气泡模式输入框从固定 150dp 改为按屏宽算，小屏能多出约 60dp 打字。期间修了一个编译错误：PluginContext 没有 getResources()，改用 Resources.getSystem()。",
+  "at": "2026-12-13T12:59:17.345Z"
 }
