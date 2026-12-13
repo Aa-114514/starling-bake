@@ -1,10 +1,10 @@
 {
-  "code": 325,
-  "name": "v11.125",
-  "size": 357896,
-  "sha256": "c1b94d377b1f5d075288eae5e5bda5e1210e67296ca1a7a2ef8a1236ca865be4",
+  "code": 326,
+  "name": "v11.126",
+  "size": 358433,
+  "sha256": "fdae520e6d6c0dd6472f87092c8436d04a2af861db9c49be0b93bbb13200e2e8",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 1.4/1.5：新建会话此前只清运行时、不建会话文件，导致继续写进旧 txt；现改为真正创建新会话文件并设为当前（文本与气泡两种界面都修）。存储管理补上「网页存档」「提示词」两类，且清空会话时跳过当前正在用的会话与索引，不再误删。",
-  "at": "2026-12-13T12:31:52.189Z"
+  "notes": "计划 1.6/1.7：云同步此前对生图/搜索渠道没有任何去重，每同步一次就多插一份；现按地址比对跳过重复并报告跳过数。扩展改为本地优先——已存在的扩展不再被云端定义覆盖，只补空缺的配置值。密钥加密失败此前会静默存成明文，现改为拒绝保存并提示。",
+  "at": "2026-12-13T12:36:26.409Z"
 }
