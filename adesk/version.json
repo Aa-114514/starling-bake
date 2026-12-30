@@ -1,10 +1,10 @@
 {
-  "code": 345,
-  "name": "v11.145",
-  "size": 365379,
-  "sha256": "98d2a05558cf358ed7b91ee4a7191b4553219ff601801d0af7f83c06e030aeaf",
+  "code": 346,
+  "name": "v11.146",
+  "size": 367009,
+  "sha256": "b7dc430916d49f80ca5e219442206c7a838ba56e91244f20b401d51f2423fd41",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修复模型与运营商配置：拉取模型后按真正换行保存，并兼容恢复旧版误存的字面量分隔符；每个运营商独立保存模型列表和当前模型，切换后实际请求使用所选槽位的模型，不再串用上一家的列表或当前模型；拉取模型选中后会把该槽位列表、模型和槽位一起写回。诊断报告改用官方宿主版本接口显示 MT 版本，并区分本槽位实际已存模型数与含内置选项的可选模型数。",
-  "at": "2026-12-30T00:29:53.495Z"
+  "notes": "修复内置网页聊天无响应：后端现在识别新版前端的 send 帧，先落盘并立即回执，再在后台执行模型；运行中推送 live 状态，结束后推送完整的 turn（文本、工具调用/结果、错误都可显示）；支持停止取消，同会话刷新历史不再误取消任务，多行回答可从历史正确还原。此版同时包含上一版的运营商模型列表/当前模型隔离与诊断报告修复。",
+  "at": "2026-12-30T00:52:16.212Z"
 }
