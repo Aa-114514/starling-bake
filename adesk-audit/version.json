@@ -1,12 +1,12 @@
 {
-  "code": 359,
-  "name": "v11.159-audit",
+  "code": 360,
+  "name": "v11.160-audit",
   "channel": "audit",
   "pluginId": "bin.mt.plugin.adesk.audit",
-  "size": 393539,
-  "sha256": "9790268d8621582f29f93ca04e3409a0e5b9e314923a832f2ce100f366c2b58e",
+  "size": 393547,
+  "sha256": "30cac690d958e8211cdfdc3498474501c43e1da83da458db22f12ce51a148de1",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
-  "notes": "v11.159 审核安全版（独立插件 ID bin.mt.plugin.adesk.audit，独立更新线 adesk-audit）：除敏感权限外与完整版同步，本次同样升级 WebDAV 云同步为自动 MKCOL 创建 MT codex/ 文件夹，按运营商/生图/搜索/扩展/设置及每个会话 Markdown 分文件存储，修复目录 PUT 405 和导入会话不入索引。审核版不包含本地 shell、常驻终端、ADB、强制反射驱动等敏感能力。MCP 可选降级、界面、网页工具等普通功能与完整版同步。",
-  "at": "2026-12-30T16:19:18.668Z"
+  "notes": "v11.160 审核安全版（独立插件 ID bin.mt.plugin.adesk.audit、独立更新线 adesk-audit）：与完整版同步修复注入 ball.js 换行/注释导致悬浮球不显示的问题及标题栏多余字符；其余非敏感功能同步。审核版继续不包含本地 shell、常驻终端、ADB、强制反射驱动。MCP 可选降级、MT codex 分文件同步、中文网页工具均与完整版一致。",
+  "at": "2026-12-30T17:16:30.194Z"
 }
