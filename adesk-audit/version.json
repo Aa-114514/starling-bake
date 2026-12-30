@@ -1,12 +1,12 @@
 {
-  "code": 360,
-  "name": "v11.160-audit",
+  "code": 361,
+  "name": "v11.161-audit",
   "channel": "audit",
   "pluginId": "bin.mt.plugin.adesk.audit",
-  "size": 393547,
-  "sha256": "30cac690d958e8211cdfdc3498474501c43e1da83da458db22f12ce51a148de1",
+  "size": 399888,
+  "sha256": "feab196e704750a9a2a800a5f27df0df2a56ddb7e210086f3b22d6dbe0b4e29c",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
-  "notes": "v11.160 审核安全版（独立插件 ID bin.mt.plugin.adesk.audit、独立更新线 adesk-audit）：与完整版同步修复注入 ball.js 换行/注释导致悬浮球不显示的问题及标题栏多余字符；其余非敏感功能同步。审核版继续不包含本地 shell、常驻终端、ADB、强制反射驱动。MCP 可选降级、MT codex 分文件同步、中文网页工具均与完整版一致。",
-  "at": "2026-12-30T17:16:30.194Z"
+  "notes": "v11.161 审核安全版：与完整版同步全部非敏感功能，包括无头浏览器真实截图发送给用户、临时全屏显示供人机验证/登录并收回后台、webapp_wait_user/webapp_hide 和 XDS 图片消息显示。审核版仍仅移除 shell/常驻终端/ADB/强制反射等敏感能力。MCP可选降级、MT codex同步、中文工具与完整版一致。",
+  "at": "2026-12-30T23:34:23.999Z"
 }
