@@ -1,10 +1,10 @@
 {
-  "code": 349,
-  "name": "v11.149",
-  "size": 371521,
-  "sha256": "f5f5f64e94aaf5f99244285fe8f8f4c33f7701311426cf46b364cb060c877b05",
+  "code": 350,
+  "name": "v11.150",
+  "size": 371659,
+  "sha256": "8dbbbccbe98ed842297bd1e7eeb06584a96f86690a65c7bbb80ce62c4da26975",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "紧急修复点击“当前使用的运营商”等 MT 列表控件时的 ClassCastException：model_slot、search_slot 等列表数值键统一存字符串，启动时自动把旧版误存的 Integer 偏好迁移成 String，无需清除数据；同时修复整型键被云同步等按字符串读取的问题。本版包含 v11.148 的重叠工具开关、原生工具日志修复以及之前的网页聊天和独立网页版更新。",
-  "at": "2026-12-30T03:07:52.684Z"
+  "notes": "修复关闭应用或更新后打开设置时 JS 引擎误报“不可用”：设置页现在先绑定当前 PluginContext 私有目录，再检查已有的 js/rhino.jar；进程重启不会清除已下载文件，无需重复下载。本版同时包含此前当前运营商崩溃迁移、重叠工具开关、原生工具日志、网页聊天和独立网页版更新。",
+  "at": "2026-12-30T09:18:13.986Z"
 }
