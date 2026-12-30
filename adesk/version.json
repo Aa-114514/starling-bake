@@ -1,12 +1,12 @@
 {
-  "code": 359,
-  "name": "v11.159",
+  "code": 360,
+  "name": "v11.160",
   "channel": "full",
   "pluginId": "bin.mt.plugin.adesk",
-  "size": 403858,
-  "sha256": "1e44ab28ef24b64fe8770cb231fe3f508d28d1b059d00a1298167c28cea6956f",
+  "size": 403859,
+  "sha256": "70168b266697fa3c88a6bcdc34b2a8b32c5771d338c44d6b3c059b45c52a38a0",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "v11.159 完整版（独立更新线 adesk）：WebDAV 云同步改为在云端自动新建 MT codex/ 文件夹，使用 MKCOL 建目录，分文件保存 manifest.json、settings.json、providers/model-slots.json、providers/image-slots.json、providers/search-slots.json、extensions.json、chats/index.json 及每个会话独立可读 Markdown（chats/<id>.md）；不再把所有内容放一个文件。修复目录 PUT HTTP 405；旧版单文件首次可读取并迁移。修复同步导入会话只写正文不入索引的问题。包含 MCP 可选降级、无MCP正常会话、双更新线、悬浮窗设置、24项网页工具等全部能力；本版保留原有 shell/ADB/强制反射高级功能。",
-  "at": "2026-12-30T16:18:14.919Z"
+  "notes": "v11.160 完整版（独立更新线 adesk）：修复注入脚本 /__adesk/ball.js 的 SyntaxError Unexpected end of input——Java 字符串常量重新保留换行，避免 // 单行注释吞掉后续全部脚本；修复标题栏多余 >。实际 LocalServer 下发脚本经 Node 语法检查及 Edge 交互验证，悬浮球/面板恢复。另包含 Blockbench 新工具包修复（网页工具本身 zip 正斜杠路径，无需插件变化）和中文工具目录；完整版保留所有高级功能，MCP 可选降级、MT codex 分文件 WebDAV 同步均保留。",
+  "at": "2026-12-30T17:15:55.320Z"
 }
