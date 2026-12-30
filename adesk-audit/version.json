@@ -1,12 +1,12 @@
 {
-  "code": 358,
-  "name": "v11.158-audit",
+  "code": 359,
+  "name": "v11.159-audit",
   "channel": "audit",
   "pluginId": "bin.mt.plugin.adesk.audit",
-  "size": 388690,
-  "sha256": "0f1d4fa23dbc9124611c658389a01a2b2a1cb7ceb03a07b1e05dcf1e07550dbf",
+  "size": 393539,
+  "sha256": "9790268d8621582f29f93ca04e3409a0e5b9e314923a832f2ce100f366c2b58e",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
-  "notes": "审核安全版（独立插件ID bin.mt.plugin.adesk.audit、独立 GitHub 更新线 adesk-audit）：已移除本地 shell/常驻终端/ADB/强制插件反射及其设置入口；保留普通对话、只读/快照/搜索/网页工具/JS沙箱等。MCP 为可选增强，没有 MCP 时正常会话，仅外部 MCP 工具不可用；MCP 可用时照常调用。继承 v11.157 的悬浮窗与 24 项网页工具。",
-  "at": "2026-12-30T15:04:56.580Z"
+  "notes": "v11.159 审核安全版（独立插件 ID bin.mt.plugin.adesk.audit，独立更新线 adesk-audit）：除敏感权限外与完整版同步，本次同样升级 WebDAV 云同步为自动 MKCOL 创建 MT codex/ 文件夹，按运营商/生图/搜索/扩展/设置及每个会话 Markdown 分文件存储，修复目录 PUT 405 和导入会话不入索引。审核版不包含本地 shell、常驻终端、ADB、强制反射驱动等敏感能力。MCP 可选降级、界面、网页工具等普通功能与完整版同步。",
+  "at": "2026-12-30T16:19:18.668Z"
 }
