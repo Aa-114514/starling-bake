@@ -1,0 +1,12 @@
+{
+  "code": 358,
+  "name": "v11.158-audit",
+  "channel": "audit",
+  "pluginId": "bin.mt.plugin.adesk.audit",
+  "size": 388657,
+  "sha256": "7041c2d3abae498a902dc80bb9fdcb641a562e31c1154378bfe577cdba19662c",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
+  "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
+  "notes": "审核安全版（独立插件ID bin.mt.plugin.adesk.audit、独立 GitHub 更新线 adesk-audit）：已移除本地 shell/常驻终端/ADB/强制插件反射及其设置入口；保留普通对话、只读/快照/搜索/网页工具/JS沙箱等。MCP 为可选增强，没有 MCP 时正常会话，仅外部 MCP 工具不可用；MCP 可用时照常调用。继承 v11.157 的悬浮窗与 24 项网页工具。",
+  "at": "2026-12-30T15:00:28.119Z"
+}
