@@ -1,12 +1,12 @@
 {
-  "code": 358,
-  "name": "v11.158",
+  "code": 359,
+  "name": "v11.159",
   "channel": "full",
   "pluginId": "bin.mt.plugin.adesk",
-  "size": 399236,
-  "sha256": "b52641ac86addddd011efed0afe7af85fe93cacb825a5c73c0ef1cfafd9ac525",
+  "size": 403858,
+  "sha256": "1e44ab28ef24b64fe8770cb231fe3f508d28d1b059d00a1298167c28cea6956f",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "完整版（独立 GitHub 更新线 adesk）：保留本地 shell/常驻终端/ADB/强制插件反射等原有高级能力。与审核版共用同一套 MCP 可选降级：没有 MCP 时自动跳过外部 MCP 工具并继续普通会话和本地工具，MCP 可用时仍正常调用。也包含 v11.157 的悬浮窗尺寸预设/主题设置、固定滚动、缩放、本地文件发送和 24 项网页工具目录。",
-  "at": "2026-12-30T15:04:03.432Z"
+  "notes": "v11.159 完整版（独立更新线 adesk）：WebDAV 云同步改为在云端自动新建 MT codex/ 文件夹，使用 MKCOL 建目录，分文件保存 manifest.json、settings.json、providers/model-slots.json、providers/image-slots.json、providers/search-slots.json、extensions.json、chats/index.json 及每个会话独立可读 Markdown（chats/<id>.md）；不再把所有内容放一个文件。修复目录 PUT HTTP 405；旧版单文件首次可读取并迁移。修复同步导入会话只写正文不入索引的问题。包含 MCP 可选降级、无MCP正常会话、双更新线、悬浮窗设置、24项网页工具等全部能力；本版保留原有 shell/ADB/强制反射高级功能。",
+  "at": "2026-12-30T16:18:14.919Z"
 }
