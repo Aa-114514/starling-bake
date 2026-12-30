@@ -1,10 +1,10 @@
 {
-  "code": 354,
-  "name": "v11.154",
-  "size": 389725,
-  "sha256": "fa65d6dd7aea39c959b141c2a864bcda509451d84669d4eb0920bd246d879298",
+  "code": 355,
+  "name": "v11.155",
+  "size": 396865,
+  "sha256": "dcba468a887aca1077614353739d0cd220ed9d840017a172374913e2ac7b3db1",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "无界面浏览器升级为可浏览任意 http/https 网页：新增 webapp_goto，可复用后台隐藏 WebView 或直接启动通用网页会话；每次加载、点击链接或重定向后自动重新注入内置控制器，等待新页面就绪后可 dom/click/type/eval/look。新增插件本地工具网页记录接口：webapp_remember 保存 id/名称/URL/说明到本地工具清单，webapp_list 显示[已记录网页]与网址，webapp_open 直接打开记录，webapp_forget 移除书签；仍兼容原 zip 下载型网页工具。控制器继续内置，仅增加约2.9KB。本版同时包含此前会话工作区、自校验、自动命名等更新。",
-  "at": "2026-12-30T12:58:51.126Z"
+  "notes": "重做网页工具注入的悬浮窗：默认固定 300×380，长日志在固定高度内部滚动不再撑高整个面板；标题栏独立小按钮，收起后完全隐藏面板只留可拖动小球；支持标题栏拖动和边/四角八方向调尺寸并持久化；修复窄屏/页面CSS下按钮溢出。主题新增固定/沉浸模式：固定模式可用取色器或预设色自定强调色，沉浸模式从当前页面背景和主色自动配色并可定时刷新。新增本地文件按钮：输入本地绝对路径+可选说明，经 askfile 路由校验后发送给 AI；图片即使全局内联关闭也强制附给模型（支持带空格中文路径），常见文本≤32KB内联内容，其他二进制发路径/大小元数据。仍无需系统文件选择器。Node/Edge真实无头测试10项+JUnit36项。",
+  "at": "2026-12-30T13:25:29.771Z"
 }
