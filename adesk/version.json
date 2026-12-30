@@ -1,10 +1,10 @@
 {
-  "code": 351,
-  "name": "v11.151",
-  "size": 376845,
-  "sha256": "c42fa764f30f42438bce44990bcbbdb6d0a552fa9e403182d17bae65b7cbe284",
+  "code": 352,
+  "name": "v11.152",
+  "size": 380461,
+  "sha256": "26caf49c07cc95e4b390678d60d951dd7303416db00e298f2f1558b37fa44212",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "新增 AI 自动命名：原生文本、气泡、内置网页会话首轮完成后后台按当前模型生成标题并写回。新增模型会话管理工具 session_list/session_rename/安全删除非当前会话。新增自校验插件：扩展支持 validators，模型可用 validator_save 写隔离 JS 检查脚本；每次最终回答展示前自动运行，错误自动反馈并最多修正 2 次。另含 JS 引擎重启修复、当前运营商崩溃迁移等此前更新。",
-  "at": "2026-12-30T10:17:30.996Z"
+  "notes": "在管理会话新增会话级只读工作区：点一条会话→选择只读工作区，使用内置目录选择器；不选不改，未设置默认不限制；可单独清除。绑定后模型只可读取该目录及子目录，读取工具的绝对路径按真实规范路径校验，阻止目录外、..、符号链接逃逸；写入/编辑/删除等写工具及本地执行、ADB shell、快照恢复等被拒绝；内置网页的本地文件/列目录路由也受当前会话工作区限制。会话列表显示各自工作区。本版同时包含此前自动命名、模型自写校验插件、JS 引擎重启修复等更新。",
+  "at": "2026-12-30T11:02:49.593Z"
 }
