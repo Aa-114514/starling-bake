@@ -8,5 +8,5 @@
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "notes": "完整版（独立 GitHub 更新线 adesk）：保留本地 shell/常驻终端/ADB/强制插件反射等原有高级能力。与审核版共用同一套 MCP 可选降级：没有 MCP 时自动跳过外部 MCP 工具并继续普通会话和本地工具，MCP 可用时仍正常调用。也包含 v11.157 的悬浮窗尺寸预设/主题设置、固定滚动、缩放、本地文件发送和 24 项网页工具目录。",
-  "at": "2026-12-30T14:58:56.575Z"
+  "at": "2026-12-30T15:04:03.432Z"
 }
