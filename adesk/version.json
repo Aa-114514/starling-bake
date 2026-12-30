@@ -1,10 +1,10 @@
 {
-  "code": 350,
-  "name": "v11.150",
-  "size": 371659,
-  "sha256": "8dbbbccbe98ed842297bd1e7eeb06584a96f86690a65c7bbb80ce62c4da26975",
+  "code": 351,
+  "name": "v11.151",
+  "size": 376845,
+  "sha256": "c42fa764f30f42438bce44990bcbbdb6d0a552fa9e403182d17bae65b7cbe284",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修复关闭应用或更新后打开设置时 JS 引擎误报“不可用”：设置页现在先绑定当前 PluginContext 私有目录，再检查已有的 js/rhino.jar；进程重启不会清除已下载文件，无需重复下载。本版同时包含此前当前运营商崩溃迁移、重叠工具开关、原生工具日志、网页聊天和独立网页版更新。",
-  "at": "2026-12-30T09:18:13.986Z"
+  "notes": "新增 AI 自动命名：原生文本、气泡、内置网页会话首轮完成后后台按当前模型生成标题并写回。新增模型会话管理工具 session_list/session_rename/安全删除非当前会话。新增自校验插件：扩展支持 validators，模型可用 validator_save 写隔离 JS 检查脚本；每次最终回答展示前自动运行，错误自动反馈并最多修正 2 次。另含 JS 引擎重启修复、当前运营商崩溃迁移等此前更新。",
+  "at": "2026-12-30T10:17:30.996Z"
 }
