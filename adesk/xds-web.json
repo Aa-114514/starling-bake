@@ -1,10 +1,10 @@
 {
-  "code": 2026123001,
-  "name": "v2026.12.30.1",
-  "size": 130598,
-  "sha256": "48c9b17be80a0354d297e5d22e3c8bebe04d5e4dbc9c378396cc0d6f5ffb3c7c",
+  "code": 2026123101,
+  "name": "v2026.12.31.1",
+  "size": 130303,
+  "sha256": "462661faabdc3e55c8d8e1e06964e72e74f6cb93f08a1242fa1b9f3dfa714cfc",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/xds-web.zip",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/xds-web.zip",
-  "notes": "本地消息去掉发出中/已送达状态点；运行中插入的消息立即回显、按序排队，思考状态跟随最新消息；兼容 v11.146 插件。",
-  "at": "2026-12-30T01:19:22.675Z"
+  "notes": "XDS 网页端新增网页截图消息：支持图片段显示、说明文字与点击放大；配合插件无头浏览器 webapp_screenshot 给用户汇报进度。",
+  "at": "2026-12-30T23:31:14.725Z"
 }
