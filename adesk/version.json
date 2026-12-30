@@ -1,10 +1,10 @@
 {
-  "code": 352,
-  "name": "v11.152",
-  "size": 380461,
-  "sha256": "26caf49c07cc95e4b390678d60d951dd7303416db00e298f2f1558b37fa44212",
+  "code": 353,
+  "name": "v11.153",
+  "size": 386788,
+  "sha256": "1fd69203d4bb61a71846e7c81d20e3a21acca0909df9985d3a91aed692903baf",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "在管理会话新增会话级只读工作区：点一条会话→选择只读工作区，使用内置目录选择器；不选不改，未设置默认不限制；可单独清除。绑定后模型只可读取该目录及子目录，读取工具的绝对路径按真实规范路径校验，阻止目录外、..、符号链接逃逸；写入/编辑/删除等写工具及本地执行、ADB shell、快照恢复等被拒绝；内置网页的本地文件/列目录路由也受当前会话工作区限制。会话列表显示各自工作区。本版同时包含此前自动命名、模型自写校验插件、JS 引擎重启修复等更新。",
-  "at": "2026-12-30T11:02:49.593Z"
+  "notes": "实现后台无界面网页工具：模型调用 webapp_open 默认不再弹出网页，复用设备已有的 Android System WebView，以透明、不可聚焦、移出屏幕的 360x640 隐藏视图运行网页工具；控制器脚本仅4KB，按体积判断内置进插件，整个插件包只比上一版增加 6327 字节，无需联网下载 Chromium。保留 dom/click/type/wait/eval/direct draw/act/look/export/controls 操作；webapp_dom 等工具始终可见，新增 webapp_close 释放后台 WebView、内存与端口；工具设置页新增无界面浏览器状态。修复 webapp_look 读取 data 字段。本版同时包含会话只读工作区、自动命名、自校验插件、JS引擎重启修复等此前更新。",
+  "at": "2026-12-30T12:31:06.584Z"
 }
