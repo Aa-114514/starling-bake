@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "headless-browser",
+  "name": "无界面浏览器控制器",
+  "version": "2026.12.30.1",
+  "code": 2026123001,
+  "entry": "controller.js",
+  "size": 1826,
+  "sha256": "9c9bce25fbf75ef6290d0cc5ec3e94cae68f8f1b424d95f45f21ebeb16057712",
+  "url": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/headless-browser.zip",
+  "mirror": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/headless-browser.zip",
+  "requires": "宿主 mtp 的 HeadlessBrowser Java 运行时 + Android System WebView（不随包下载 Chromium）；控制器负责 DOM/Canvas/动作 RPC"
+}
