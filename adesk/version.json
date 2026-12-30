@@ -1,10 +1,10 @@
 {
-  "code": 344,
-  "name": "v11.144",
-  "size": 365074,
-  "sha256": "2110fc7a46f9a866c0e2323ea166f603cce697ae357e96bb59e9208e76880151",
+  "code": 345,
+  "name": "v11.145",
+  "size": 365379,
+  "sha256": "98d2a05558cf358ed7b91ee4a7191b4553219ff601801d0af7f83c06e030aeaf",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "计划 4.6：快照与还原（/snap、/undo）其实早就实现了，但只有命令行入口，界面上找不到。现在 ＋ 菜单多一项「撤销文件写入」，点开列出最近 10 份快照（显示文件名+时间），选一份直接还原。",
-  "at": "2026-12-13T13:47:35.405Z"
+  "notes": "修复模型与运营商配置：拉取模型后按真正换行保存，并兼容恢复旧版误存的字面量分隔符；每个运营商独立保存模型列表和当前模型，切换后实际请求使用所选槽位的模型，不再串用上一家的列表或当前模型；拉取模型选中后会把该槽位列表、模型和槽位一起写回。诊断报告改用官方宿主版本接口显示 MT 版本，并区分本槽位实际已存模型数与含内置选项的可选模型数。",
+  "at": "2026-12-30T00:29:53.495Z"
 }
