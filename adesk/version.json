@@ -1,10 +1,10 @@
 {
-  "code": 356,
-  "name": "v11.156",
-  "size": 397336,
-  "sha256": "11622a79f74936a2a4d61f2d6015464ea14b737e17cfc0f8d2831f432102f332",
+  "code": 357,
+  "name": "v11.157",
+  "size": 398718,
+  "sha256": "7b20bcc823f565ef124a85a304e888c0684cfd0a2d76a2ad2c5b60f842536e18",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "将网页悬浮窗的主题模式和颜色设置从注入页面移入 MT 插件设置：设置→外观新增「网页工具悬浮窗主题」（固定主题/沉浸跟随页面）、「悬浮窗固定主题色（RRGGBB）」和主题色预设。网页面板内不再有主题按钮、模式切换、取色器或色块，标题栏只保留收起；注入脚本通过只读 /__adesk/panelcfg 自动读取插件配置（约2.5秒同步一次），主题不再存入网页localStorage，只保存尺寸位置。沉浸模式仍按当前页面背景和主色自动配色。其余悬浮窗修复、缩放、日志固定滚动、本地文件发送等保持。DEX已确认无__abthm/__abtheme/__abmode/__abclr旧控件；Edge实测无主题控件且插件配置变更自动同步。",
-  "at": "2026-12-30T13:46:11.958Z"
+  "notes": "悬浮窗尺寸加入 MT 插件设置→外观：预设紧凑240×300/标准300×380/大340×460/高360×520，宽高也可输入220-1000/240-1600的数字；非纯数字、负数、小数、越界自动回落300/380。已打开工具页约2.5秒内同步插件尺寸，拖动缩放仍可临时调整并保持，插件预设变化会重新应用。网页工具目录从12扩到24：从 GitHub simonw/tools（Simon Willison，Apache-2.0，固定提交d1d2f426）搬运12个纯离线单文件工具，原样index.html+ATTRIBUTION.txt+Apache2 LICENSE，清单/界面声明作者来源与许可证。新增文本差异、HTML转义、XML校验、日期计算、番茄钟、字数统计、Unix时间戳、JSON Schema构建、Flexbox实验、扫雷、阅读时长、网址参数清理；清单拉取改用即时刷新的github raw路径避免代理旧缓存。",
+  "at": "2026-12-30T14:08:01.018Z"
 }
