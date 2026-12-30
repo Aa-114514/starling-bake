@@ -1,10 +1,10 @@
 {
-  "code": 353,
-  "name": "v11.153",
-  "size": 386788,
-  "sha256": "1fd69203d4bb61a71846e7c81d20e3a21acca0909df9985d3a91aed692903baf",
+  "code": 354,
+  "name": "v11.154",
+  "size": 389725,
+  "sha256": "fa65d6dd7aea39c959b141c2a864bcda509451d84669d4eb0920bd246d879298",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "实现后台无界面网页工具：模型调用 webapp_open 默认不再弹出网页，复用设备已有的 Android System WebView，以透明、不可聚焦、移出屏幕的 360x640 隐藏视图运行网页工具；控制器脚本仅4KB，按体积判断内置进插件，整个插件包只比上一版增加 6327 字节，无需联网下载 Chromium。保留 dom/click/type/wait/eval/direct draw/act/look/export/controls 操作；webapp_dom 等工具始终可见，新增 webapp_close 释放后台 WebView、内存与端口；工具设置页新增无界面浏览器状态。修复 webapp_look 读取 data 字段。本版同时包含会话只读工作区、自动命名、自校验插件、JS引擎重启修复等此前更新。",
-  "at": "2026-12-30T12:31:06.584Z"
+  "notes": "无界面浏览器升级为可浏览任意 http/https 网页：新增 webapp_goto，可复用后台隐藏 WebView 或直接启动通用网页会话；每次加载、点击链接或重定向后自动重新注入内置控制器，等待新页面就绪后可 dom/click/type/eval/look。新增插件本地工具网页记录接口：webapp_remember 保存 id/名称/URL/说明到本地工具清单，webapp_list 显示[已记录网页]与网址，webapp_open 直接打开记录，webapp_forget 移除书签；仍兼容原 zip 下载型网页工具。控制器继续内置，仅增加约2.9KB。本版同时包含此前会话工作区、自校验、自动命名等更新。",
+  "at": "2026-12-30T12:58:51.126Z"
 }
