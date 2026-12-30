@@ -1,10 +1,10 @@
 {
-  "code": 347,
-  "name": "v11.147",
-  "size": 369520,
-  "sha256": "4ea49881109e98405d3b00d938b035e36abac353b223ab6cea511d21151b8828",
+  "code": 348,
+  "name": "v11.148",
+  "size": 370788,
+  "sha256": "8ab4840c07d8ac2e2f07d256ad53f0de9d749bc1792f68cfe40cf27a47c91e38",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "修复内置网页版体验并支持插件/网页独立更新：本地环回消息去掉发出中/已送达状态点，直接按普通消息显示；模型运行中插入的新消息会本地回显、立即回执并按顺序排队，轮到它时才落盘执行，思考状态始终跟随最新消息；检查更新现在分别检查插件和内置网页版，展示两个版本并可独立更新，网页版按独立清单做大小和SHA256校验后原子替换。",
-  "at": "2026-12-30T01:24:29.554Z"
+  "notes": "工具治理新增可选开关“允许重叠工具全部给 AI”：默认保持原行为；在 MCP 服务页开启后，同名重叠的 MCP 与本地/shell 工具两边都保留，MCP 数量上限优先保护重叠项，修改后下一条消息自动重载工具表。同时修复原生界面“查看工具日志”：正确读取 tool_call 的 name/args 与 tool_result 的 name/result，完整返回回填到对应调用，结果先到或暂无调用行也会保留记录。",
+  "at": "2026-12-30T01:54:55.421Z"
 }
