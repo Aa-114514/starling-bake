@@ -1,12 +1,12 @@
 {
-  "code": 364,
-  "name": "v11.164",
+  "code": 365,
+  "name": "v11.165",
   "channel": "full",
   "pluginId": "bin.mt.plugin.adesk",
-  "size": 416946,
-  "sha256": "ea0be92578d98d13fb1afc39242d08d3f51d7f50a951291aa665065fa5390469",
+  "size": 424458,
+  "sha256": "a9a6c8a769eaebfad29f507b5d49b3622e852200f683c8671ded3e652196ac8a",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "v11.164 完整版：修复真机XDS输入栏加号不明显/看不见。历史与当前无display:none，但旧浅色/禁用透明规则及资源缓存参数固定mtcodex-1可能加载旧CSS；现CSS/JS引用升mtcodex-4，v4后置!important强制加号display:block/visibility:visible/高对比全角＋（暗/浅各自配色，禁用态仍清晰），脚本发现节点缺失自动在输入框前重建。WebUi内置版本常量升v2026.12.31.4，确保更新到对应前端。其余v11.164的会话恢复、三端直接切换、四模式、内置文件浏览器、原有高级能力保留。",
-  "at": "2026-12-31T01:38:28.261Z"
+  "notes": "v11.165 完整版：①用户升级最新仍反馈无加号，不再归因缓存；改为插件ChatLauncher在返回XDS index.html时服务器端内联打包assets/xds/plus-hotfix.css与plus-hotfix.js（带xds-plus-hotfix-style/script标记），不依赖外链CSS/JS或前端zip更新。内联强制高对比全角＋、每500ms确保按钮存在、捕获点击优先打开独立内置文件浏览器；未加载workbench.css的Edge模拟环境也通过。②网页工具路由：拆分为用户可见页与AI后台无头两套可并存状态；有可见页时webapp_open同id复用、所有dom/click/type/eval/wait等默认走用户界面Bridge，不新开无头也不关用户页。只有用户强调另做一份时显式background:true/target=headless才开AI独立实例；后台做完可target=visible或再次不带background的webapp_open切回用户页导入导出结果；webapp_close只关当前目标。其余既有会话/模式/文件浏览器/高级能力保留。",
+  "at": "2026-12-31T02:24:13.876Z"
 }
