@@ -1,12 +1,12 @@
 {
-  "code": 363,
-  "name": "v11.163",
+  "code": 364,
+  "name": "v11.164",
   "channel": "full",
   "pluginId": "bin.mt.plugin.adesk",
-  "size": 416947,
-  "sha256": "59549332cc0ba76fcf00fc1acbaff23ec0b7623d61f0bcdf3b622abfab8a2f45",
+  "size": 416946,
+  "sha256": "ea0be92578d98d13fb1afc39242d08d3f51d7f50a951291aa665065fa5390469",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "v11.163 完整版：①会话：XDS侧边栏切换实时持久化活动会话，重开从服务器last active恢复，即使内置浏览器清localStorage/换端口；原生气泡与文本界面加直接可见『会话』按钮，仍可直接切换。②模式：新增标准/PTC/极简/创造四模式，持久化到每会话；标准完整工具，PTC采用程序化工具工作流提示（js_eval计算/转换/校验+正常工具调用），极简不注入工具，创造聚焦ext_create/ext_write等内置扩展制作。XDS新会话菜单与原生新建/切换模式共用定义。③文件：XDS输入栏＋打开网页内置只读文件浏览器（内部存储/下载/图片/文档/相册/根目录、上级、中文路径），图片进入附件发送，其他文件插入@路径交AI读取，遵循会话只读工作区。XDS前端v2026.12.31.3。原有高级能力、MCP降级、MT codex同步、中文工具保持。",
-  "at": "2026-12-31T01:13:48.036Z"
+  "notes": "v11.164 完整版：修复真机XDS输入栏加号不明显/看不见。历史与当前无display:none，但旧浅色/禁用透明规则及资源缓存参数固定mtcodex-1可能加载旧CSS；现CSS/JS引用升mtcodex-4，v4后置!important强制加号display:block/visibility:visible/高对比全角＋（暗/浅各自配色，禁用态仍清晰），脚本发现节点缺失自动在输入框前重建。WebUi内置版本常量升v2026.12.31.4，确保更新到对应前端。其余v11.164的会话恢复、三端直接切换、四模式、内置文件浏览器、原有高级能力保留。",
+  "at": "2026-12-31T01:38:28.261Z"
 }
