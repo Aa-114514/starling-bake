@@ -1,12 +1,12 @@
 {
-  "code": 361,
-  "name": "v11.161-audit",
+  "code": 362,
+  "name": "v11.162-audit",
   "channel": "audit",
   "pluginId": "bin.mt.plugin.adesk.audit",
-  "size": 399888,
-  "sha256": "feab196e704750a9a2a800a5f27df0df2a56ddb7e210086f3b22d6dbe0b4e29c",
+  "size": 402127,
+  "sha256": "51da60b83b4ddc696ac7eeacae279ffefea4339d3cbff061798886a63bd961ee",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
-  "notes": "v11.161 审核安全版：与完整版同步全部非敏感功能，包括无头浏览器真实截图发送给用户、临时全屏显示供人机验证/登录并收回后台、webapp_wait_user/webapp_hide 和 XDS 图片消息显示。审核版仍仅移除 shell/常驻终端/ADB/强制反射等敏感能力。MCP可选降级、MT codex同步、中文工具与完整版一致。",
-  "at": "2026-12-30T23:34:23.999Z"
+  "notes": "v11.162 审核安全版：与完整版同步无头浏览器控制器自动补注入、新窗口同页导航、360×640布局、goto超时恢复、点击祖先、look普通网页整页截图回退与说明优化。审核版继续仅缺少敏感权限能力（shell/常驻终端/ADB/强制反射），其余功能完全同步。",
+  "at": "2026-12-31T00:15:45.768Z"
 }
