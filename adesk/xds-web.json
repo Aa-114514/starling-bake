@@ -1,10 +1,10 @@
 {
-  "code": 2026123101,
-  "name": "v2026.12.31.1",
-  "size": 130303,
-  "sha256": "462661faabdc3e55c8d8e1e06964e72e74f6cb93f08a1242fa1b9f3dfa714cfc",
+  "code": 2026123102,
+  "name": "v2026.12.31.2",
+  "size": 134665,
+  "sha256": "6c67b2a4a3fb00cfc9a00b6d7176d4f07880943955b0c1a6b0a20be6e73f0a0e",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/xds-web.zip",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/xds-web.zip",
-  "notes": "XDS 网页端新增网页截图消息：支持图片段显示、说明文字与点击放大；配合插件无头浏览器 webapp_screenshot 给用户汇报进度。",
-  "at": "2026-12-30T23:31:14.725Z"
+  "notes": "XDS 前端 v2026.12.31.2：从服务器恢复上次会话；四模式新建（标准/PTC/极简/创造）与模式徽标；底部加号打开网页内置文件浏览器，选图加入附件、其他文件插入 @路径；保留网页截图消息展示。",
+  "at": "2026-12-31T01:05:04.452Z"
 }
