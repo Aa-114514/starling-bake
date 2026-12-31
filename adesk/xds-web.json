@@ -1,10 +1,10 @@
 {
-  "code": 2026123103,
-  "name": "v2026.12.31.3",
-  "size": 134763,
-  "sha256": "69c1ff72f27b39d5bb17210d707899d4125937beae37c3ec1ad33055ae664f2e",
+  "code": 2026123104,
+  "name": "v2026.12.31.4",
+  "size": 135221,
+  "sha256": "3b1c6e72b0e236b48cad8b53cab0293e4a49f1f0f11e7d336324c2d19103303c",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/xds-web.zip",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/xds-web.zip",
-  "notes": "XDS 前端 v2026.12.31.3：服务器持久化活动会话并自动恢复（侧边栏直接切换）；四模式新建（标准/PTC/极简/创造）与模式徽标；底部加号网页内置文件浏览器，图片加附件、其他文件插入 @路径；保留截图消息。",
-  "at": "2026-12-31T01:10:29.756Z"
+  "notes": "XDS 前端 v2026.12.31.4：修复真机浅色/窄屏输入栏加号不明显；资源引用升 mtcodex-4 强制刷新缓存；加号改高对比全角＋并脚本自愈重建。保留会话恢复、四模式、内置文件浏览器、截图消息。",
+  "at": "2026-12-31T01:34:52.468Z"
 }
