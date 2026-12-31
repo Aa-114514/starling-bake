@@ -1,12 +1,12 @@
 {
-  "code": 361,
-  "name": "v11.161",
+  "code": 362,
+  "name": "v11.162",
   "channel": "full",
   "pluginId": "bin.mt.plugin.adesk",
-  "size": 409840,
-  "sha256": "e88b01f9a314fb02ca516208a6c6e41bf18300202f574bcc318875b1123ef99a",
+  "size": 411744,
+  "sha256": "de787c5519b4b3e387aaafa7b80c6600ceb75748f1504db3953c49b283862b77",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk/bin.mt.plugin.adesk.mtp",
-  "notes": "v11.161 完整版：无头网页工具新增 AI 向用户汇报能力——webapp_screenshot 将后台 WebView 真实渲染截图（PNG）保存并发给用户；webapp_show 把同一后台 WebView 临时移到全屏顶层，供用户查看渲染、登录、过人机验证，底部「已完成，返回 AI」后收回后台且保留页面/登录态；webapp_hide/webapp_wait_user 配合控制与等待。新增 image 事件贯通 XDS 网页、气泡与原生文本界面，截图经只读登记路由展示。XDS 前端升 v2026.12.31.1。其余完整功能、MCP降级、MT codex 同步、中文工具保持不变。",
-  "at": "2026-12-30T23:34:16.072Z"
+  "notes": "v11.162 完整版：按真机实测修复无头浏览器稳定性——每次RPC前检查控制器并自动补注入，首次/跳转/重定向/新窗口丢失后自动重试一次；onPageFinished按导航代次注入避免旧回调；支持 target=_blank/window.open 同 WebView 打开；显式测量布局360×640，info增加视口回退与滚动坐标；goto支持timeoutMs(3-45s)、超时后仍尝试接管当前文档；点击链接内部文字自动命中最近a/button；webapp_look无canvas自动回退整页截图给模型；工具说明明确普通网页用dom/click/type+CSS，controls/act仅注册式网页工具。完整版其他功能与审核版同步。",
+  "at": "2026-12-31T00:15:36.114Z"
 }
