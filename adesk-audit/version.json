@@ -1,12 +1,12 @@
 {
-  "code": 364,
-  "name": "v11.164-audit",
+  "code": 365,
+  "name": "v11.165-audit",
   "channel": "audit",
   "pluginId": "bin.mt.plugin.adesk.audit",
-  "size": 407170,
-  "sha256": "a8400b6c14f4901090063daa8437abfc34e98cfa5d3aba703945a6e48407a53f",
+  "size": 414593,
+  "sha256": "7b77e52ad1705611a63389eb9ab964809d18040209dc87c2fff9f185008bbac9",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
-  "notes": "v11.164 审核安全版：与完整版同步XDS v2026.12.31.4加号可见性修复、资源缓存刷新与脚本自愈；WebUi常量同步。其余非敏感会话/模式/文件浏览器体验一致，继续不含shell/常驻终端/ADB/强制反射等敏感能力。",
-  "at": "2026-12-31T01:38:38.335Z"
+  "notes": "v11.165 审核安全版：与完整版同步服务器端内联加号自愈/文件浏览器补丁及用户可见页优先、显式后台并存的WebTools路由和工具说明；资产已打进MTP。其余非敏感模式/会话/文件体验一致，仍不含敏感能力。",
+  "at": "2026-12-31T02:24:23.289Z"
 }
