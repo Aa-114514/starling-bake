@@ -1,12 +1,12 @@
 {
-  "code": 362,
-  "name": "v11.162-audit",
+  "code": 363,
+  "name": "v11.163-audit",
   "channel": "audit",
   "pluginId": "bin.mt.plugin.adesk.audit",
-  "size": 402127,
-  "sha256": "51da60b83b4ddc696ac7eeacae279ffefea4339d3cbff061798886a63bd961ee",
+  "size": 407174,
+  "sha256": "f91a8b322a12ca3557d0a9e4a7cf249865418039098a62ca28d29c14ad578d0f",
   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
   "mirror": "https://raw.githubusercontent.com/Aa-114514/starling-bake/adesk-dist/adesk-audit/bin.mt.plugin.adesk.audit.mtp",
-  "notes": "v11.162 审核安全版：与完整版同步无头浏览器控制器自动补注入、新窗口同页导航、360×640布局、goto超时恢复、点击祖先、look普通网页整页截图回退与说明优化。审核版继续仅缺少敏感权限能力（shell/常驻终端/ADB/强制反射），其余功能完全同步。",
-  "at": "2026-12-31T00:15:45.768Z"
+  "notes": "v11.163 审核安全版：与完整版同步全部非敏感功能——会话继续/恢复、XDS侧边栏切换、气泡与文本原生可见切换按钮、标准/PTC/极简/创造模式及模式持久化、XDS网页内置文件浏览器，WebUi常量同为v2026.12.31.3。审核版仍不含shell/常驻终端/ADB/强制反射等敏感能力，其余体验与完整版一致。",
+  "at": "2026-12-31T01:14:02.578Z"
 }
